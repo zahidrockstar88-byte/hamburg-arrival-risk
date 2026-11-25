@@ -1,0 +1,56 @@
+{
+  "type": "FeatureCollection",
+  "name": "hamburg-arrival-risk geofences",
+  "note": "Coordinates are [longitude, latitude] (GeoJSON order). 'provisional' polygons must be checked on a nautical chart before they are relied on.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "deham-port",
+        "kind": "port",
+        "name": "Port of Hamburg",
+        "locode": "DEHAM",
+        "status": "provisional",
+        "source": "Box around all 5,486 moored sightings of Hamburg-bound ships in data/ships.json snapshots, 12-18 Nov 2026 (lat 53.45-53.56, lon 9.75-10.07), plus a small margin. Includes land; ships are only ever on water."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[9.74, 53.44], [10.10, 53.44], [10.10, 53.60], [9.74, 53.60], [9.74, 53.44]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "german-bight-anchorage",
+        "kind": "anchorage",
+        "name": "German Bight anchorages",
+        "locode": null,
+        "status": "provisional",
+        "source": "Box around 37 stopped sightings of 13 Hamburg-bound ships (34 reporting 'at anchor'), 12-18 Nov 2026 (lat 53.89-54.12, lon 7.42-8.14). Official anchorage limits are on BSH charts."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[7.40, 53.88], [8.15, 53.88], [8.15, 54.14], [7.40, 54.14], [7.40, 53.88]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lower-elbe",
+        "kind": "river",
+        "name": "Lower Elbe, Elbe 1 to Wedel",
+        "locode": null,
+        "status": "provisional",
+        "source": "Corridor drawn along Elbe 1 (54.00 N, 8.10 E), Cuxhaven, Brunsbuettel, Glueckstadt, Stade and Wedel. Keeps the Weser (Bremerhaven) and Jade (Wilhelmshaven) outside. Brunsbuettel (Kiel Canal locks) and Stade lie inside: ships moored there (AIS status 5) count as 'in another port'."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [8.05, 54.06], [8.45, 54.03], [8.80, 53.93], [9.20, 53.93], [9.45, 53.83], [9.58, 53.65], [9.75, 53.60],
+          [9.75, 53.55], [9.55, 53.58], [9.38, 53.74], [9.10, 53.85], [8.75, 53.84], [8.50, 53.90], [8.05, 53.94],
+          [8.05, 54.06]
+        ]]
+      }
+    }
+  ]
+}

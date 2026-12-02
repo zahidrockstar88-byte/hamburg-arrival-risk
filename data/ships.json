@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated_utc": "2026-12-02T03:15:43+00:00",
+  "updated_utc": "2026-12-02T14:53:04+00:00",
   "source": "AISStream.io (live AIS)"
  },
  "ships": {
@@ -341,32 +341,6 @@
    "draught_m": 0.0,
    "last_static_utc": "2026-11-30T00:37:42+00:00",
    "length_m": 30
-  },
-  "211225410": {
-   "mmsi": "211225410",
-   "name": "BJOERN M",
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 2,
-    "Day": 16,
-    "Hour": 14,
-    "Minute": 0
-   },
-   "ship_type": 0,
-   "imo": 5367685,
-   "callsign": "DGEI",
-   "draught_m": 2.0,
-   "last_static_utc": "2026-12-02T03:15:23+00:00",
-   "lat": 53.4677,
-   "lon": 9.98936,
-   "sog": 0.0,
-   "cog": 267.8,
-   "nav_status": 5,
-   "last_position_utc": "2026-11-29T07:46:39+00:00",
-   "first_seen_utc": "2026-11-08T23:23:44+00:00",
-   "first_seen_lat": 53.46773666666666,
-   "first_seen_lon": 9.989351666666666,
-   "length_m": 48
   },
   "211281010": {
    "mmsi": "211281010",
@@ -1381,32 +1355,6 @@
    "draught_m": 0.2,
    "last_static_utc": "2026-12-02T03:12:59+00:00",
    "length_m": null
-  },
-  "211795180": {
-   "mmsi": "211795180",
-   "name": "JOHANNES",
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 0,
-    "Minute": 0
-   },
-   "ship_type": 99,
-   "imo": null,
-   "callsign": "DH3485",
-   "draught_m": 3.4,
-   "last_static_utc": "2026-12-02T03:13:24+00:00",
-   "lat": 53.52675,
-   "lon": 9.97007,
-   "sog": 0.0,
-   "cog": null,
-   "nav_status": 5,
-   "last_position_utc": "2026-11-29T07:43:39+00:00",
-   "first_seen_utc": "2026-11-08T23:26:14+00:00",
-   "first_seen_lat": 53.52671833333333,
-   "first_seen_lon": 9.970076666666667,
-   "length_m": 29
   },
   "211604700": {
    "mmsi": "211604700",
@@ -2500,32 +2448,6 @@
    "last_static_utc": "2026-12-02T03:15:19+00:00",
    "length_m": null
   },
-  "538012010": {
-   "mmsi": "538012010",
-   "name": "TEJAS",
-   "lat": 53.52904,
-   "lon": 9.95717,
-   "sog": 0.0,
-   "cog": 322.4,
-   "nav_status": 5,
-   "last_position_utc": "2026-11-29T07:49:13+00:00",
-   "first_seen_utc": "2026-11-08T23:37:23+00:00",
-   "first_seen_lat": 54.14575,
-   "first_seen_lon": 6.7708216666666665,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 11,
-    "Day": 9,
-    "Hour": 5,
-    "Minute": 0
-   },
-   "ship_type": 89,
-   "imo": 9379478,
-   "callsign": "V7A3831",
-   "draught_m": 6.7,
-   "last_static_utc": "2026-12-01T06:00:47+00:00",
-   "length_m": 100
-  },
   "211666330": {
    "mmsi": "211666330",
    "name": "HAFENAUFSICHT",
@@ -3435,32 +3357,6 @@
    "first_seen_lat": 53.542335,
    "first_seen_lon": 9.981770000000001,
    "length_m": 30
-  },
-  "211870070": {
-   "mmsi": "211870070",
-   "name": "YOL",
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 2,
-    "Day": 25,
-    "Hour": 20,
-    "Minute": 30
-   },
-   "ship_type": 79,
-   "imo": null,
-   "callsign": "",
-   "draught_m": 0.1,
-   "last_static_utc": "2026-12-02T03:09:20+00:00",
-   "lat": 53.52148,
-   "lon": 10.06674,
-   "sog": 0.0,
-   "cog": 0.0,
-   "nav_status": 5,
-   "last_position_utc": "2026-11-29T07:51:13+00:00",
-   "first_seen_utc": "2026-11-11T06:53:52+00:00",
-   "first_seen_lat": 53.521478333333334,
-   "first_seen_lon": 10.06675,
-   "length_m": 25
   },
   "211512380": {
    "mmsi": "211512380",
@@ -4372,58 +4268,6 @@
    "length_m": 30,
    "last_static_utc": "2026-12-02T03:11:16+00:00"
   },
-  "440486000": {
-   "mmsi": "440486000",
-   "name": "HMM ST PETERSBURG",
-   "lat": 54.55807,
-   "lon": 6.72082,
-   "sog": 1.9,
-   "cog": 9.1,
-   "nav_status": 0,
-   "last_position_utc": "2026-11-29T07:49:52+00:00",
-   "first_seen_utc": "2026-11-25T00:03:56+00:00",
-   "first_seen_lat": 51.35109833333333,
-   "first_seen_lon": 4.261818333333333,
-   "destination": "BEANR > DEHAM",
-   "eta": {
-    "Month": 11,
-    "Day": 29,
-    "Hour": 5,
-    "Minute": 15
-   },
-   "ship_type": 70,
-   "imo": 9868364,
-   "callsign": "D7JX",
-   "draught_m": 12.3,
-   "length_m": 400,
-   "last_static_utc": "2026-11-28T23:58:08+00:00"
-  },
-  "211881650": {
-   "mmsi": "211881650",
-   "name": "RHENUS BRAUNSCHWEIG",
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 0,
-    "Minute": 0
-   },
-   "ship_type": 20,
-   "imo": null,
-   "callsign": "DJ6655",
-   "draught_m": 2.6,
-   "length_m": 178,
-   "last_static_utc": "2026-11-29T07:54:57+00:00",
-   "lat": 53.53633,
-   "lon": 9.94956,
-   "sog": 0.0,
-   "cog": null,
-   "nav_status": 5,
-   "last_position_utc": "2026-11-29T07:47:32+00:00",
-   "first_seen_utc": "2026-11-25T19:36:37+00:00",
-   "first_seen_lat": 53.29636166666667,
-   "first_seen_lon": 10.489563333333333
-  },
   "211217890": {
    "mmsi": "211217890",
    "name": "FAIRPLAY-99",
@@ -4553,32 +4397,6 @@
    "draught_m": 3.7,
    "length_m": 173,
    "last_static_utc": "2026-11-30T00:37:23+00:00"
-  },
-  "256154000": {
-   "mmsi": "256154000",
-   "name": "CHEMICAL LUNA",
-   "destination": "DE HAM",
-   "eta": {
-    "Month": 11,
-    "Day": 26,
-    "Hour": 21,
-    "Minute": 30
-   },
-   "ship_type": 82,
-   "imo": 9521423,
-   "callsign": "9HA3837",
-   "draught_m": 5.2,
-   "length_m": 134,
-   "last_static_utc": "2026-11-30T00:37:06+00:00",
-   "lat": 53.53772,
-   "lon": 9.98471,
-   "sog": 0.0,
-   "cog": 59.8,
-   "nav_status": 5,
-   "last_position_utc": "2026-11-29T07:48:08+00:00",
-   "first_seen_utc": "2026-11-27T01:54:24+00:00",
-   "first_seen_lat": 53.57024,
-   "first_seen_lon": 9.654916666666667
   },
   "211489990": {
    "mmsi": "211489990",
@@ -4839,58 +4657,6 @@
    "draught_m": 3.5,
    "length_m": 89,
    "last_static_utc": "2026-12-02T03:11:16+00:00"
-  },
-  "211177620": {
-   "mmsi": "211177620",
-   "name": "DETTMER TANK 136",
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 0,
-    "Minute": 0
-   },
-   "ship_type": 89,
-   "imo": null,
-   "callsign": "DA7089",
-   "draught_m": 1.5,
-   "length_m": 100,
-   "last_static_utc": "2026-11-29T07:43:08+00:00",
-   "lat": 53.38632,
-   "lon": 10.46629,
-   "sog": 6.0,
-   "cog": 123.7,
-   "nav_status": 0,
-   "last_position_utc": "2026-11-29T07:54:44+00:00",
-   "first_seen_utc": "2026-11-27T23:42:36+00:00",
-   "first_seen_lat": 53.43154333333334,
-   "first_seen_lon": 10.344851666666667
-  },
-  "211513680": {
-   "mmsi": "211513680",
-   "name": "BAYERN",
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 11,
-    "Day": 27,
-    "Hour": 17,
-    "Minute": 0
-   },
-   "ship_type": 70,
-   "imo": null,
-   "callsign": "DB4578",
-   "draught_m": 1.1,
-   "length_m": 86,
-   "last_static_utc": "2026-11-28T08:11:45+00:00",
-   "lat": 53.21258,
-   "lon": 10.49482,
-   "sog": 5.7,
-   "cog": 169.6,
-   "nav_status": 0,
-   "last_position_utc": "2026-11-29T07:53:58+00:00",
-   "first_seen_utc": "2026-11-27T23:44:10+00:00",
-   "first_seen_lat": 53.512809999999995,
-   "first_seen_lon": 9.932113333333332
   },
   "211215340": {
    "mmsi": "211215340",
@@ -5541,32 +5307,6 @@
    "draught_m": 5.2,
    "length_m": 93,
    "last_static_utc": "2026-12-02T03:09:42+00:00"
-  },
-  "229878000": {
-   "mmsi": "229878000",
-   "name": "BASARAN BAYRAK",
-   "lat": 51.89736,
-   "lon": 4.29492,
-   "sog": 10.4,
-   "cog": 283.1,
-   "nav_status": 0,
-   "last_position_utc": "2026-11-29T07:55:46+00:00",
-   "first_seen_utc": "2026-11-29T07:44:58+00:00",
-   "first_seen_lat": 51.89816333333333,
-   "first_seen_lon": 4.350293333333334,
-   "destination": "NLRTM>DEHAM",
-   "eta": {
-    "Month": 12,
-    "Day": 1,
-    "Hour": 1,
-    "Minute": 0
-   },
-   "ship_type": 80,
-   "imo": 9932165,
-   "callsign": "9HA5623",
-   "draught_m": 5.4,
-   "length_m": 118,
-   "last_static_utc": "2026-11-29T07:51:59+00:00"
   },
   "211239550": {
    "mmsi": "211239550",

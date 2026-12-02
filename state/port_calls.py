@@ -32,6 +32,7 @@ IN_ANOTHER_PORT = "in another port"   # moored outside the Port of Hamburg area 
 RIVER = "river"                       # under way on the Lower Elbe
 PORT_AREA = "port area"               # inside the Port of Hamburg area, under way: arriving, shifting berth or leaving
 BERTHED = "berthed"                   # moored inside the Port of Hamburg area
+ALL_STATES = (AT_SEA, WAITING, IN_ANOTHER_PORT, RIVER, PORT_AREA, BERTHED)   # the database allows exactly these
 
 # Areas that count as "in the Elbe". Coming into them from anywhere else starts a fresh voyage.
 ELBE_AREAS = ("river", "port")

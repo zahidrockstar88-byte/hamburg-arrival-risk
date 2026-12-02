@@ -88,7 +88,7 @@ def migrate(conn, migrations: list[Migration]) -> list[str]:
     """Apply every pending migration in one transaction. Returns the names of the files applied."""
     with conn.transaction():
         conn.execute("SELECT pg_advisory_xact_lock(%s)", (LOCK_KEY,))
-        conn.execute(f"SET LOCAL lock_timeout = '{LOCK_TIMEOUT}'")
+        conn.execute("SELECT set_config('lock_timeout', %s, true)", (LOCK_TIMEOUT,))   # true = this transaction only
         conn.execute(CREATE_LEDGER)
         applied = dict(conn.execute("SELECT version, checksum FROM schema_migrations").fetchall())
         todo = pending(migrations, applied)

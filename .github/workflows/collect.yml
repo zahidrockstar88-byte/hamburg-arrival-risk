@@ -1,4 +1,5 @@
-# OPTIONAL: lets GitHub collect live data for you every 3 hours, for free,
+# OPTIONAL: lets GitHub collect live data for you a few times a day, for free (scheduled every 3 hours,
+# but GitHub delays or skips scheduled runs when busy: 1 to 3 runs a day in practice),
 # so the online dashboard always shows recent ships.
 # Setup: GitHub repo -> Settings -> Secrets and variables -> Actions ->
 #        New repository secret, name AISSTREAM_API_KEY, value = your key.

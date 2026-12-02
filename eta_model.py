@@ -8,7 +8,7 @@ The idea in plain words:
   and correct it.
 
 Where the examples come from:
-  The GitHub Action saves data/ships.json every ~3 hours, and git keeps every
+  The GitHub Action saves data/ships.json a few times a day, and git keeps every
   saved version. So the git history is a list of snapshots. For each ship we
   look for: "seen out at sea in one snapshot" -> "seen moored in Hamburg in a later one".
   That gives one example: what we calculated then, and how long it really took.
@@ -52,7 +52,7 @@ def build_examples(snapshots: list[dict]) -> list[dict]:
     """
     Turn snapshots into training examples. The arrival time is the first time we
     see the ship moored in Hamburg (🔵 Arrived, see GLOSSARY.md: arrival = berthing),
-    so it is only accurate to about the gap between snapshots (~3 hours).
+    so it is only accurate to about the gap between snapshots (typically ~9 hours, docs/adr/0002).
     """
     sightings = {}                         # mmsi -> {time seen: dashboard row at that moment}
     for mmsi, by_time in collect_sightings(snapshots).items():

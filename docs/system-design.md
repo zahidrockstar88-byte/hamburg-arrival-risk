@@ -35,7 +35,7 @@ There are no accounts today. Everyone sees the same public data.
 
 | Component | Stage 1 (€0) | Stage 2 (~€20) |
 |---|---|---|
-| AIS collector | GitHub Actions, 15 min every 3 h | systemd service, continuous |
+| AIS collector | GitHub Actions, 15 min, scheduled every 3 h (1–3 runs a day in practice) | systemd service, continuous |
 | Database | Neon free Postgres | Postgres 16 on the server |
 | Port-call state machine (`state/`) | Runs after each collection | Runs every 5 min |
 | Geofences (`geo/`) | GeoJSON in the repo | Same |

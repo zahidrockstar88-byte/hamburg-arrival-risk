@@ -4,11 +4,15 @@ Date: 2026-11-25
 
 ## Context
 
-Until now the collector listens to AISStream for 15 minutes every 3 hours in GitHub Actions and commits
-`data/ships.json` to git. Training replays the git history. That has three limits:
+Until now the collector listens to AISStream for 15 minutes, scheduled every 3 hours, in GitHub Actions
+and commits `data/ships.json` to git. Training replays the git history. That has three limits:
 
-- **Arrival times are coarse.** A berthing is seen only in the next snapshot, so its time is known to within
-  a window of up to 3 hours. Every accuracy figure and every model label inherits that error.
+- **Arrival times are coarse.** A berthing is seen only in the next snapshot, so its time is only known to
+  within the gap between two runs. Every accuracy figure and every model label inherits that error.
+  The schedule says every 3 hours, but GitHub delays or drops scheduled runs when it is busy. Measured
+  over 18 Nov to 2 Dec 2026: 36 runs in 15 days (1 to 3 a day, not 8), a typical gap of 8.9 hours and
+  a longest gap of 21.1 hours. One run (29 Nov, 17:57 UTC) also failed when AISStream refused
+  connections with HTTP 503; the B4 collector retries instead of crashing.
 - **No voyage state.** A ship counts as "bound for Hamburg" only because its destination text says so.
   A ship that has already left Hamburg but still broadcasts `DE HAM` is shown as Hamburg-bound and likely late
   (COSCO SHIPPING LEO, 17–18 Nov 2026).
@@ -23,13 +27,14 @@ disproportionate to its benefit, so a near-continuous collector on Actions is no
 Two stages, one codebase.
 
 **Stage 1 (now, €0)**
-- The collector keeps its current pace in GitHub Actions (15 minutes every 3 hours).
+- The collector keeps its current pace in GitHub Actions (15 minutes, scheduled every 3 hours; in practice
+  1 to 3 runs a day, see Context).
 - It writes positions, static data and events to a free hosted Postgres database (Neon) instead of git.
 - A port-call state machine with geofences turns positions into arrival and departure events (waiting events come with the congestion work in P3).
 - Every event stores its time window and its precision in hours, so coarse early labels can be weighted
   or left out later.
 - The dashboard reads the database through one data-access module, cached for about an hour
-  (the data only changes every 3 hours).
+  (the data only changes a few times a day).
 - Schema changes are numbered SQL files in `db/migrations`, applied in order by `db/migrate.py`.
   They are forward only: a file that has run is never edited, and changes go in a new file.
 
@@ -50,8 +55,9 @@ Two stages, one codebase.
 
 ## Consequences
 
-- Berthing times from stage 1 stay coarse (window up to 3 hours). Short-horizon ETA accuracy (0–6 h)
-  is only meaningful from stage 2 onward.
+- Berthing times from stage 1 stay coarse: a berthing window is typically about 9 hours wide and can
+  exceed 20 hours. The ingest_sessions table records every listening session, so the real gaps are
+  measured rather than assumed. Short-horizon ETA accuracy (0–6 h) is only meaningful from stage 2 onward.
 - Neon free-plan limits (checked 25 Nov 2026: 1 GB storage per project, 100 compute-hours a month)
   require downsampling to one position per minute per ship and a retention limit on raw positions.
 - Hamburg is one port polygon, not one box per terminal (decided 25 Nov 2026): all 5,486 moored sightings

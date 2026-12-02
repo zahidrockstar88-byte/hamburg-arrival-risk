@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" fill="none">
+  <!-- Original drawing for this project: depth contours, a dashed 10 m line, soundings and part of a
+       compass rose, in the manner of a printed chart. No third-party artwork (docs/licences.md). -->
+  <g stroke="#9DBACA" stroke-width="1" opacity="0.55">
+    <path d="M90 420C150 330 260 300 330 250S470 170 560 150 760 90 900 60"/>
+    <path d="M190 420C240 350 330 330 410 285S540 215 630 196 800 150 900 128"/>
+    <path d="M300 420C340 372 410 355 480 320S610 262 700 246 840 214 900 204"/>
+    <path d="M420 420C450 392 520 380 580 356S700 315 780 302 880 288 900 286"/>
+  </g>
+  <path d="M10 420C80 300 200 255 270 205S420 110 520 92 720 34 900 6" stroke="#7FA3B7"
+        stroke-width="1" stroke-dasharray="5 6" opacity="0.6"/>
+  <g fill="#7E9AAA" font-family="Source Serif 4, Georgia, serif" font-style="italic" font-size="13" opacity="0.6">
+    <text x="612" y="120">14</text><text x="700" y="178">17</text><text x="534" y="214">11</text>
+    <text x="806" y="232">19</text><text x="452" y="268">9</text><text x="640" y="300">13</text>
+    <text x="760" y="338">16</text><text x="566" y="370">12</text><text x="846" y="392">21</text>
+    <text x="380" y="330">7</text><text x="484" y="404">10</text><text x="720" y="62">15</text>
+  </g>
+  <g transform="translate(790 300)" stroke="#9DBACA" opacity="0.7">
+    <circle r="78"/>
+    <circle r="70" stroke-dasharray="1 4.9"/>
+    <path d="M0 -92V92M-92 0H92M-62 -62L62 62M-62 62L62 -62" stroke-width="0.6"/>
+    <path d="M0 -70L9 -9 70 0 9 9 0 70 -9 9 -70 0 -9 -9Z" fill="#F4F8F9" stroke-width="1"/>
+  </g>
+</svg>

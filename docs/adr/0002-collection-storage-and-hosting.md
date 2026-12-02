@@ -30,6 +30,8 @@ Two stages, one codebase.
   or left out later.
 - The dashboard reads the database through one data-access module, cached for about an hour
   (the data only changes every 3 hours).
+- Schema changes are numbered SQL files in `db/migrations`, applied in order by `db/migrate.py`.
+  They are forward only: a file that has run is never edited, and changes go in a new file.
 
 **Stage 2 (from about late February 2027, about €20)**
 - The same collector runs continuously on a small EU server as a systemd service.
@@ -57,5 +59,7 @@ Two stages, one codebase.
   "berthed in Hamburg", not at which terminal; per-terminal areas come back if a feature needs them.
 - No user accounts and no `organization_id` yet: the dashboard is public and holds no customer data.
   Accounts, tenancy and per-user authorization come with alerts (roadmap P5).
-- Every data source gets a licence record; Global Fishing Watch is not used because the app may become
-  commercial. AISStream's terms for commercial use are not yet confirmed.
+- The Neon project must be created on Postgres 16, the version CI tests against, so the move to the
+  server stays one `pg_dump`/restore into the same major version.
+- Every data source gets a licence record ([docs/licences.md](../licences.md)); Global Fishing Watch is
+  not used because the app may become commercial. AISStream's terms for commercial use are not yet confirmed.

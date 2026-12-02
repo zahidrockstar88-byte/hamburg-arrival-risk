@@ -168,6 +168,12 @@ def test_ship_already_berthed_when_first_seen_has_no_arrival_time():
     assert track.last_call.berthing_window is None
 
 
+def test_precision_rounds_halves_up_like_the_database():
+    # 9 h 0 min 18 s is exactly 9.005 h. Float rounding gives 9.0; Postgres round(numeric) gives 9.01.
+    assert TimeWindow(T0, T0 + timedelta(hours=9, seconds=18)).precision_h == 9.01
+    assert TimeWindow(T0, T0).precision_h == 0.0
+
+
 def test_timestamps_without_timezone_are_rejected():
     with pytest.raises(ValueError):
         Sighting(ts=datetime(2026, 11, 20, 12, 0), lat=53.5, lon=9.9)

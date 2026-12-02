@@ -1,0 +1,43 @@
+# Runs every test on each push, including the database tests against a
+# throwaway Postgres 16 (this Mac has no Postgres, so they are skipped locally).
+name: Tests
+
+# Every push to any branch. The data bot's pushes don't start workflows (GitHub never triggers
+# workflows from pushes made with its own GITHUB_TOKEN), so this costs nothing every 3 hours.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        # Pinned by digest, like the actions below: a changed tag can't swap in a different image.
+        # Same major version as the Neon project must use (docs/adr/0002).
+        image: postgres:16.15@sha256:f9a7b9ebf6f56201f949db745e47bc423c0f0f8294bafe991cc10bf74b029657
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test     # throwaway database inside this job only, not a secret
+          POSTGRES_DB: test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      # Same pinned commit IDs as collect.yml.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5.6.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+        env:
+          TEST_DATABASE_URL: postgresql://test:test@localhost:5432/test

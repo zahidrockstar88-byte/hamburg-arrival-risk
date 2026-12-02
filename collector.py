@@ -226,7 +226,8 @@ async def listen(api_key: str, minutes: float | None, sink=None,
         reason = TIME_UP
         session_messages = 0
         try:
-            async with connect(config.AISSTREAM_URL, max_size=2**22) as ws:
+            async with connect(config.AISSTREAM_URL, max_size=2**22,
+                               open_timeout=config.AISSTREAM_OPEN_TIMEOUT_S) as ws:
                 await ws.send(json.dumps(subscription))   # must be sent within 3 seconds
                 print("Connected. Listening for ships... (press Ctrl+C to stop early)")
                 listening = True
@@ -265,6 +266,7 @@ async def listen(api_key: str, minutes: float | None, sink=None,
                               f"{saved} heading to Hamburg{left}")
                         last_save = time.monotonic()
         # InvalidHandshake: AISStream answered but refused the websocket (e.g. HTTP 503 during an outage).
+        # A handshake that takes longer than AISSTREAM_OPEN_TIMEOUT_S raises TimeoutError, a kind of OSError.
         except (websockets.ConnectionClosed, websockets.InvalidHandshake, OSError) as error:
             reason = CONNECTION_LOST
             failures += 1

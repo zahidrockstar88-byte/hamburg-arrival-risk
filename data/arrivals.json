@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-02T14:53:10+00:00",
+ "updated_utc": "2026-12-02T15:18:13+00:00",
  "arrivals": [
   {
    "mmsi": "305299000",
@@ -1359,6 +1359,33 @@
    "promised_eta": null,
    "arrived_after": "2026-11-30T00:40:52+00:00",
    "arrived_by": "2026-12-02T03:04:58+00:00"
+  },
+  {
+   "mmsi": "211518740",
+   "ship": "SCHUB 2636",
+   "line": "Line unknown",
+   "first_seen": "2026-11-28T23:50:30+00:00",
+   "promised_eta": "2027-05-11T19:56:00+00:00",
+   "arrived_after": "2026-11-30T14:09:31+00:00",
+   "arrived_by": "2026-12-02T15:02:47+00:00"
+  },
+  {
+   "mmsi": "636018702",
+   "ship": "ATLANTA EXPRESS",
+   "line": "Hapag-Lloyd",
+   "first_seen": "2026-11-30T00:37:48+00:00",
+   "promised_eta": "2026-12-01T12:00:00+00:00",
+   "arrived_after": "2026-12-02T03:09:50+00:00",
+   "arrived_by": "2026-12-02T15:11:06+00:00"
+  },
+  {
+   "mmsi": "245223000",
+   "ship": "BEUKBORG",
+   "line": "Line unknown",
+   "first_seen": "2026-12-01T06:07:19+00:00",
+   "promised_eta": "2026-12-02T11:00:00+00:00",
+   "arrived_after": "2026-12-02T03:15:01+00:00",
+   "arrived_by": "2026-12-02T15:11:28+00:00"
   }
  ]
 }

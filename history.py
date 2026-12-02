@@ -1,11 +1,11 @@
 """
 history.py - What really happened: ships we saw at sea and later saw moored in Hamburg.
 
-Where the history comes from: the GitHub Action saves data/ships.json every ~3 hours and git
+Where the history comes from: the GitHub Action saves data/ships.json a few times a day and git
 keeps every saved version. Each version is a "snapshot". Reading them in order shows when each
 ship was out at sea and when it was first moored in Hamburg (its arrival, see GLOSSARY.md).
 
-Being honest about time: we only look every ~3 hours, so we never know the exact berthing time.
+Being honest about time: we only look a few times a day, so we never know the exact berthing time.
 We know a WINDOW: after the last time we saw the ship still under way, and no later than the
 first time we saw it moored. A judgement like "late" is only made when the whole window agrees.
 

@@ -11,7 +11,7 @@ Everything here is a pure function: the same sightings always give the same resu
 
 Arrival = the first sighting moored inside the Port of Hamburg area (ADR 0001: arrival means berthing).
 Departure = leaving the last Hamburg berth of a call, confirmed by a sighting outside the port area.
-Sightings can be hours apart (the collector listens 15 minutes every 3 hours until stage 2, ADR 0002),
+Sightings can be many hours apart (until stage 2 the collector listens 15 minutes, 1 to 3 times a day, ADR 0002),
 so every event carries a time window [earliest, latest] and its precision in hours instead of pretending
 to know the exact minute. For an arrival that window is the berthing window (GLOSSARY.md).
 """

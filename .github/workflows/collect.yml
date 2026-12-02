@@ -1,7 +1,10 @@
-# OPTIONAL: lets GitHub collect live data for you every 3 hours, for free,
+# OPTIONAL: lets GitHub collect live data for you a few times a day, for free (scheduled every 3 hours,
+# but GitHub delays or skips scheduled runs when busy: 1 to 3 runs a day in practice),
 # so the online dashboard always shows recent ships.
 # Setup: GitHub repo -> Settings -> Secrets and variables -> Actions ->
 #        New repository secret, name AISSTREAM_API_KEY, value = your key.
+# Optional: a second secret DATABASE_URL (your Neon connection string, Postgres 16) makes each run
+# also write to the database (docs/adr/0002). Without it the database steps are skipped.
 name: Collect live ship data
 
 on:
@@ -31,9 +34,18 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      # The database is optional until the repository secret DATABASE_URL exists (docs/adr/0002).
+      # Each step that needs it gets the secret itself, so the other steps never see it.
+      - name: Bring the database schema up to date
+        continue-on-error: true     # a database problem must never stop the JSON file the dashboard reads
+        run: |
+          if [ -n "$DATABASE_URL" ]; then python -m db.migrate; else echo "DATABASE_URL not set: skipping the database"; fi
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
       - run: python collector.py --minutes 15
         env:
           AISSTREAM_API_KEY: ${{ secrets.AISSTREAM_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
       - name: Save the new data to the repository
         run: |
           git config user.name "data-bot"

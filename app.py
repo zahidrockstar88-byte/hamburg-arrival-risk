@@ -533,7 +533,7 @@ with tab_lines:
             "Average delay (h)": st.column_config.NumberColumn(
                 format="%+.1f", help="Middle of the berthing window minus the promised ETA. Negative = early."),
             "Unclear": st.column_config.NumberColumn(
-                help="We look every ~3 hours, so we only know a window for each berthing. If that window "
+                help="We look only a few times a day, so we only know a window for each berthing. If that window "
                      "crosses the on-time limit, or no ETA was reported, the arrival is not judged."),
             "Judged": st.column_config.NumberColumn(help="Arrivals that are clearly on time, late or early."),
         })
@@ -704,8 +704,8 @@ with tab_method:
    closure, congestion, accident, attack), from the last 7 days. Plain keyword matching, no AI, so nothing is
    invented.
 8. **Shipping lines** (procurement view): from the saved history we rebuild every cargo ship we saw at sea and
-   later saw moored in Hamburg, and check it against the ETA it first reported. We only look every ~3 hours, so each
-   berthing is a time window; a ship is judged on time or late only when the whole window agrees.
+   later saw moored in Hamburg, and check it against the ETA it first reported. We only look a few times a day
+   (typically about 9 hours apart), so each berthing is a time window; a ship is judged on time or late only when the whole window agrees.
 9. **After the berth**: ship size (TEU) from its length (never from its draught, which changes with the load); the
    share unloaded in Hamburg, the average number of cranes and their speed give an unloading time; then yard
    release, and either a train or the truck trip to your warehouse. Every step is a range from fastest to slowest.
@@ -752,7 +752,8 @@ with tab_method:
             st.markdown(f"Tested fairly: each ship is predicted by a model that never saw it.  \n{accuracy}")
             trained = f"{model['trained_utc']:%d %b %Y, %H:%M} UTC" if model["trained_utc"] else "unknown"
             st.caption(f"Retrained automatically after each data collection. Last trained {md(trained)}. "
-                       "Arrival times are only known to within ~3 hours (the gap between snapshots), and only "
+                       "Arrival times are only known to within the gap between snapshots (typically about 9 hours), "
+                       "and only "
                        "ships seen at sea and later moored in Hamburg while we were collecting count, so long trips are "
                        "under-represented.")
         else:

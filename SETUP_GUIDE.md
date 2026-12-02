@@ -119,4 +119,5 @@ and knows the whole project.
 4. You get a public link to paste into your CV and LinkedIn.
 5. Optional: to keep the online data fresh, add your key as a GitHub secret named `AISSTREAM_API_KEY`
    (repository → Settings → Secrets and variables → Actions). The file `.github/workflows/collect.yml`
-   then collects new data every 3 hours, for free.
+   then collects new data for free. It is scheduled every 3 hours, but GitHub delays or skips scheduled runs
+   when it is busy, so expect 1 to 3 runs a day.

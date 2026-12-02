@@ -94,8 +94,8 @@ Ships slow down to save fuel, wait for berths and follow tides, so a calculated 
 *(After your first live runs, compare 3 ships with their real arrival and quote the result. Much stronger answer.)*
 
 **"Did you use machine learning?"**
-"Yes, as an experiment, and I measure it honestly. The GitHub Action saves a snapshot every 3 hours, and git
-keeps every version, so I rebuild which ships were at sea and when they really arrived. A straight-line model
+"Yes, as an experiment, and I measure it honestly. A GitHub Action saves a snapshot a few times a day (it is
+scheduled every 3 hours, but GitHub runs it only 1 to 3 times a day), and git keeps every version, so I rebuild which ships were at sea and when they really arrived. A straight-line model
 learns how far off the calculated ETA usually is. I test it with 'leave one ship out': each ship is predicted
 by a model that never saw it. At first it was *not* better than the plain calculation (about 9 h average error
 for both), because it learned from the wrong moment: the first sighting near Hamburg instead of berthing. Once I
@@ -158,7 +158,8 @@ because they sit right next to the Red Sea (east India and Bangladesh, e.g. Chen
 the square of speed."
 
 **"How accurate is the shipping-line score?"**
-"We only look every 3 hours, so I never know the exact berthing time, only a window. I only call a ship on
+"We only look a few times a day (typically about 9 hours apart), so I never know the exact berthing time, only
+a window. I only call a ship on
 time or late when the whole window agrees; otherwise it's 'unclear'. And a line needs at least three judged
 arrivals before it gets a percentage."
 

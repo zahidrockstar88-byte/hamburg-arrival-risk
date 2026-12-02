@@ -19,7 +19,8 @@ to know the exact minute. For an arrival that window is the berthing window (GLO
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
-from datetime import datetime
+from datetime import datetime, timedelta
+from decimal import ROUND_HALF_UP, Decimal
 
 from geo.geofences import Geofence, locate
 from risk import NAV_AT_ANCHOR, NAV_MOORED, STOPPED_KN, is_bound_for_hamburg, is_moored
@@ -58,8 +59,14 @@ class TimeWindow:
 
     @property
     def precision_h(self) -> float:
-        """Width of the window in hours: how precisely we know when the event happened."""
-        return round((self.latest - self.earliest).total_seconds() / 3600, 2)
+        """
+        Width of the window in hours, to 0.01 h: how precisely we know when the event happened.
+        Exact arithmetic, halves rounded up, so it equals the database's *_precision_h columns
+        (round(numeric) in db/migrations/0001_init.sql); float round() would give 9.00 for 9 h 0 min 18 s.
+        """
+        microseconds = (self.latest - self.earliest) // timedelta(microseconds=1)
+        hours = Decimal(microseconds) / Decimal(3_600_000_000)
+        return float(hours.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
 
 
 @dataclass(frozen=True)

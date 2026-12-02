@@ -13,7 +13,10 @@ centrepiece is the approach to Hamburg: every ship placed by its distance to the
 from __future__ import annotations
 
 import json
+from html import escape
+from pathlib import Path
 from typing import NamedTuple
+from urllib.parse import quote
 from datetime import datetime, timezone
 
 import altair as alt
@@ -48,6 +51,10 @@ st.set_page_config(page_title="Hamburg Arrival Risk Monitor", page_icon=":materi
 # Colours, checked with the dataviz skill's colour-blind validator. Red and green are told apart by
 # shape as well (square can, triangle cone), the way buoys are on the river.
 NAVY, CHART_WHITE, WATER, RULE = "#12324A", "#F4F8F9", "#E3EEF2", "#C9DAE1"
+# Fonts inside the charts, with fallbacks so a chart drawn before the web fonts arrive still uses a sans-serif.
+TEXT_FONT = "Barlow, 'Helvetica Neue', Arial, sans-serif"
+LABEL_FONT = "'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif"
+SERIF_FONT = "'Source Serif 4', Georgia, 'Times New Roman', serif"
 class RiskStyle(NamedTuple):
     label: str          # the word shown to people
     badge: str          # Streamlit badge colour name
@@ -72,18 +79,28 @@ REPO_URL = "https://github.com/zahidrockstar88-byte/hamburg-arrival-risk"
 LANDMARKS = [("Gibraltar", 1529), ("Ushant", 685), ("Dover Strait", 376), ("Elbe 1", 75),
              ("Cuxhaven", 52), ("Brunsbüttel", 38), ("Wedel", 11), ("Berth", 0)]
 
-# A few small style touches the theme can't do. Static text only: no ship data ever goes in here.
-st.html("""
-<style>
-  .block-container { padding-top: 2.4rem; max-width: 1240px; }
-  h1 { line-height: 1.05; letter-spacing: -0.01em; max-width: 32ch; }
-  [data-testid="stDataFrame"], [data-testid="stVegaLiteChart"] { font-variant-numeric: tabular-nums; }
-  .stMarkdown p { max-width: 78ch; }
-  a:focus-visible, button:focus-visible, [role="tab"]:focus-visible, input:focus-visible {
-    outline: 2px solid #0F5C80; outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-</style>
-""")
+# The chart look the theme can't do (assets/theme.css), with the drawn chart texture filled in.
+# Both files are our own static design: no ship or news data ever goes into them.
+ASSETS = Path(__file__).parent / "assets"
+
+
+def page_style() -> str:
+    """Two small local files, read on every rerun so an edited stylesheet shows at once.
+    If they are missing the page still works, in the plain theme from .streamlit/config.toml."""
+    try:
+        texture = "data:image/svg+xml;utf8," + quote((ASSETS / "chart-texture.svg").read_text(encoding="utf-8"))
+        css = (ASSETS / "theme.css").read_text(encoding="utf-8")
+    except OSError:
+        return ""
+    return "<style>" + css.replace("__TEXTURE__", texture) + "</style>"
+
+
+style = page_style()
+if style:
+    st.html(style)
+
+# A graduated scale bar between sections, like the rules on a chart's margin.
+CHART_RULE = '<div class="chart-rule" aria-hidden="true"></div>'
 
 
 # ---------------------------------------------------------------------------
@@ -136,12 +153,6 @@ def range_text(low: float, high: float) -> str:
     return low_text if low_text == high_text else f"{low_text} to {high_text}"
 
 
-def headline_markdown(headline: dict) -> str:
-    """One news headline as text: kind, place, linked title. Escaped with md(); the link was checked in news.py."""
-    return (f":gray-badge[{md(headline['kind'])}] **{md(headline['place'])}.** "
-            f"[{md(headline['title'])}]({headline['link']})")
-
-
 def ml_is_better(model: dict | None) -> bool:
     """True when the ML ETA's measured error is smaller than the calculated ETA's."""
     return bool(model and model["model_mae_h"] is not None and model["calculated_mae_h"] is not None
@@ -160,6 +171,52 @@ def headline_sentence(late: int, total: int) -> str:
         return f"None of the {total} ships bound for Hamburg look likely to berth late."
     verb = "looks" if late == 1 else "look"
     return f"{late} of {total} ships bound for Hamburg {verb} likely to berth late."
+
+
+# Which CSS marker (assets/theme.css, .mk-*) draws each flag: the same shapes and colours as the approach chart.
+MARKER_CLASS = {LIKELY_LATE: "mk-square mk-late", CHECK: "mk-diamond mk-check", ON_TRACK: "mk-triangle mk-ok",
+                IN_ANOTHER_PORT: "mk-circle mk-port", ARRIVING: "mk-circle mk-arrived", ARRIVED: "mk-circle mk-arrived"}
+
+
+def marker_html(flag: str) -> str:
+    """The flag's buoy shape, drawn with CSS (Streamlit removes inline drawings from HTML blocks)."""
+    return f'<span class="mk {MARKER_CLASS.get(flag, "mk-circle mk-port")}" aria-hidden="true"></span>'
+
+
+def legend_html(lines: list[tuple[str, str, int]], total: int) -> str:
+    """The legend beside the headline: (flag, label, count) per line. Only our own words and counts go in here."""
+    rows = []
+    for flag, label, count in lines:
+        lead = " lead" if flag == LIKELY_LATE else ""
+        rows.append(f'<div class="legend-row{lead}">{marker_html(flag)}<span class="name">{escape(label)}'
+                    f'</span><span class="n">{count}</span></div>')
+    return (f'<div class="legend" role="group" aria-label="Ships by risk flag">'
+            f'<div class="legend-title">{total} ships bound for Hamburg</div>{"".join(rows)}</div>')
+
+
+def notices_html(items: list[dict]) -> str:
+    """
+    The disruptions as a numbered list of notices to mariners. Headlines come from the internet, so every
+    text is escaped and every link is checked again with safe_link() (news.py checked it once already).
+    """
+    entries = []
+    for item in items:
+        link = safe_link(item.get("link"))
+        title = escape(item["title"])
+        title_html = f'<a href="{escape(link)}" target="_blank" rel="noopener noreferrer">{title}</a>' if link else title
+        entries.append(
+            f'<li><div class="notice-meta"><span class="notice-kind">{escape(item["kind"])}</span>'
+            f'<span class="notice-place">{escape(item["place"])}</span></div>'
+            f'<div class="notice-title">{title_html}</div>'
+            f'<div class="notice-src">{escape(item["source"])}, {escape(news_date(item["published"]))}</div></li>')
+    return f'<ol class="notices">{"".join(entries)}</ol>'
+
+
+def facts_html(facts: list[tuple[str, str, str]]) -> str:
+    """A row of key facts on the ship card: (label, value, small note). Values from ship data are escaped."""
+    cells = "".join(f'<div><dt>{escape(label)}</dt><dd>{escape(value)}'
+                    f'{f"<small>{escape(note)}</small>" if note else ""}</dd></div>' for label, value, note in facts)
+    return f'<dl class="facts">{cells}</dl>'
 
 
 def approach_chart(df: pd.DataFrame) -> alt.LayerChart:
@@ -186,7 +243,7 @@ def approach_chart(df: pd.DataFrame) -> alt.LayerChart:
     y = alt.Y("Row:Q", title=None, scale=alt.Scale(domain=[len(lanes) - 0.45, -0.55], nice=False),
               axis=alt.Axis(values=list(range(len(lanes))), labelExpr=label_expr, grid=False, ticks=False,
                             domain=False, labelFontSize=15, labelColor=NAVY, labelPadding=14,
-                            labelFont="Barlow Condensed", labelFontWeight=600))
+                            labelFont=LABEL_FONT, labelFontWeight=600))
     marks = alt.Chart(ships).mark_point(filled=True, size=170, opacity=0.95, stroke=CHART_WHITE,
                                         strokeWidth=2).encode(
         x=x, y=y,
@@ -199,15 +256,19 @@ def approach_chart(df: pd.DataFrame) -> alt.LayerChart:
                  alt.Tooltip("Calculated ETA:N"), alt.Tooltip("Reported ETA:N")],
     )
     marks_df = pd.DataFrame(LANDMARKS, columns=["Name", "Miles"])
+    # On a narrow chart (a phone) only the main landmarks keep their names, so labels never run into each other.
+    marks_df["Minor"] = marks_df["Name"].isin(["Ushant", "Cuxhaven", "Brunsbüttel", "Wedel"])
     rules = alt.Chart(marks_df).mark_rule(color=RULE, strokeWidth=1).encode(x=x)
     upper = marks_df[marks_df["Name"].isin(["Elbe 1", "Brunsbüttel", "Berth"])]       # second label row
     lower = marks_df[~marks_df["Name"].isin(upper["Name"])]
-    label = dict(align="center", baseline="bottom", color="#45627A", fontSize=12, font="Barlow")
-    names_low = alt.Chart(lower).mark_text(dy=-6, **label).encode(x=x, y=alt.value(0), text="Name:N")
-    names_high = alt.Chart(upper).mark_text(dy=-22, **label).encode(x=x, y=alt.value(0), text="Name:N")
+    # Place names in serif italics, the way charts letter water and coastal names.
+    label = dict(align="center", baseline="bottom", color="#45627A", fontSize=13, font=SERIF_FONT, fontStyle="italic")
+    shown = alt.condition("width < 560 && datum.Minor", alt.value(0), alt.value(1))
+    names_low = alt.Chart(lower).mark_text(dy=-6, **label).encode(x=x, y=alt.value(0), text="Name:N", opacity=shown)
+    names_high = alt.Chart(upper).mark_text(dy=-22, **label).encode(x=x, y=alt.value(0), text="Name:N", opacity=shown)
     return (alt.layer(rules, marks, names_low, names_high)
             .properties(height=62 * len(lanes) + 10, padding={"top": 42, "left": 6, "right": 22, "bottom": 6})
-            .configure(font="Barlow", background=CHART_WHITE)
+            .configure(font=TEXT_FONT, background=CHART_WHITE)
             .configure_view(fill=WATER, stroke=None))
 
 
@@ -217,6 +278,7 @@ def approach_chart(df: pd.DataFrame) -> alt.LayerChart:
 now = datetime.now(timezone.utc)
 
 with st.sidebar:
+    st.html('<p class="sidebar-mark">Hamburg Arrival Risk</p><p class="sidebar-sub">Settings for this chart</p>')
     st.subheader("Rules")
     late_threshold = st.slider("Call a ship late when it is more than this many hours behind", 3, 48,
                                config.LATE_THRESHOLD_HOURS)
@@ -287,27 +349,38 @@ if df.empty:
 def count(flag: str) -> int:
     return int((df["Flag"] == flag).sum())
 
-st.title(md(headline_sentence(count(LIKELY_LATE), len(df))))
-st.markdown(md(f"{count(CHECK)} need a closer look, {count(ON_TRACK)} are on track, {count(IN_ANOTHER_PORT)} are "
-            f"still in another port and {count(ARRIVING) + count(ARRIVED)} have reached or are reaching Hamburg. "
-            f"{int(df['container_likely'].sum())} of the {len(df)} are likely container ships."))
-st.caption(md(f"Ship positions collected {updated:%d %b %Y at %H:%M} UTC." if updated else "Ship positions from AIS."))
+reaching = count(ARRIVING) + count(ARRIVED)
+containers = int(df["container_likely"].sum())
+collected = f"Ship positions collected {updated:%d %b %Y at %H:%M} UTC" if updated else "Ship positions from AIS"
 
-if df["Flag"].isin(CHART_FLAGS).any():
-    st.altair_chart(approach_chart(df), width="stretch", theme=None)
-    st.caption("Distance to the berth along the sea route, on a log scale so the river and the open sea both fit. "
-               "Hover over a ship for its name and ETAs.")
+# The first screen, framed like a chart: the answer, its legend, and the approach to Hamburg.
+with st.container(key="hero"):
+    st.html(f'<p class="eyebrow">Port of Hamburg <span class="quiet">Arrival risk &middot; {escape(collected)}</span></p>')
+    headline_col, legend_col = st.columns([1.6, 1], gap="large")
+    with headline_col:
+        st.title(md(headline_sentence(count(LIKELY_LATE), len(df))))
+        st.html(f'<p class="lede">{escape(f"{count(CHECK)} need a closer look, {count(ON_TRACK)} are on track, {count(IN_ANOTHER_PORT)} are still in another port and {reaching} have reached or are reaching Hamburg. {containers} of the {len(df)} are likely container ships.")}</p>')
+    with legend_col:
+        st.html(legend_html([(LIKELY_LATE, RISK_STYLE[LIKELY_LATE].label, count(LIKELY_LATE)),
+                             (CHECK, RISK_STYLE[CHECK].label, count(CHECK)),
+                             (ON_TRACK, RISK_STYLE[ON_TRACK].label, count(ON_TRACK)),
+                             (IN_ANOTHER_PORT, RISK_STYLE[IN_ANOTHER_PORT].label, count(IN_ANOTHER_PORT)),
+                             (ARRIVED, "Arriving or arrived", reaching)], len(df)))
+    if df["Flag"].isin(CHART_FLAGS).any():
+        st.altair_chart(approach_chart(df), width="stretch", theme=None)
+        st.caption("Distance to the berth along the sea route, on a log scale so the river and the open sea both "
+                   "fit. Hover over a ship for its name and ETAs.")
 
 # What could hold ships up: the newest disruptions, near Hamburg first (full list in the tab).
 headlines, failed_feeds = cached_headlines()
 top_news = sorted(headlines, key=lambda item: item["where"] != "near")[:3]   # near Hamburg first, then newest
+st.html(f'<p class="eyebrow">Disruptions <span class="quiet">from maritime news, last {MAX_AGE_DAYS} days</span></p>')
 st.subheader("What could hold ships up")
 if not top_news:
     st.caption(f"No disruptions on the way to Hamburg reported in the last {MAX_AGE_DAYS} days.")
-for headline in top_news:
-    # Headlines come from the internet: escaped with md(), links checked by safe_link() in news.py.
-    st.markdown(f"{headline_markdown(headline)} "
-                f"({md(headline['source'])}, {md(news_date(headline['published']))})")
+else:
+    st.html(notices_html(top_news))     # every headline escaped, every link checked (see notices_html)
+st.html(CHART_RULE)
 
 tab_ships, tab_lines, tab_routes, tab_news, tab_method = st.tabs(
     ["Ships", "Shipping lines", "Routes from Asia", "News and disruptions", "How it works"])
@@ -431,9 +504,21 @@ with tab_ships:
     # In a table, a missing size becomes NaN ("not a number"), which Python treats as true, so check it properly.
     detail_teu = None if pd.isna(detail["teu"]) else int(detail["teu"])
     # Every value that came from a ship's radio message goes through md() first (see safety.py).
-    with st.container(border=True):
+    with st.container(border=True, key="shipcard"):
         st.markdown(f"### {md(detail['Ship'])}")
         st.markdown(f"{badge(detail['Flag'])} &nbsp; {md(detail['Status'])}")
+        size = str(detail["Size (TEU, est.)"])
+        cost = detail["cost"] if isinstance(detail["cost"], dict) else None
+        st.html(facts_html([
+            ("Reported ETA", str(detail["Reported ETA"]), "typed by the crew"),
+            ("Calculated ETA", str(detail["Calculated ETA"]), "route, speed, river and pilot time"),
+            ("ML ETA", str(detail["ML ETA (experimental)"]), "experimental"),
+            ("Size", f"{size} TEU" if size != "—" else "—", "estimated from its length" if size != "—" else "only for likely container ships"),
+            ("Delay cost", money_range(*cost["total"]) if cost else "—",
+             "ship time and tied-up cargo" if cost else "only for late container ships"),
+            ("To the berth", f"{int(detail['Distance (nm)']):,} nm", "along the sea route"),
+        ]))
+        st.caption(md(ml_accuracy(model)))
         left, right = st.columns(2, gap="large")
         with left:
             st.markdown(f"**Why**  \n{md(detail['Why'])}")
@@ -444,10 +529,6 @@ with tab_ships:
                         f"{md(detail['Container reason'])}")
             if detail["Shipping line"] != "—":
                 st.markdown(f"**Shipping line** (guessed from the name)  \n{md(detail['Shipping line'])}")
-            st.markdown(f"**Reported ETA** {md(detail['Reported ETA'])}  \n"
-                        f"**Calculated ETA** {md(detail['Calculated ETA'])}  \n"
-                        f"**ML ETA** (experimental) {md(detail['ML ETA (experimental)'])}")
-            st.caption(md(ml_accuracy(model)))
         st.markdown("**After the berth**")
         if not detail["container_likely"]:
             st.caption("Only estimated for likely container ships.")
@@ -655,9 +736,8 @@ with tab_news:
         group = [headline for headline in headlines if headline["where"] == where]
         if not group:
             st.caption("Nothing reported.")
-        for headline in group:
-            st.markdown(headline_markdown(headline))
-            st.caption(f"{md(headline['source'])}, {md(news_date(headline['published']))}")
+        else:
+            st.html(notices_html(group))      # every headline escaped, every link checked (see notices_html)
     if failed_feeds:
         st.caption(f"Could not reach: {md(', '.join(failed_feeds))}.")
 
@@ -791,7 +871,12 @@ with tab_method:
 # ---------------------------------------------------------------------------
 # Footer
 # ---------------------------------------------------------------------------
-st.divider()
-st.caption(f"Built by Mohammad Zahid Abbas, M.Sc. student in International Logistics and Transportation "
-           f"Management at UE Hamburg. Ship data from [AISStream.io](https://aisstream.io). "
-           f"[Source code on GitHub]({REPO_URL}).")
+# A chart's title block. Static text only.
+st.html(f"""<footer class="title-block">
+  <div class="tb-top">Elbe approaches &middot; not for navigation</div>
+  <div class="tb-title">Hamburg Arrival Risk Monitor</div>
+  <div class="tb-meta">Positions from AIS &middot; times in UTC &middot; flags are warnings, not forecasts</div>
+  <div class="tb-credit">Built by Mohammad Zahid Abbas, M.Sc. student in International Logistics and Transportation
+    Management at UE Hamburg. Ship data from <a href="https://aisstream.io" target="_blank" rel="noopener">AISStream.io</a>.
+    <a href="{REPO_URL}" target="_blank" rel="noopener">Source code on GitHub</a>.</div>
+</footer>""")

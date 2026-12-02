@@ -1,6 +1,8 @@
-# Look and feel, taken from a nautical chart of the Elbe:
-# chart white paper, fairway navy ink, and the river's buoy colours used only for risk
-# (red can = likely late, yellow special mark = check, green cone = on track).
+# Look and feel, taken from a printed nautical chart of the Elbe (see assets/theme.css for the rest):
+# deep water is chart white, shallow water pale blue, land a warm buff, ink fairway navy; the river's buoy
+# colours are used only for risk (red can = likely late, yellow special mark = check, green cone = on track).
+# Type follows chart lettering: a serif for titles (water names are set in serif italics on charts),
+# Barlow for text and numbers, Barlow Condensed small caps for labels.
 [theme]
 base = "light"
 primaryColor = "#12324A"            # fairway navy
@@ -10,11 +12,11 @@ textColor = "#12324A"
 linkColor = "#0F5C80"
 borderColor = "#C9DAE1"
 showWidgetBorder = true
-baseRadius = "3px"
+baseRadius = "2px"
 font = "Barlow:https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap"
-headingFont = "Barlow Condensed:https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&display=swap"
-headingFontSizes = ["2.75rem", "1.6rem", "1.3rem", "1.1rem", "1rem", "0.9rem"]
-headingFontWeights = [600, 600, 600, 500, 500, 500]
+headingFont = "Source Serif 4:https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap"
+headingFontSizes = ["2.6rem", "1.55rem", "1.3rem", "1.1rem", "1rem", "0.9rem"]
+headingFontWeights = [600, 600, 600, 600, 500, 500]
 baseFontSize = 16
 redColor = "#C1272D"                # port-hand buoy
 greenColor = "#00866E"              # starboard-hand buoy
@@ -24,10 +26,10 @@ blueColor = "#0F5C80"
 grayColor = "#5E7180"
 
 [theme.sidebar]
-backgroundColor = "#E3EEF2"
-secondaryBackgroundColor = "#F4F8F9"
+backgroundColor = "#EFE9DA"         # land buff: the settings sit "on land", the ships "at sea"
+secondaryBackgroundColor = "#F7F3E9"
 textColor = "#12324A"
-borderColor = "#C9DAE1"
+borderColor = "#D9CFB6"
 
 [client]
 toolbarMode = "minimal"     # hides the developer menu for visitors

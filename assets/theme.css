@@ -1,0 +1,176 @@
+/*
+ * assets/theme.css - the look of a printed nautical chart of the Elbe, for what .streamlit/config.toml can't set.
+ * Static design only: no ship or news data is ever written into this file (app.py fills in __TEXTURE__ only).
+ *
+ * Roles, from a real chart:
+ *   paper  #F4F8F9  deep water (page)        shallow #E3EEF2  shallow water (chart view, panels)
+ *   land   #EFE9DA  land buff (settings)     ink     #12324A  fairway navy (text, frames)
+ *   magenta #9A2258  chart notes: used only for small typographic accents, never for data
+ *   The buoy colours below (.mk-*) repeat RISK_STYLE / MARK_COLOR in app.py and the theme: change all three together.
+ *   buoy colours (red, yellow, green) belong to the risk flags alone.
+ * Type: Source Serif 4 for titles and place names (charts letter water areas in serif italics),
+ *       Barlow for text and numbers, Barlow Condensed small caps for labels.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&display=swap");
+
+:root {
+  --paper: #F4F8F9; --shallow: #E3EEF2; --land: #EFE9DA; --land-edge: #D9CFB6;
+  --ink: #12324A; --ink-soft: #45627A; --ink-faint: #506B7C;   /* faint ink still passes 4.5:1 on paper, land and shallow */ --rule: #C9DAE1;
+  --magenta: #9A2258; --link: #0F5C80;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --label: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ---------- Page and type ---------- */
+.block-container, [data-testid="stMainBlockContainer"] { padding-top: 2.2rem; max-width: 1240px; }
+h1 { line-height: 1.04 !important; letter-spacing: -0.015em; max-width: 22ch; font-size: clamp(1.95rem, 1.2rem + 2.6vw, 2.9rem) !important; }
+h2, h3 { letter-spacing: -0.005em; }
+/* The theme loads Source Serif 4, but Streamlit writes the name unquoted and a name ending in "4" is not valid CSS,
+   so the headings are given the serif here. */
+h1, h2, h3, h4 { font-family: var(--serif) !important; }
+.stMarkdown p { max-width: 78ch; }
+[data-testid="stDataFrame"], [data-testid="stVegaLiteChart"] { font-variant-numeric: tabular-nums; }
+[data-testid="stCaptionContainer"] { color: var(--ink-faint); }
+a { text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color .2s var(--ease), text-decoration-color .2s var(--ease); }
+a:hover { color: var(--ink); text-decoration-color: var(--magenta); }
+
+/* A small-caps label, like the lettering on a chart's margin. */
+.eyebrow {
+  font-family: var(--label); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--magenta); margin: 0 0 0.6rem; display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; align-items: baseline;
+}
+.eyebrow .quiet { color: var(--ink-soft); letter-spacing: 0.08em; }
+
+/* ---------- The hero: framed like a chart, with a graduated neatline ---------- */
+.st-key-hero {
+  position: relative; padding: 2.3rem 2.4rem 1.2rem !important; margin: 0.2rem 0 2.6rem;
+  background-color: var(--paper);
+  background-image: url("__TEXTURE__");
+  background-repeat: no-repeat; background-position: right -40px top -10px; background-size: min(900px, 95%) auto;
+  border: 1px solid var(--ink);
+  box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--ink);
+}
+/* Alternating graduation bars along the top and bottom edge, as on a chart's latitude scale. */
+.st-key-hero::before, .st-key-hero::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 6px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 36px, transparent 36px 72px);
+}
+.st-key-hero::before { top: 0; }
+.st-key-hero::after { bottom: 0; }
+.st-key-hero > div { animation: rise .7s var(--ease) both; }
+.st-key-hero > div:nth-child(2) { animation-delay: .08s; }
+.st-key-hero > div:nth-child(3) { animation-delay: .16s; }
+.st-key-hero > div:nth-child(4) { animation-delay: .24s; }
+@keyframes rise { from { opacity: .35; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.lede { font-size: 1.12rem; line-height: 1.55; color: var(--ink); max-width: 46ch; margin-top: 0.4rem; }
+
+/* The legend beside the headline: one line per risk lane, with the same buoy shapes as the chart. */
+.legend {
+  border-left: 1px solid var(--ink); padding: 0.2rem 0.4rem 0.2rem 1.4rem; margin-top: 0.3rem;
+  background: var(--paper);   /* a legend box is printed on solid paper, so the texture never runs through it */
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.legend-title { font-family: var(--label); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-soft); margin-bottom: 0.5rem; }
+.legend-row { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 0.6rem;
+  padding: 0.38rem 0; border-bottom: 1px dotted var(--rule); }
+.legend-row:last-of-type { border-bottom: 0; }
+/* Buoy markers, the same shapes and colours as the approach chart (red can, yellow mark, green cone). */
+.mk { display: inline-block; width: 13px; height: 13px; justify-self: center; box-shadow: 0 0 0 1.5px var(--paper); }
+.mk-square { border-radius: 1px; }
+.mk-diamond { transform: rotate(45deg) scale(.86); }
+.mk-triangle { width: 15px; clip-path: polygon(50% 0, 100% 100%, 0 100%); box-shadow: none; }
+.mk-circle { border-radius: 50%; }
+.mk-late { background: #C1272D; } .mk-check { background: #E0A800; } .mk-ok { background: #00866E; }
+.mk-port { background: #8A9AA6; } .mk-arrived { background: var(--ink); }
+.legend-row .name { font-family: var(--label); font-weight: 500; font-size: 1.02rem; letter-spacing: 0.02em; }
+.legend-row .n { font-weight: 600; font-size: 1.35rem; line-height: 1; }
+.legend-row.lead .n { font-size: 1.9rem; }
+
+/* ---------- Section rule: a graduated scale bar instead of a plain line ---------- */
+.chart-rule { height: 9px; margin: 2.4rem 0 1.6rem; border-top: 1px solid var(--ink); position: relative;
+  background:
+    repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 60px) top left / 100% 9px no-repeat,
+    repeating-linear-gradient(90deg, var(--ink-faint) 0 1px, transparent 1px 12px) top left / 100% 4px no-repeat; }
+
+/* ---------- Notices to mariners (the disruptions list) ---------- */
+ol.notices, dl.facts { padding-left: 0 !important; margin-left: 0 !important; }   /* Streamlit indents lists in HTML blocks */
+.notices { list-style: none; margin: 0.4rem 0 0; }
+.notices li { display: grid; gap: 0.25rem; padding: 0.95rem 0 0.95rem 1.2rem; border-top: 1px solid var(--rule); position: relative; }
+.notices li:last-child { border-bottom: 1px solid var(--rule); }
+.notices li::before { content: ""; position: absolute; left: 0; top: 1.15rem; width: 3px; height: 1.1rem; background: var(--magenta); }
+.notice-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 0.8rem; align-items: baseline; }
+.notice-kind { font-family: var(--label); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink); border: 1px solid var(--ink); padding: 0.05rem 0.4rem; }
+.notice-place { font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--ink); }
+.notice-title { font-size: 1.04rem; line-height: 1.45; max-width: 70ch; }
+.notice-title a { color: var(--ink); text-decoration-color: var(--rule); }
+.notice-title a:hover { text-decoration-color: var(--magenta); }
+.notice-src { font-size: 0.86rem; color: var(--ink-faint); }
+
+/* ---------- Tabs: chart-margin labels (Streamlit 1.66 tabs: role="tablist", data-testid="stTab") ---------- */
+[data-testid="stTabs"] [role="tablist"] { gap: 1.7rem; border-bottom: 1px solid var(--ink); margin-bottom: 0.6rem; }
+[data-testid="stTab"] { padding: 0.55rem 0 0.6rem !important; border-bottom: 3px solid transparent; margin-bottom: -1px;
+  color: var(--ink-soft); transition: color .2s var(--ease), border-color .2s var(--ease); }
+[data-testid="stTab"] p { font-family: var(--label) !important; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; font-size: 0.95rem; }
+[data-testid="stTab"]:hover { color: var(--ink); border-bottom-color: var(--rule); }
+[data-testid="stTab"][aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* ---------- Sidebar: the settings sit on land ---------- */
+[data-testid="stSidebar"] { border-right: 1px solid var(--land-edge); }
+[data-testid="stSidebar"] h3 { font-family: var(--label) !important; font-weight: 600 !important; font-size: 0.86rem !important;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft) !important;
+  padding-bottom: 0.35rem !important; border-bottom: 1px solid var(--land-edge); margin-top: 0.6rem; }
+.sidebar-mark { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--ink); margin: 0 0 0.2rem; }
+.sidebar-sub { font-family: var(--label); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+
+/* ---------- One ship in detail: a pilot card ---------- */
+.st-key-shipcard { background: linear-gradient(var(--paper), var(--paper)) padding-box;
+  border-color: var(--ink) !important; border-radius: 2px !important; padding: 1.6rem 1.8rem !important; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));   /* six facts: two even rows */ gap: 0; margin: 0.9rem 0 0.4rem;
+  border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.facts > div { padding: 0.75rem 1rem 0.8rem 0; border-right: 1px dotted var(--rule); }
+.facts > div:nth-child(3n) { border-right: 0; }
+.facts > div:nth-child(n+4) { border-top: 1px dotted var(--rule); }
+.facts dt { font-family: var(--label); font-weight: 600; font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-soft); margin-bottom: 0.25rem; }
+.facts dd { margin: 0; font-weight: 600; font-size: 1.02rem; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.8rem; color: var(--ink-faint); }
+
+/* Field names on the card (Why, Route ahead, After the berth ...) as small-caps labels. */
+.st-key-shipcard .stMarkdown p > strong:first-child { font-family: var(--label); font-weight: 600; font-size: 0.8rem;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+.st-key-shipcard h3 { font-size: 1.6rem !important; }
+
+/* ---------- Footer: a chart's title block ---------- */
+.title-block { margin: 3.2rem auto 1rem; max-width: 760px; text-align: center; padding: 1.5rem 1.6rem 1.3rem;
+  border: 1px solid var(--ink); box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--ink); background: var(--land); }
+.title-block .tb-top { font-family: var(--label); font-weight: 600; font-size: 0.76rem; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--ink-soft); }
+.title-block .tb-title { font-family: var(--serif); font-weight: 600; font-size: 1.55rem; color: var(--ink); margin: 0.35rem 0 0.25rem; }
+.title-block .tb-meta { font-family: var(--serif); font-style: italic; color: var(--ink-soft); font-size: 0.98rem; }
+.title-block .tb-credit { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid var(--land-edge);
+  font-size: 0.86rem; color: var(--ink-soft); line-height: 1.5; }
+
+/* ---------- Focus, phones, reduced motion ---------- */
+a:focus-visible, button:focus-visible, [role="tab"]:focus-visible, input:focus-visible {
+  outline: 2px solid var(--link); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .block-container, [data-testid="stMainBlockContainer"] { padding-left: 1rem; padding-right: 1rem; }
+  .st-key-hero { padding: 1.6rem 1.1rem 0.8rem !important; background-size: 160% auto; background-position: right -120px top 30px;
+    box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--ink); }
+  .legend { border-left: 0; border-top: 1px solid var(--ink); padding: 0.9rem 0 0; }
+  .lede { font-size: 1.04rem; }
+  [data-testid="stTabs"] [role="tablist"] { gap: 1.1rem; }
+  .st-key-shipcard { padding: 1.1rem 1rem !important; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts > div { border-right: 0; border-bottom: 1px dotted var(--rule); padding-right: 0.6rem; }
+  .facts > div:nth-child(n) { border-top: 0; }
+  .facts > div:nth-last-child(-n+2) { border-bottom: 0; }
+  .facts dd { white-space: normal; font-size: 0.98rem; }
+  .title-block { padding: 1.2rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

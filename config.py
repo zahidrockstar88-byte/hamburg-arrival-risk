@@ -32,6 +32,14 @@ DEFAULT_RUN_MINUTES = 15
 # Forget ships we have not heard from in this many hours.
 FORGET_AFTER_HOURS = 72
 
+# Database (only when DATABASE_URL is set, docs/adr/0002): write new positions every this many seconds.
+DB_FLUSH_SECONDS = 5
+
+# After a lost connection, wait this long before reconnecting, doubling after each failure up to the
+# maximum, so an AISStream outage isn't hammered with reconnects.
+RECONNECT_FIRST_WAIT_S = 5
+RECONNECT_MAX_WAIT_S = 300
+
 # ---------------------------------------------------------------------------
 # Hamburg and the sea route to it
 # ---------------------------------------------------------------------------

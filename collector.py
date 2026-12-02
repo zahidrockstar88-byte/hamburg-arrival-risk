@@ -4,6 +4,10 @@ collector.py - Listens to live ship signals (AIS) and saves ships heading to Ham
 How to run it (in the VS Code terminal):
     python collector.py              -> listens for 15 minutes, then saves
     python collector.py --minutes 30 -> listens for 30 minutes
+    python collector.py --forever    -> listens until stopped (for the own server, docs/adr/0002)
+
+It always saves data/ships.json (the dashboard reads it). When DATABASE_URL is set (in .env or the
+environment) it also writes to the database every few seconds (db/store.py).
 
 You need a free API key from https://aisstream.io, saved in a file called .env:
     AISSTREAM_API_KEY=your_key_here
@@ -27,6 +31,7 @@ import websockets
 from dotenv import load_dotenv
 
 import config
+from db.store import CONNECTION_LOST, REFUSED, STOPPED, TIME_UP, TIMEOUT_S, DatabaseSink, last_heard
 from risk import is_bound_for_hamburg, sea_area
 from safety import COURSE_RANGE, SPEED_RANGE, clean_ais_text, clean_eta, clean_saved_ship, to_float, to_int
 
@@ -169,12 +174,46 @@ def handle_message(ships: dict, msg: dict) -> None:
 # ---------------------------------------------------------------------------
 # Listening loop
 # ---------------------------------------------------------------------------
-async def listen(api_key: str, minutes: float) -> None:
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def forget_old(ships: dict, now: datetime) -> None:
+    """
+    Drop ships not heard from for FORGET_AFTER_HOURS, so a collector that never stops doesn't grow forever.
+    Used only by --forever; a 15-minute run keeps everything it loaded, as before.
+    """
+    cutoff = now - timedelta(hours=config.FORGET_AFTER_HOURS)
+    for mmsi in list(ships):
+        heard = last_heard(ships[mmsi])
+        if heard is None or heard < cutoff:
+            del ships[mmsi]
+
+
+def reconnect_wait(failures: int) -> float:
+    """Seconds to wait after the given number of failed connections in a row: 5, 10, 20 ... up to 300."""
+    return min(config.RECONNECT_FIRST_WAIT_S * 2 ** (failures - 1), config.RECONNECT_MAX_WAIT_S)
+
+
+async def listen(api_key: str, minutes: float | None, sink=None,
+                 connect=websockets.connect, sleep=asyncio.sleep) -> None:
+    """
+    Listen for `minutes`, or forever when minutes is None (the own server, docs/adr/0002).
+    Saves the JSON file every minute. With a database sink (db/store.py) it also writes to the
+    database every DB_FLUSH_SECONDS and logs each connection as a listening session.
+    `connect` and `sleep` are parameters so tests can use a fake websocket and skip the waits.
+    """
     ships = load_store()
     print(f"Loaded {len(ships)} Hamburg-bound ships from earlier runs.")
-    end_time = time.monotonic() + minutes * 60
+    if sink:
+        sink.already_written(ships)
+    end_time = None if minutes is None else time.monotonic() + minutes * 60
     last_save = time.monotonic()
     received = 0
+    failures = 0      # failed connections in a row
+
+    def time_is_up() -> bool:
+        return end_time is not None and time.monotonic() >= end_time
 
     subscription = {
         "APIKey": api_key,
@@ -182,37 +221,67 @@ async def listen(api_key: str, minutes: float) -> None:
         "FilterMessageTypes": ["PositionReport", "ShipStaticData"],
     }
 
-    while time.monotonic() < end_time:
+    while not time_is_up():
+        listening = False
+        reason = TIME_UP
+        session_messages = 0
         try:
-            async with websockets.connect(config.AISSTREAM_URL, max_size=2**22) as ws:
+            async with connect(config.AISSTREAM_URL, max_size=2**22) as ws:
                 await ws.send(json.dumps(subscription))   # must be sent within 3 seconds
                 print("Connected. Listening for ships... (press Ctrl+C to stop early)")
-                while time.monotonic() < end_time:
+                listening = True
+                if sink:
+                    sink.start_session(_now())
+                last_flush = time.monotonic()
+                while not time_is_up():
+                    timeout = 30 if end_time is None else max(0.1, min(30, end_time - time.monotonic()))
                     try:
-                        raw = await asyncio.wait_for(ws.recv(), timeout=30)
+                        raw = await asyncio.wait_for(ws.recv(), timeout=timeout)
                     except asyncio.TimeoutError:
-                        continue
+                        raw = None
                     try:
-                        msg = json.loads(raw)
+                        msg = json.loads(raw) if raw is not None else None
                     except (TypeError, ValueError):
-                        continue                              # not valid JSON: ignore it
-                    if not isinstance(msg, dict):
-                        continue
-                    if "error" in msg:
+                        msg = None                            # not valid JSON: ignore it
+                    if isinstance(msg, dict) and "error" in msg:
+                        reason = REFUSED
                         sys.exit(f"AISStream refused the connection: {str(msg['error'])[:200]!r}\n"
                                  "Check that your API key in .env is correct.")
-                    handle_message(ships, msg)
-                    received += 1
+                    if isinstance(msg, dict):
+                        handle_message(ships, msg)
+                        received += 1
+                        session_messages += 1
+                        failures = 0
 
+                    if sink and time.monotonic() - last_flush >= config.DB_FLUSH_SECONDS:
+                        sink.flush(ships, session_messages, _now())
+                        last_flush = time.monotonic()
                     if time.monotonic() - last_save > 60:   # save every minute
+                        if end_time is None:
+                            forget_old(ships, _now())
                         saved = save_store(ships)
-                        left = (end_time - time.monotonic()) / 60
+                        left = "" if end_time is None else f" | {(end_time - time.monotonic()) / 60:.0f} min left"
                         print(f"  {received:,} messages | {len(ships):,} ships seen | "
-                              f"{saved} heading to Hamburg | {left:.0f} min left")
+                              f"{saved} heading to Hamburg{left}")
                         last_save = time.monotonic()
-        except (websockets.ConnectionClosed, OSError) as error:
-            print(f"Connection lost ({error}). Reconnecting in 5 seconds...")
-            await asyncio.sleep(5)
+        # InvalidHandshake: AISStream answered but refused the websocket (e.g. HTTP 503 during an outage).
+        except (websockets.ConnectionClosed, websockets.InvalidHandshake, OSError) as error:
+            reason = CONNECTION_LOST
+            failures += 1
+            print(f"Connection lost ({error}). Reconnecting in {reconnect_wait(failures):.0f} seconds...")
+        except BaseException:                 # Ctrl+C, a stopped job, or the refusal above
+            if reason != REFUSED:
+                reason = STOPPED
+            raise
+        finally:
+            if sink and listening:
+                sink.flush(ships, session_messages, _now())
+                sink.end_session(reason, _now())
+        if reason == CONNECTION_LOST:
+            wait = reconnect_wait(failures)
+            if end_time is not None:          # never wait past the end of a timed run
+                wait = min(wait, max(0.0, end_time - time.monotonic()))
+            await sleep(wait)
 
     saved = save_store(ships)
     print(f"\nDone. {received:,} messages received. {saved} Hamburg-bound ships saved to {config.LIVE_DATA_FILE}")
@@ -222,6 +291,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Collect live AIS data for ships heading to Hamburg.")
     parser.add_argument("--minutes", type=float, default=config.DEFAULT_RUN_MINUTES,
                         help=f"How long to listen (default {config.DEFAULT_RUN_MINUTES})")
+    parser.add_argument("--forever", action="store_true",
+                        help="Listen until stopped (for the own server, docs/adr/0002); --minutes is ignored")
     args = parser.parse_args()
 
     load_dotenv(config.PROJECT_DIR / ".env")
@@ -232,10 +303,22 @@ def main() -> None:
                  "2. Open the file .env in this folder\n"
                  "3. Put your key after AISSTREAM_API_KEY=  and save the file.")
 
+    sink = None
+    database_url = os.getenv("DATABASE_URL", "").strip()
+    if database_url:
+        import psycopg   # only needed when writing to the database
+        # prepare_threshold=None: no server-side prepared statements, which some connection poolers reject.
+        sink = DatabaseSink(lambda: psycopg.connect(database_url, autocommit=True, prepare_threshold=None,
+                                                    connect_timeout=TIMEOUT_S))
+        print("DATABASE_URL is set: also writing to the database.")
+
     try:
-        asyncio.run(listen(api_key, args.minutes))
+        asyncio.run(listen(api_key, None if args.forever else args.minutes, sink))
     except KeyboardInterrupt:
         print("\nStopped early. Data saved up to the last minute is kept.")
+    finally:
+        if sink:
+            sink.close()
 
 
 if __name__ == "__main__":

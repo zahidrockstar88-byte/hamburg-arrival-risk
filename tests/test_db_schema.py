@@ -1,27 +1,22 @@
 """
 Checks the real schema against a real Postgres. Run with:  python -m pytest
-Needs TEST_DATABASE_URL (GitHub Actions starts a throwaway Postgres 16 for it); skipped otherwise,
-because this Mac has no Postgres. Each run works in its own new schema and drops it afterwards.
+Needs TEST_DATABASE_URL (see tests/conftest.py); skipped otherwise, because this Mac has no Postgres.
 """
 
-import os
 import re
-import sys
-import uuid
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).parent.parent))
+from conftest import TEST_DATABASE_URL
 
-URL = os.getenv("TEST_DATABASE_URL", "").strip()
-pytestmark = pytest.mark.skipif(not URL, reason="TEST_DATABASE_URL not set (runs in GitHub Actions)")
+pytestmark = pytest.mark.skipif(not TEST_DATABASE_URL, reason="TEST_DATABASE_URL not set (runs in GitHub Actions)")
 
 psycopg = pytest.importorskip("psycopg")
 from psycopg import errors  # noqa: E402
 
 from db.migrate import discover, migrate  # noqa: E402
+from db.store import END_REASONS  # noqa: E402
 from geo.geofences import KIND_PRIORITY  # noqa: E402
 from state import port_calls  # noqa: E402
 
@@ -29,19 +24,9 @@ T = datetime(2026, 11, 14, 1, 43, 51, tzinfo=timezone.utc)
 
 
 @pytest.fixture(scope="module")
-def conn():
-    schema = f"test_{uuid.uuid4().hex[:12]}"
-    with psycopg.connect(URL, autocommit=True) as admin:
-        admin.execute(f'CREATE SCHEMA "{schema}"')
-    try:
-        # autocommit: every statement outside conn.transaction() commits at once, so no hidden
-        # transaction stays open between tests and each test's transaction() is a real one.
-        with psycopg.connect(URL, autocommit=True, options=f"-c search_path={schema}") as c:
-            assert migrate(c, discover()) == [m.name for m in discover()]
-            yield c
-    finally:
-        with psycopg.connect(URL, autocommit=True) as admin:
-            admin.execute(f'DROP SCHEMA "{schema}" CASCADE')
+def conn(schema_connect):
+    with schema_connect() as c:
+        yield c
 
 
 def assert_rejected(conn, error, sql, params=()):
@@ -75,12 +60,16 @@ def test_running_again_applies_nothing(conn):
 def test_every_table_exists(conn):
     rows = conn.execute("SELECT table_name FROM information_schema.tables WHERE table_schema = current_schema()")
     assert {r[0] for r in rows} == {"schema_migrations", "vessels", "ais_positions", "ais_static",
-                                     "hamburg_calls", "vessel_tracks"}
+                                     "hamburg_calls", "vessel_tracks", "ingest_sessions"}
 
 
 def test_track_states_and_areas_match_the_python_code(conn):
     assert allowed_words(conn, "vessel_tracks", "state") == set(port_calls.ALL_STATES)
     assert allowed_words(conn, "vessel_tracks", "area") == set(KIND_PRIORITY)
+
+
+def test_session_end_reasons_match_the_python_code(conn):
+    assert allowed_words(conn, "ingest_sessions", "end_reason") == set(END_REASONS)
 
 
 @pytest.fixture(scope="module")

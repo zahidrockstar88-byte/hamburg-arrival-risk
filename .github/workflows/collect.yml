@@ -38,6 +38,7 @@ jobs:
       # Each step that needs it gets the secret itself, so the other steps never see it.
       - name: Bring the database schema up to date
         continue-on-error: true     # a database problem must never stop the JSON file the dashboard reads
+        timeout-minutes: 3
         run: |
           if [ -n "$DATABASE_URL" ]; then python -m db.migrate; else echo "DATABASE_URL not set: skipping the database"; fi
         env:
@@ -45,6 +46,13 @@ jobs:
       - run: python collector.py --minutes 15
         env:
           AISSTREAM_API_KEY: ${{ secrets.AISSTREAM_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      - name: Run the port-call state machine on the new positions
+        continue-on-error: true     # a database problem must never stop the JSON file the dashboard reads
+        timeout-minutes: 5          # nor may a slow one: the job as a whole stops at 25 minutes
+        run: |
+          if [ -n "$DATABASE_URL" ]; then python -m db.tracks; else echo "DATABASE_URL not set: skipping the database"; fi
+        env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
       - name: Save the new data to the repository
         run: |

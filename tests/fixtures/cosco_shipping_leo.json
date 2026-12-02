@@ -1,0 +1,106 @@
+{
+  "mmsi": "477157800",
+  "name": "COSCO SHIPPING LEO",
+  "source": "Distinct positions of this ship in data/ships.json across the repository's git history (snapshot commits listed per row).",
+  "sightings": [
+    {
+      "ts": "2026-11-12T20:20:04+00:00",
+      "lat": 51.97574,
+      "lon": 4.02855,
+      "sog": 0.0,
+      "nav_status": 5,
+      "destination": "DE HAM",
+      "snapshot_commit": "87c2d4c"
+    },
+    {
+      "ts": "2026-11-13T02:08:06+00:00",
+      "lat": 51.9757,
+      "lon": 4.02849,
+      "sog": 0.0,
+      "nav_status": 5,
+      "destination": "DE HAM",
+      "snapshot_commit": "72b4053"
+    },
+    {
+      "ts": "2026-11-13T11:26:59+00:00",
+      "lat": 53.3007,
+      "lon": 4.60045,
+      "sog": 14.1,
+      "nav_status": 0,
+      "destination": "DE HAM",
+      "snapshot_commit": "f4d0822"
+    },
+    {
+      "ts": "2026-11-14T01:43:51+00:00",
+      "lat": 53.86251,
+      "lon": 9.04121,
+      "sog": 14.7,
+      "nav_status": 0,
+      "destination": "DE HAM",
+      "snapshot_commit": "f79cf08"
+    },
+    {
+      "ts": "2026-11-14T10:53:10+00:00",
+      "lat": 53.53084,
+      "lon": 9.95278,
+      "sog": 0.0,
+      "nav_status": 5,
+      "destination": "DE HAM DUMP DEHAM",
+      "snapshot_commit": "24c74c9"
+    },
+    {
+      "ts": "2026-11-14T18:29:14+00:00",
+      "lat": 53.5309,
+      "lon": 9.95277,
+      "sog": 0.0,
+      "nav_status": 5,
+      "destination": "DE HAM",
+      "snapshot_commit": "f753318"
+    },
+    {
+      "ts": "2026-11-15T06:59:17+00:00",
+      "lat": 53.53084,
+      "lon": 9.95283,
+      "sog": 0.0,
+      "nav_status": 5,
+      "destination": "DE HAM",
+      "snapshot_commit": "e034127"
+    },
+    {
+      "ts": "2026-11-15T16:41:21+00:00",
+      "lat": 53.53084,
+      "lon": 9.95274,
+      "sog": 0.0,
+      "nav_status": 5,
+      "destination": "DE HAM",
+      "snapshot_commit": "837dcd3"
+    },
+    {
+      "ts": "2026-11-16T19:53:20+00:00",
+      "lat": 53.53091,
+      "lon": 9.95276,
+      "sog": 0.0,
+      "nav_status": 5,
+      "destination": "DE HAM",
+      "snapshot_commit": "93c3c47"
+    },
+    {
+      "ts": "2026-11-17T16:21:29+00:00",
+      "lat": 54.19777,
+      "lon": 6.97207,
+      "sog": 8.4,
+      "nav_status": 0,
+      "destination": "DE HAM",
+      "snapshot_commit": "bf39b50"
+    },
+    {
+      "ts": "2026-11-18T20:46:22+00:00",
+      "lat": 51.96447,
+      "lon": 3.31483,
+      "sog": 8.1,
+      "nav_status": 0,
+      "destination": "DE HAM",
+      "snapshot_commit": "881a2ec"
+    }
+  ]
+}

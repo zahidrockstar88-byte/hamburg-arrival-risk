@@ -113,6 +113,11 @@ _Avoid_: Prediction, status (when meaning the flag)
 A ship's last known position that is too old to trust for judging its arrival.
 _Avoid_: Old data, lost ship
 
+**Stale destination**:
+A destination that still means Hamburg after the ship has already left Hamburg on this voyage. The ship no
+longer counts as Hamburg-bound until it changes its destination or comes back into the Elbe from outside.
+_Avoid_: Wrong destination, false destination
+
 ## Route
 
 **Chokepoint**:

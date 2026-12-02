@@ -267,15 +267,21 @@ def usable_speed(sog) -> float:
     return float(sog)
 
 
+# AIS navigational status codes and the "not moving" speed, shared with state/port_calls.py.
+NAV_AT_ANCHOR = 1
+NAV_MOORED = 5
+STOPPED_KN = 0.5
+
+
 def is_moored(ship: dict) -> bool:
     """
     True if the ship says it is moored (AIS status 5), or is not moving (under 0.5 knots) and is NOT at anchor.
     An anchored ship (AIS status 1) is waiting, not moored, even inside the port (GLOSSARY.md: Arrived, Waiting).
     """
-    if ship.get("nav_status") == 1:
+    if ship.get("nav_status") == NAV_AT_ANCHOR:
         return False
     sog = ship.get("sog")
-    return ship.get("nav_status") == 5 or (sog is not None and sog < 0.5)
+    return ship.get("nav_status") == NAV_MOORED or (sog is not None and sog < STOPPED_KN)
 
 
 def container_guess(ship: dict) -> dict:
@@ -350,8 +356,8 @@ def assess_ship(ship: dict, now: datetime | None = None, settings: dict | None =
     # --- Which speed do we trust? ---
     sog = ship.get("sog")
     moored_here = is_moored(ship)                      # status "moored", or not moving at all
-    in_another_port = ship.get("nav_status") == 5      # the crew says "moored" (used when not in Hamburg)
-    waiting = (sog is not None and sog < 1.0) or ship.get("nav_status") == 1   # 1 = at anchor
+    in_another_port = ship.get("nav_status") == NAV_MOORED      # the crew says "moored" (used when not in Hamburg)
+    waiting = (sog is not None and sog < 1.0) or ship.get("nav_status") == NAV_AT_ANCHOR
     stopped = waiting or in_another_port               # not moving, for whatever reason (used by eta_model.py)
     speed = usable_speed(sog)
     speed_note = "current speed" if speed == sog else "typical speed (current speed not usable)"
@@ -364,7 +370,7 @@ def assess_ship(ship: dict, now: datetime | None = None, settings: dict | None =
 
     # --- Decide the flag (first rule that matches wins) ---
     near_hamburg = total_nm <= config.ARRIVED_WITHIN_NM
-    at_anchor = ship.get("nav_status") == 1
+    at_anchor = ship.get("nav_status") == NAV_AT_ANCHOR
     if near_hamburg and moored_here:
         flag, label, reason = "🔵", "Arrived", "Ship is moored in the Port of Hamburg."
     elif near_hamburg and at_anchor:

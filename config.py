@@ -40,6 +40,11 @@ DB_FLUSH_SECONDS = 5
 RECONNECT_FIRST_WAIT_S = 5
 RECONNECT_MAX_WAIT_S = 300
 
+# How long AISStream may take to accept the websocket. The library default of 10 s was too short on
+# 2 Dec 2026: every try from GitHub timed out for 15 minutes, and from a home connection the handshake
+# took 8.2 s, close to the limit.
+AISSTREAM_OPEN_TIMEOUT_S = 30
+
 # ---------------------------------------------------------------------------
 # Hamburg and the sea route to it
 # ---------------------------------------------------------------------------

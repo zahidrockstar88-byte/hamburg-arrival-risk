@@ -90,7 +90,8 @@ def run(tmp_path, monkeypatch):
         sink, waits = RecordingSink(), []
         queue = list(connections)
 
-        def connect(url, max_size):
+        def connect(url, max_size, open_timeout):
+            assert open_timeout == collector.config.AISSTREAM_OPEN_TIMEOUT_S      # not the library's 10 s
             return queue.pop(0) if queue else FakeWebsocket([])
 
         async def no_wait(seconds):
@@ -120,6 +121,12 @@ def test_failed_connections_wait_longer_each_time_and_log_no_session(run, capsys
 def test_a_refused_handshake_reconnects_instead_of_crashing(run):
     refused = websockets.InvalidHandshake("server rejected WebSocket connection: HTTP 503")
     events, waits, _ = run([FakeWebsocket([], fail_on_open=refused), FakeWebsocket([])])
+    assert len(waits) == 1 and events[-1] == ("end", "time up")
+
+
+def test_a_handshake_that_times_out_reconnects_instead_of_crashing(run):
+    events, waits, _ = run([FakeWebsocket([], fail_on_open=TimeoutError("timed out during opening handshake")),
+                            FakeWebsocket([])])
     assert len(waits) == 1 and events[-1] == ("end", "time up")
 
 

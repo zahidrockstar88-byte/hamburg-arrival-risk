@@ -15,6 +15,11 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 TEST_DATABASE_URL = os.getenv("TEST_DATABASE_URL", "").strip()
 
 
+def empty_tables(conn) -> None:
+    """Remove every row the app writes, so a database test starts from nothing."""
+    conn.execute("TRUNCATE ingest_sessions, ais_static, ais_positions, vessel_tracks, hamburg_calls, vessels")
+
+
 @pytest.fixture(scope="module")
 def schema_connect():
     """

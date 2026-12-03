@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from conftest import TEST_DATABASE_URL
+from conftest import TEST_DATABASE_URL, empty_tables
 
 pytestmark = pytest.mark.skipif(not TEST_DATABASE_URL, reason="TEST_DATABASE_URL not set (runs in GitHub Actions)")
 
@@ -38,7 +38,7 @@ def conn(schema_connect):
 
 
 def empty(conn):
-    conn.execute("TRUNCATE ingest_sessions, ais_static, ais_positions, vessel_tracks, hamburg_calls, vessels")
+    empty_tables(conn)
     conn.execute("INSERT INTO vessels (mmsi, name, first_seen, last_seen) VALUES (%s, 'COSCO SHIPPING LEO', %s, %s)",
                  (MMSI, datetime(2026, 11, 1, tzinfo=timezone.utc), datetime(2026, 12, 31, tzinfo=timezone.utc)))
 

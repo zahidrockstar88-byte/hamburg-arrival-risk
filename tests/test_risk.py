@@ -13,6 +13,8 @@ from collector import handle_message  # noqa: E402
 from risk import (CONTAINER_LIKELY, CONTAINER_UNKNOWN, CONTAINER_UNLIKELY,  # noqa: E402
                   assess_ship, container_guess, container_terminal, distance_nm, is_bound_for_hamburg,
                   is_cargo_type, is_moored, parse_ais_eta, sea_area, shipping_line, usable_speed)
+from risk import (COLLECTION_AGING, COLLECTION_FRESH, COLLECTION_MISSED, COLLECTION_UNKNOWN,  # noqa: E402
+                  age_text, collection_age, newest_position)
 
 NOW = datetime(2026, 10, 25, 12, 0, tzinfo=timezone.utc)
 
@@ -277,3 +279,25 @@ def test_usable_speed_falls_back_to_the_typical_speed():
     assert usable_speed(3.0) == 3.0 and usable_speed(26.0) == 26.0      # the limits still count
     for not_usable in [None, float("nan"), 0.4, 2.9, 40.0]:
         assert usable_speed(not_usable) == 14.0, not_usable
+
+
+def test_the_page_warns_when_the_collection_is_old():
+    now = datetime(2026, 12, 3, 12, 0, tzinfo=timezone.utc)
+    assert collection_age(now - timedelta(hours=9), now) == (COLLECTION_FRESH, 9.0)       # a normal gap
+    assert collection_age(now - timedelta(hours=12), now)[0] == COLLECTION_AGING          # older than usual
+    assert collection_age(now - timedelta(hours=23, minutes=59), now)[0] == COLLECTION_AGING
+    assert collection_age(now - timedelta(hours=24), now)[0] == COLLECTION_MISSED         # a collection was missed
+    assert collection_age(None, now) == (COLLECTION_UNKNOWN, None)
+    assert collection_age(now + timedelta(minutes=5), now) == (COLLECTION_FRESH, 0.0)     # clock skew is not negative
+
+
+def test_collection_age_comes_from_the_newest_position_not_the_file_save_time():
+    ships = [{"last_position_utc": "2026-12-03T02:54:00+00:00"}, {"last_position_utc": "2026-12-02T20:00:00+00:00"},
+             {"last_position_utc": None}, {}]
+    assert newest_position(ships) == datetime(2026, 12, 3, 2, 54, tzinfo=timezone.utc)
+    assert newest_position([{}]) is None
+
+
+def test_ages_read_plainly():
+    assert [age_text(h) for h in (0.004, 0.4, 0.9917, 1.5, 2.5, 25, 47.6, 50, 60, 84)] == [
+        "1 min", "24 min", "1 h", "2 h", "3 h", "25 h", "2 days", "2 days", "3 days", "4 days"]

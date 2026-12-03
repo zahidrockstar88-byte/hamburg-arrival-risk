@@ -13,6 +13,7 @@ centrepiece is the approach to Hamburg: every ship placed by its distance to the
 from __future__ import annotations
 
 import json
+import os
 from html import escape
 from pathlib import Path
 from typing import NamedTuple
@@ -23,6 +24,7 @@ import altair as alt
 import pandas as pd
 import pydeck as pdk
 import streamlit as st
+from streamlit.errors import StreamlitSecretNotFoundError
 
 # Streamlit re-runs app.py after every upload but can keep OLD copies of our helper files in memory, which once
 # broke the live site ("ImportError" for a name that only exists in the new risk.py). So reload our own files
@@ -36,6 +38,7 @@ for _module in ("config", "safety", "risk", "news", "history", "operations", "vo
 
 # These imports come after the reload loop on purpose, so the "imports at the top" rule (E402) is switched off here.
 import config  # noqa: E402
+from db.read import ships_that_left_hamburg, split_left_hamburg  # noqa: E402
 from eta_model import load_model, ml_eta_for  # noqa: E402
 from history import UNKNOWN_LINE, judge, load_arrivals, scorecard  # noqa: E402
 from news import MAX_AGE_DAYS, latest_headlines  # noqa: E402
@@ -119,6 +122,40 @@ def load_live() -> tuple[list[dict], datetime | None]:
 def load_zones() -> dict:
     with open(config.RISK_ZONES_FILE, encoding="utf-8") as f:
         return json.load(f)
+
+
+def database_url() -> str:
+    """DATABASE_URL from Streamlit's secrets, or from the environment when running locally."""
+    try:
+        url = st.secrets.get("DATABASE_URL", "")
+    except StreamlitSecretNotFoundError:          # no secrets file at all, e.g. when running locally
+        url = ""
+    return (url or os.getenv("DATABASE_URL", "")).strip()
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def fetch_left_hamburg(collected: str) -> dict[str, str]:
+    """
+    The database part of load_left_hamburg, cached once per collection (and at most an hour). It raises on
+    any failure, and Streamlit never caches an exception, so a brief outage is retried on the next page view.
+    """
+    import psycopg
+    with psycopg.connect(database_url(), autocommit=True, prepare_threshold=None, connect_timeout=10) as conn:
+        return ships_that_left_hamburg(conn)
+
+
+def load_left_hamburg(collected) -> dict[str, str] | None:
+    """
+    Ships the port-call history says have already left Hamburg (db/read.py). None when no database is set up
+    or it can't be reached: the dashboard then counts every Hamburg-bound ship, as it did before.
+    """
+    if not database_url():
+        return None
+    try:
+        return fetch_left_hamburg(str(collected))
+    except Exception as error:     # noqa: BLE001 - the database is optional: never break the page, but log it
+        print(f"Port-call history unavailable: {type(error).__name__}: {str(error)[:200]}", file=sys.stderr)
+        return None
 
 
 @st.cache_data(ttl=3 * 3600, show_spinner=False)
@@ -311,12 +348,22 @@ ships, updated = load_live()
 ships = [s for s in ships if is_bound_for_hamburg(s.get("destination"))]
 if cargo_only:
     ships = [s for s in ships if is_cargo_type(s.get("ship_type")) is not False]   # keeps unknown types
+left_hamburg = load_left_hamburg(updated)
+ships, already_left = split_left_hamburg(ships, left_hamburg or {})   # stale destinations (GLOSSARY.md)
 
-rows = assess_all(ships, now, {"late_threshold_h": late_threshold, "stale_after_h": stale_after})
-if not show_arrived:
-    rows = [row for row in rows if row["Flag"] not in ARRIVAL_FLAGS]
-if containers_only:
-    rows = [row for row in rows if row["container_likely"]]
+
+def judged(found: list[dict]) -> list[dict]:
+    """Assess ships and apply the sidebar's view choices, so every count on the page uses the same rules."""
+    found_rows = assess_all(found, now, {"late_threshold_h": late_threshold, "stale_after_h": stale_after})
+    if not show_arrived:
+        found_rows = [row for row in found_rows if row["Flag"] not in ARRIVAL_FLAGS]
+    if containers_only:
+        found_rows = [row for row in found_rows if row["container_likely"]]
+    return found_rows
+
+
+rows = judged(ships)
+left_count = len(judged(already_left))
 model = load_model()
 for row in rows:
     row["ML ETA (experimental)"] = nice_time(ml_eta_for(row, model))      # "—" when there is none
@@ -360,6 +407,13 @@ with st.container(key="hero"):
     with headline_col:
         st.title(md(headline_sentence(count(LIKELY_LATE), len(df))))
         st.html(f'<p class="lede">{escape(f"{count(CHECK)} need a closer look, {count(ON_TRACK)} are on track, {count(IN_ANOTHER_PORT)} are still in another port and {reaching} have reached or are reaching Hamburg. {containers} of the {len(df)} are likely container ships.")}</p>')
+        if left_count:
+            st.caption(md(f"{left_count} more {'ship has' if left_count == 1 else 'ships have'} "
+                          "already left Hamburg but still broadcast it as their destination, so they are not "
+                          "counted (from the port-call history, updated after each collection)."))
+        elif left_hamburg is None and database_url():      # set up but unreachable right now
+            st.caption("Ships that already left Hamburg but still broadcast it as their destination can't be "
+                       "recognised right now (the port-call history is not available), so they may be counted.")
     with legend_col:
         st.html(legend_html([(LIKELY_LATE, RISK_STYLE[LIKELY_LATE].label, count(LIKELY_LATE)),
                              (CHECK, RISK_STYLE[CHECK].label, count(CHECK)),

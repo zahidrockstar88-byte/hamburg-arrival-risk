@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from conftest import TEST_DATABASE_URL
+from conftest import TEST_DATABASE_URL, empty_tables
 from db.store import (RETRY_AFTER_ERROR_S, DatabaseSink, last_heard, position_row, save_ships, start_session,
                       static_row, update_session, vessel_row)
 
@@ -60,7 +60,7 @@ def test_the_reported_eta_gets_its_year_when_the_message_arrived():
 @pytest.fixture
 def conn(schema_connect):
     with schema_connect() as c:
-        c.execute("TRUNCATE ingest_sessions, ais_static, ais_positions, vessel_tracks, hamburg_calls, vessels")
+        empty_tables(c)
         yield c
 
 

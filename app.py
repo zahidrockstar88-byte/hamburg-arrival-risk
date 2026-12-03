@@ -42,9 +42,10 @@ from db.read import ships_that_left_hamburg, split_left_hamburg  # noqa: E402
 from eta_model import load_model, ml_eta_for  # noqa: E402
 from history import UNKNOWN_LINE, judge, load_arrivals, scorecard  # noqa: E402
 from news import MAX_AGE_DAYS, latest_headlines  # noqa: E402
-from risk import (ARRIVAL_FLAGS, ARRIVED, ARRIVING, CHART_FLAGS, CHECK, IN_ANOTHER_PORT, LIKELY_LATE,  # noqa: E402
-                  NO_ETA_TO_JUDGE, ON_TRACK, assess_all, is_bound_for_hamburg, is_cargo_type, nice_time,
-                  parse_time, usable_speed)
+from risk import (ARRIVAL_FLAGS, ARRIVED, ARRIVING, CHART_FLAGS, CHECK, COLLECTION_AGING,  # noqa: E402
+                  COLLECTION_MISSED, COLLECTION_UNKNOWN, IN_ANOTHER_PORT, LIKELY_LATE, NO_ETA_TO_JUDGE, ON_TRACK,
+                  age_text, assess_all, collection_age, is_bound_for_hamburg, is_cargo_type, newest_position,
+                  nice_time, parse_time, usable_speed)
 from operations import after_berth, delay_cost, estimate_teu, money_range, total_cost  # noqa: E402
 from safety import clean_saved_ship, md, safe_link  # noqa: E402
 from voyage import compare_routes, load_asia_routes, red_sea_closed_by_region, slower_by, voyage_emissions  # noqa: E402
@@ -345,6 +346,7 @@ if not config.LIVE_DATA_FILE.exists():
     st.stop()
 
 ships, updated = load_live()
+newest = newest_position(ships)     # collection age is measured from this, not from the file's save time
 ships = [s for s in ships if is_bound_for_hamburg(s.get("destination"))]
 if cargo_only:
     ships = [s for s in ships if is_cargo_type(s.get("ship_type")) is not False]   # keeps unknown types
@@ -398,11 +400,25 @@ def count(flag: str) -> int:
 
 reaching = count(ARRIVING) + count(ARRIVED)
 containers = int(df["container_likely"].sum())
-collected = f"Ship positions collected {updated:%d %b %Y at %H:%M} UTC" if updated else "Ship positions from AIS"
+age_level, age_h = collection_age(newest, now)
+collected = (f"Newest ship position {newest:%d %b %Y at %H:%M} UTC ({age_text(age_h)} ago)"
+             if newest else "Ship positions from AIS")
+usual = f"positions normally arrive about every {config.TYPICAL_COLLECTION_GAP_HOURS} hours"
+
+# Never present old data as current: the collector runs only a few times a day (docs/adr/0002).
+if age_level == COLLECTION_MISSED:
+    st.warning(md(f"The newest ship position is {age_text(age_h)} old (received {newest:%d %b %Y at %H:%M} UTC). "
+                  f"As {usual}, at least one expected collection did not happen: the positions, flags and ETAs "
+                  f"below may be out of date."), icon=":material/schedule:")
+elif age_level == COLLECTION_UNKNOWN:
+    st.warning("The time of the newest ship position is unknown, so the flags and ETAs below may be out of date.",
+               icon=":material/schedule:")
 
 # The first screen, framed like a chart: the answer, its legend, and the approach to Hamburg.
 with st.container(key="hero"):
     st.html(f'<p class="eyebrow">Port of Hamburg <span class="quiet">Arrival risk &middot; {escape(collected)}</span></p>')
+    if age_level == COLLECTION_AGING:
+        st.markdown(f":orange[:material/schedule: **Older than usual:** {usual}.]")   # a visible note, not grey
     headline_col, legend_col = st.columns([1.6, 1], gap="large")
     with headline_col:
         st.title(md(headline_sentence(count(LIKELY_LATE), len(df))))

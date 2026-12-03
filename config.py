@@ -78,6 +78,14 @@ LATE_THRESHOLD_HOURS = 12
 # If we have no new position for this long, we can't trust the data.
 STALE_AFTER_HOURS = 24
 
+# Collection age (GLOSSARY.md): how long ago the newest ship position arrived. GitHub runs the collector only
+# 1 to 3 times a day (measured 18 Nov to 2 Dec 2026: typical gap 8.9 h, longest 21.1 h; docs/adr/0002), so the
+# page never calls itself live. Older than AGING: a visible note. Older than MISSED: at least one expected
+# collection did not happen, so a clear warning.
+TYPICAL_COLLECTION_GAP_HOURS = 9
+COLLECTION_AGING_HOURS = 12
+COLLECTION_MISSED_HOURS = 24
+
 # Speed used when a ship is stopped or its speed looks wrong (knots).
 TYPICAL_SPEED_KN = 14.0
 

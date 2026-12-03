@@ -113,6 +113,11 @@ _Avoid_: Prediction, status (when meaning the flag)
 A ship's last known position that is too old to trust for judging its arrival.
 _Avoid_: Old data, lost ship
 
+**Collection age**:
+How long ago the newest ship position arrived, across all ships. It shows whether collections are happening;
+a single ship can still have a stale position when the collection age is small.
+_Avoid_: Live data, real-time
+
 **Stale destination**:
 A destination that still means Hamburg after the ship has already left Hamburg on this voyage. The ship no
 longer counts as Hamburg-bound until it changes its destination or comes back into the Elbe from outside.

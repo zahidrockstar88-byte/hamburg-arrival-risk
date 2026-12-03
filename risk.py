@@ -162,6 +162,43 @@ def parse_time(value: str | None) -> datetime | None:
     return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
 
 
+# Collection age (GLOSSARY.md): how long ago the newest ship position arrived. Not a single ship's stale position.
+COLLECTION_FRESH, COLLECTION_AGING, COLLECTION_MISSED, COLLECTION_UNKNOWN = "fresh", "aging", "missed", "unknown"
+
+
+def newest_position(ships: list[dict]) -> datetime | None:
+    """
+    When the newest ship position arrived. The file's own save time is no use for this: the collector saves at
+    the end of every run, also a run that heard nothing (e.g. during an AISStream outage).
+    """
+    return max(filter(None, (parse_time(s.get("last_position_utc")) for s in ships)), default=None)
+
+
+def collection_age(newest: datetime | None, now: datetime) -> tuple[str, float | None]:
+    """
+    (level, hours since the newest position). "fresh" only means younger than COLLECTION_AGING_HOURS: the
+    collector runs a few times a day, so nothing on the page is live (docs/adr/0002).
+    """
+    if newest is None:
+        return COLLECTION_UNKNOWN, None
+    hours = max(0.0, (now - newest).total_seconds() / 3600)
+    if hours >= config.COLLECTION_MISSED_HOURS:
+        return COLLECTION_MISSED, hours
+    if hours >= config.COLLECTION_AGING_HOURS:
+        return COLLECTION_AGING, hours
+    return COLLECTION_FRESH, hours
+
+
+def age_text(hours: float) -> str:
+    """A plain age, rounded half up: '25 min', '7 h', '2 days'."""
+    minutes = int(hours * 60 + 0.5)
+    if minutes < 60:
+        return f"{max(1, minutes)} min"
+    if hours < 47.5:
+        return f"{int(hours + 0.5)} h"
+    return f"{int(hours / 24 + 0.5)} days"
+
+
 def parse_ais_eta(eta: dict | None, now: datetime) -> datetime | None:
     """
     Ships send their ETA as month/day/hour/minute in UTC, with NO year.

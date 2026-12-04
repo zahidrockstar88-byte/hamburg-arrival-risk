@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-04T15:20:37+00:00",
+ "updated_utc": "2026-12-04T22:54:20+00:00",
  "arrivals": [
   {
    "mmsi": "305299000",
@@ -1413,6 +1413,33 @@
    "promised_eta": null,
    "arrived_after": "2026-12-03T02:50:46+00:00",
    "arrived_by": "2026-12-04T15:17:36+00:00"
+  },
+  {
+   "mmsi": "440486000",
+   "ship": "HMM ST PETERSBURG",
+   "line": "HMM",
+   "first_seen": "2026-11-25T00:03:56+00:00",
+   "promised_eta": "2026-11-24T05:30:00+00:00",
+   "arrived_after": "2026-12-04T04:45:12+00:00",
+   "arrived_by": "2026-12-04T22:42:52+00:00"
+  },
+  {
+   "mmsi": "636015685",
+   "ship": "GSL CHRISTEL ELISABE",
+   "line": "Line unknown",
+   "first_seen": "2026-12-04T04:46:06+00:00",
+   "promised_eta": "2026-12-04T14:00:00+00:00",
+   "arrived_after": "2026-12-04T15:15:00+00:00",
+   "arrived_by": "2026-12-04T22:43:05+00:00"
+  },
+  {
+   "mmsi": "413063000",
+   "ship": "XIN NAN TONG",
+   "line": "Line unknown",
+   "first_seen": "2026-12-02T15:10:39+00:00",
+   "promised_eta": "2026-12-03T07:00:00+00:00",
+   "arrived_after": "2026-12-03T02:49:54+00:00",
+   "arrived_by": "2026-12-04T22:51:03+00:00"
   }
  ]
 }

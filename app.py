@@ -320,7 +320,9 @@ with st.sidebar:
     st.subheader("Rules")
     late_threshold = st.slider("Call a ship late when it is more than this many hours behind", 3, 48,
                                config.LATE_THRESHOLD_HOURS)
-    stale_after = st.slider("Stop trusting a position after (hours)", 2, 72, config.STALE_AFTER_HOURS)
+    stale_after = st.slider("Stop trusting a position after (hours)", 2, 72, config.STALE_AFTER_HOURS,
+                            help="Older positions are marked Data too old. Ships near Hamburg (Arrived, Arriving "
+                                 "or Waiting) keep their flag, and their status says when we last saw them.")
 
     st.subheader("Show")
     cargo_only = st.checkbox("Cargo ships only (AIS type 70-79)", value=True,
@@ -662,7 +664,8 @@ with tab_lines:
     arrivals, arrivals_updated = load_arrivals()
     if not arrivals:
         st.subheader("No arrivals recorded yet")
-        st.markdown("The scorecard fills up as the collector sees ships at sea and later moored in Hamburg.")
+        st.markdown("The scorecard fills up as the collector sees ships on their way to Hamburg and later "
+                    "moored there.")
     else:
         score_rows = scorecard(arrivals)            # first row: all ships together, then one row per line
         all_ships = score_rows[0]
@@ -670,8 +673,9 @@ with tab_lines:
         st.subheader(md(f"{all_ships['On time']} of {all_ships['Judged']} cargo ships berthed within a day of the "
                         f"ETA they first reported to us"))
         st.markdown(md(
-            f"Built from {len(arrivals)} real arrivals of cargo ships we saw at sea and later saw moored in "
-            f"Hamburg. {known_lines} of them have a known shipping line so far; the rest are grouped as "
+            f"Built from {len(arrivals)} real arrivals of cargo ships we saw on their way to Hamburg (before the "
+            f"final approach) and later saw moored in Hamburg. "
+            f"{known_lines} of them have a known shipping line so far; the rest are grouped as "
             f"{UNKNOWN_LINE}. A ship counts as on time if it berthed within {config.ON_TIME_TOLERANCE_HOURS} hours "
             f"of its promise, either way. A buyer of sea freight would use this to choose shipping lines and "
             f"negotiate with them."))
@@ -846,8 +850,9 @@ with tab_method:
    late** when the calculated ETA is more than the late limit (sidebar) after the ETA the crew reports. If
    that ETA had already passed when we last saw the ship, the same limit applies: under it, the ship is
    shown as **Reported ETA passed, under the late limit**. A ship moored in another port is shown as
-   **In another port**, and a ship moored in Hamburg as **Arrived**; if we last saw it there longer ago than
-   the position limit, the status says how long ago, because it may have left since.
+   **In another port**, and a ship moored in Hamburg as **Arrived**. For ships near Hamburg (Arrived,
+   Arriving or Waiting) last seen longer ago than the position limit, the status says how long ago, because
+   they may have moved since.
 6. **Container ship?** AIS only says "cargo ship". We guess "container ship" when the name starts or ends
    with a container line's word (for example `MSC`, `MAERSK`, `CMA CGM`, `EVER`), or when a ship is moored
    at a Hamburg container terminal (Waltershof, Altenwerder, Tollerort). The table shows which clue was used.
@@ -855,10 +860,12 @@ with tab_method:
 7. **News**, shown under "What could hold ships up" and in full in the News and disruptions tab: headlines
    from maritime news sites and Google News (English and German).
    A headline is kept only if it names a place on the way to Hamburg **and** a disruption (storm, strike,
-   closure, congestion, accident, attack), from the last 7 days. Plain keyword matching, no AI, so nothing is
-   invented.
-8. **Shipping lines** (procurement view): from the saved history we rebuild every cargo ship we saw at sea and
-   later saw moored in Hamburg, and check it against the ETA it first reported. We only look a few times a day
+   closure, congestion, accident, attack), from the last 7 days. Red Sea and Strait of Hormuz headlines about
+   ships are kept even without such a word, labelled **Route update**, because conflict there changes routes.
+   Plain keyword matching, no AI, so nothing is invented.
+8. **Shipping lines** (procurement view): from the saved history we rebuild every cargo ship we saw on its way
+   to Hamburg (before the final approach) and later saw moored in Hamburg, and check it against the reported ETA
+   it first sent. We only look a few times a day
    (typically about 9 hours apart), so each berthing is a time window; a ship is judged on time or late only when the whole window agrees.
 9. **After the berth**: ship size (TEU) from its length (never from its draught, which changes with the load); the
    share unloaded in Hamburg, the average number of cranes and their speed give an unloading time; then yard
@@ -897,8 +904,9 @@ with tab_method:
             # The model file is written by a bot (see eta_model.load_model), so its values go through md() too.
             st.markdown(
                 f"A straight-line model learned from **{md(model['ships'])} ships** ({md(model['examples'])} "
-                f"examples) that we saw at sea and later saw moored in Hamburg, across {md(model['snapshots'])} "
-                f"data snapshots:  \nreal hours ≈ {a:.2f} × calculated hours "
+                f"examples) that we saw on their way to Hamburg (before the final approach) and later saw "
+                f"moored in Hamburg, across {md(model['snapshots'])} data snapshots:  \n"
+                f"real hours ≈ {a:.2f} × calculated hours "
                 f"+ {b:.1f} if the ship is not moving (waiting or in another port) + {c:.1f}")
             accuracy = md(ml_accuracy(model))
             if not ml_is_better(model):
@@ -908,8 +916,8 @@ with tab_method:
             st.caption(f"Retrained automatically after each data collection. Last trained {md(trained)}. "
                        "Arrival times are only known to within the gap between snapshots (typically about 9 hours), "
                        "and only "
-                       "ships seen at sea and later moored in Hamburg while we were collecting count, so long trips are "
-                       "under-represented.")
+                       "ships seen on their way and later moored in Hamburg while we were collecting count, so long "
+                       "trips are under-represented.")
         else:
             st.markdown("Not enough ships have been seen arriving yet to train a model.")
     with limits:

@@ -9,7 +9,8 @@ How it works:
      (storm, fog, strike, closure, congestion, collision, attack...) AND is about ships
      (a shipping word like "port", "vessel", "Hafen", or a maritime place like "HHLA").
      Attacks in conflict zones like the Red Sea or Hormuz, and storms at sea (North Sea,
-     Channel), count without a shipping word.
+     Channel), count without a shipping word. Red Sea and Hormuz headlines about ships are also kept
+     without a disruption word, labelled "Route update".
   3. Keep only the last few days, newest first, grouped into "near Hamburg"
      (can delay ships arriving in the next days) and "further along the route".
 

@@ -11,7 +11,7 @@ and commits `data/ships.json` to git. Training replays the git history. That has
   within the gap between two runs. Every accuracy figure and every model label inherits that error.
   The schedule says every 3 hours, but GitHub delays or drops scheduled runs when it is busy. Measured
   over 18 Nov to 2 Dec 2026: 36 runs in 15 days (1 to 3 a day, not 8), a typical gap of 8.9 hours and
-  a longest gap of 21.1 hours. One run (29 Nov, 17:57 UTC) also failed when AISStream refused
+  a longest gap of 21.1 hours (a 25.9-hour gap followed on 3-4 Dec). One run (29 Nov, 17:57 UTC) also failed when AISStream refused
   connections with HTTP 503; the B4 collector retries instead of crashing.
 - **No voyage state.** A ship counts as "bound for Hamburg" only because its destination text says so.
   A ship that has already left Hamburg but still broadcasts `DE HAM` is shown as Hamburg-bound and likely late
@@ -37,6 +37,10 @@ Two stages, one codebase.
   (the data only changes a few times a day).
 - Schema changes are numbered SQL files in `db/migrations`, applied in order by `db/migrate.py`.
   They are forward only: a file that has run is never edited, and changes go in a new file.
+
+> Status (Dec 2026): the collector writes to Neon as well as git; the dashboard still reads data/ships.json
+> and uses the database only for ships that already left Hamburg; history and the ML model still read git.
+> Moving those to the database is still to do.
 
 **Stage 2 (from about late February 2027, about €20)**
 - The same collector runs continuously on a small EU server as a systemd service.

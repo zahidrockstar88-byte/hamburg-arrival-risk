@@ -7,7 +7,7 @@ Read this until you can explain each part in your own words. Interviewers care m
 
 ## The 30-second pitch
 
-> "I built a dashboard that watches container ships heading to Hamburg using live AIS data.
+> "I built a dashboard that watches container ships heading to Hamburg using AIS ship data it collects 1 to 3 times a day.
 > For each ship it measures the remaining distance along the real sea route, calculates when the ship
 > can arrive at its current speed, and compares that with the ETA the crew reported.
 > If the gap is large, or the data is old, or the ship is waiting at anchor, it gets a risk flag.
@@ -54,9 +54,10 @@ It picks only the waypoints still ahead, based on which sea area the ship is in.
 
 | Flag | Rule | Why it matters |
 |---|---|---|
-| Arrived | Within 15 nm of Hamburg and moored | This is the arrival: moored at a Hamburg berth (if the position is 24+ hours old, the status says how long ago we last saw it: it may have left) |
-| Arriving | Within 15 nm of Hamburg, still moving | Final approach, nothing left to judge (old positions labelled the same way) |
-| 🟡 Data too old | No position for 24+ hours | Can't trust anything else |
+| Arrived | Within 15 nm of Hamburg and moored | This is the arrival: moored at a Hamburg berth (if the position is older than the position limit, 24 h by default, the status says how long ago we last saw it: it may have left) |
+| Arriving | Within 15 nm of Hamburg, still moving | Final approach, nothing left to judge (old positions labelled the same way as for Arrived) |
+| 🟡 Waiting (near Hamburg) | At anchor within 15 nm of Hamburg | Not arrived until moored: waiting for a berth, tide or pilot |
+| 🟡 Data too old | Position older than the position limit (24 h by default, a sidebar setting) | Can't trust anything else |
 | In another port | Moored at a berth elsewhere (e.g. Rotterdam) | Working cargo before sailing to Hamburg: normal, departure time unknown |
 | 🟡 Waiting | At anchor, or under 1 kn at sea | Waiting for berth, tide or pilot: a real delay signal |
 | 🟡 No ETA sent | Crew entered no valid ETA | Nothing to compare |
@@ -91,11 +92,11 @@ AIS only says "cargo ship" (types 70–79). It never says what is on board. So t
 **"How accurate is it?"**
 "It's not trying to predict the exact arrival. It flags ETAs that don't fit the distance and speed.
 Ships slow down to save fuel, wait for berths and follow tides, so a calculated ETA is a sanity check."
-*(After your first live runs, compare 3 ships with their real arrival and quote the result. Much stronger answer.)*
+*(After your first real collection runs, compare 3 ships with their real arrival and quote the result. Much stronger answer.)*
 
 **"Did you use machine learning?"**
 "Yes, as an experiment, and I measure it honestly. A GitHub Action saves a snapshot a few times a day (it is
-scheduled every 3 hours, but GitHub runs it only 1 to 3 times a day), and git keeps every version, so I rebuild which ships were at sea and when they really arrived. A straight-line model
+scheduled every 3 hours, but GitHub runs it only 1 to 3 times a day), and git keeps every version, so I rebuild which ships were on their way and when they really arrived. A straight-line model
 learns how far off the calculated ETA usually is. I test it with 'leave one ship out': each ship is predicted
 by a model that never saw it. At first it was *not* better than the plain calculation (about 9 h average error
 for both), because it learned from the wrong moment: the first sighting near Hamburg instead of berthing. Once I
@@ -108,8 +109,9 @@ its limits."
 "Public RSS feeds: maritime news sites (gCaptain, Splash247, The Loadstar, Hellenic Shipping News,
 Container News) and Google News searches in English and German for the Port of Hamburg, the Elbe and nearby
 waters. A headline is kept only if it names a place on the way to Hamburg, a disruption (storm, strike,
-closure, congestion, accident, attack) and is clearly about ships, from the last 7 days. Disruptions near
-Hamburg are shown first, because they can delay ships arriving in the next days. I chose no AI on purpose:
+closure, congestion, accident, attack) and is clearly about ships, from the last 7 days. The exception is the
+Red Sea and Hormuz: news about ships there is kept even without a disruption word, labelled 'Route
+update', because conflict there changes routes. Disruptions near Hamburg are shown first, because they can delay ships arriving in the next days. I chose no AI on purpose:
 keyword matching can't invent facts, and the reader clicks through to the original article."
 
 **"Why only Hamburg?"**

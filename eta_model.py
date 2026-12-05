@@ -10,7 +10,8 @@ The idea in plain words:
 Where the examples come from:
   The GitHub Action saves data/ships.json a few times a day, and git keeps every
   saved version. So the git history is a list of snapshots. For each ship we
-  look for: "seen out at sea in one snapshot" -> "seen moored in Hamburg in a later one".
+  look for: "seen on its way, before the final approach, in one snapshot" -> "seen moored in Hamburg in a
+  later one".
   That gives one example: what we calculated then, and how long it really took.
 
 The model:
@@ -187,7 +188,8 @@ def main() -> None:
         json.dump(model, f, indent=1)
     print(f"Snapshots: {model['snapshots']}, examples: {model['examples']}, ships: {model['ships']}")
     if model["coefficients"] is None:
-        print(f"Not trained: need at least {MIN_SHIPS_TO_TRAIN} ships that were seen at sea and then arriving.")
+        print(f"Not trained: need at least {MIN_SHIPS_TO_TRAIN} ships that were seen on their way to Hamburg "
+              "and then arriving.")
     else:
         a, b, c = model["coefficients"]
         print(f"Model: real hours = {a:.2f} × calculated hours + {b:.1f} if not moving + {c:.1f}")

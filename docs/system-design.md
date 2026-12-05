@@ -39,7 +39,7 @@ There are no accounts today. Everyone sees the same public data.
 | Database | Neon free Postgres | Postgres 16 on the server |
 | Port-call state machine (`state/`) | Runs after each collection | Runs every 5 min |
 | Geofences (`geo/`) | GeoJSON in the repo | Same |
-| Dashboard | Streamlit Community Cloud, reads the database | Same, reads a read-only API |
+| Dashboard | Streamlit Community Cloud; reads data/ships.json, and the database only for ships that already left Hamburg (reading positions from the database is planned) | Same, reads a read-only API |
 
 ## Out of scope for now
 

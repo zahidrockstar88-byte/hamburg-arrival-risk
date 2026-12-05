@@ -107,10 +107,14 @@ _Avoid_: Delay (it is a choice, not a disruption)
 **Risk flag**:
 The judgement shown for each ship: Likely late, Check, On track, In another port, Arriving or Arrived.
 It is a warning, not a forecast.
+Check covers a stale position away from Hamburg, a ship waiting, no reported ETA, and a reported ETA that had
+already passed but is within the late limit.
 _Avoid_: Prediction, status (when meaning the flag)
 
 **Stale position**:
 A ship's last known position that is too old to trust for judging its arrival.
+Ships near Hamburg (Arrived, Arriving or Waiting) keep their flag with a stale position; their status says when
+we last saw them.
 _Avoid_: Old data, lost ship
 
 **Collection age**:

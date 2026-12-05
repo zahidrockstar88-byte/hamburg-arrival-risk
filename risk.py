@@ -408,6 +408,7 @@ def assess_ship(ship: dict, now: datetime | None = None, settings: dict | None =
     # --- Decide the flag (first rule that matches wins) ---
     near_hamburg = total_nm <= config.ARRIVED_WITHIN_NM
     at_anchor = ship.get("nav_status") == NAV_AT_ANCHOR
+    stale = age_h > s["stale_after_h"]
     if near_hamburg and moored_here:
         flag, label, reason = "🔵", "Arrived", "Ship is moored in the Port of Hamburg."
     elif near_hamburg and at_anchor:
@@ -416,7 +417,7 @@ def assess_ship(ship: dict, now: datetime | None = None, settings: dict | None =
                   "It has not arrived until it is moored.")
     elif near_hamburg:
         flag, label, reason = "⚪", "Arriving", "Ship is on its final approach, close to the Port of Hamburg."
-    elif age_h > s["stale_after_h"]:
+    elif stale:
         flag, label = "🟡", "Data too old"
         reason = f"Last position is {age_h:.0f} h old. The ship may have left our receiver range."
     elif in_another_port:
@@ -430,9 +431,16 @@ def assess_ship(ship: dict, now: datetime | None = None, settings: dict | None =
     elif reported_eta is None:
         flag, label = "🟡", "No ETA sent"
         reason = "The crew has not entered a valid ETA, so we can't compare."
-    elif reported_eta < now and total_nm > 50:
-        flag, label = "🔴", "ETA already passed"
-        reason = f"The ship's ETA has passed but it is still {total_nm:.0f} nm away."
+    elif reported_eta < last_seen:
+        # Judged at the last position, not now: an ETA that passed since then proves nothing about the ship.
+        passed_reason = (f"Its reported ETA had already passed when we last saw it, {total_nm:.0f} nm from "
+                         f"Hamburg. At {speed:.1f} kn it needs {hours_to_go:.0f} h more, about {delay_h:.0f} h "
+                         f"after that ETA")
+        if delay_h > s["late_threshold_h"]:
+            flag, label, reason = "🔴", f"Likely late (~{delay_h:.0f} h)", passed_reason + "."
+        else:
+            flag, label = "🟡", "Reported ETA passed, under the late limit"
+            reason = f"{passed_reason}, within the late limit of {s['late_threshold_h']:.0f} h."
     elif delay_h > s["late_threshold_h"]:
         flag, label = "🔴", f"Likely late (~{delay_h:.0f} h)"
         reason = (f"At {speed:.1f} kn it needs {hours_to_go:.0f} h for {total_nm:.0f} nm. "
@@ -444,6 +452,10 @@ def assess_ship(ship: dict, now: datetime | None = None, settings: dict | None =
     else:
         flag, label = "🟢", "On track"
         reason = f"Reported ETA fits the distance at {speed:.1f} kn (difference {delay_h:+.0f} h)."
+    if near_hamburg and stale:     # keeps its flag (nothing left to judge), but must not look current
+        label = f"{label}, last seen {age_text(age_h)} ago"
+        since = "left" if flag in ARRIVAL_FLAGS else "berthed or left"     # at anchor: not arrived yet
+        reason += f" We last saw it {age_text(age_h)} ago, so it may have {since} since."
 
     container = container_guess(ship)
 

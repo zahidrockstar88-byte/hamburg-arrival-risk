@@ -301,3 +301,59 @@ def test_collection_age_comes_from_the_newest_position_not_the_file_save_time():
 def test_ages_read_plainly():
     assert [age_text(h) for h in (0.004, 0.4, 0.9917, 1.5, 2.5, 25, 47.6, 50, 60, 84)] == [
         "1 min", "24 min", "1 h", "2 h", "3 h", "25 h", "2 days", "2 days", "3 days", "4 days"]
+
+
+# Claims audit, Dec 2026: "ETA already passed" ignored the late limit and judged an old position against now.
+BIGHT = {"lat": 54.0, "lon": 7.5, "sog": 16.0}        # German Bight, under way: a few hours from Hamburg
+
+
+def ais_eta(t):
+    return {"Month": t.month, "Day": t.day, "Hour": t.hour, "Minute": t.minute}
+
+
+def test_a_passed_eta_under_the_late_limit_is_a_check_not_late():
+    hours = assess_ship(ship(**BIGHT, eta=eta_in(5)), NOW)["calc_hours"]
+    passed = ship(**BIGHT, eta=ais_eta(NOW - timedelta(hours=1)))             # due an hour ago, ~hours behind
+    row = assess_ship(passed, NOW)
+    assert hours + 1 < 12 and row["Distance (nm)"] > 50
+    assert (row["Flag"], row["Status"]) == ("🟡", "Reported ETA passed, under the late limit")
+    stricter = assess_ship(passed, NOW, {"late_threshold_h": 3})           # the sidebar's limit decides
+    assert stricter["Flag"] == "🔴" and stricter["Status"].startswith("Likely late")
+    assert "already passed" in stricter["Why"]
+
+
+def test_a_long_passed_eta_is_likely_late():
+    row = assess_ship(ship(**BIGHT, eta=ais_eta(NOW - timedelta(hours=30))), NOW)
+    assert row["Flag"] == "🔴" and row["Status"].startswith("Likely late") and "already passed" in row["Why"]
+
+
+def test_an_eta_that_passed_after_the_last_position_is_judged_normally():
+    # We saw the ship a while ago, with an ETA that still fitted; that ETA has passed since. The old position
+    # can't show the ship is still far away, so it is judged by distance and speed as usual.
+    hours = assess_ship(ship(**BIGHT, eta=eta_in(5)), NOW)["calc_hours"]
+    seen = NOW - timedelta(hours=hours + 2)
+    row = assess_ship(ship(**BIGHT, last_position_utc=seen.isoformat(),
+                           eta=ais_eta(seen + timedelta(hours=hours))), NOW)
+    assert hours + 2 < 24 and row["Flag"] == "🟢"
+
+
+def test_an_old_position_near_hamburg_keeps_its_flag_and_says_how_old():
+    old = (NOW - timedelta(hours=35)).isoformat()
+    moored = assess_ship(ship(lat=53.5399, lon=9.9070, sog=0, nav_status=5, last_position_utc=old), NOW)
+    assert (moored["Flag"], moored["Status"]) == ("🔵", "Arrived, last seen 35 h ago")
+    assert "may have left" in moored["Why"]
+    approaching = assess_ship(ship(lat=53.55, lon=9.85, sog=8.0, last_position_utc=old), NOW)
+    assert (approaching["Flag"], approaching["Status"]) == ("⚪", "Arriving, last seen 35 h ago")
+    fresh = assess_ship(ship(lat=53.5399, lon=9.9070, sog=0, nav_status=5), NOW)
+    assert fresh["Status"] == "Arrived"
+    stricter = assess_ship(ship(lat=53.5399, lon=9.9070, sog=0, nav_status=5,
+                                last_position_utc=(NOW - timedelta(hours=10)).isoformat()), NOW,
+                           {"stale_after_h": 6})                            # the sidebar's age limit decides
+    assert stricter["Status"] == "Arrived, last seen 10 h ago"
+
+
+def test_an_old_position_at_anchor_near_hamburg_has_not_arrived():
+    old = (NOW - timedelta(hours=35)).isoformat()
+    anchored = assess_ship(ship(lat=53.6, lon=9.7, sog=0.0, nav_status=1, last_position_utc=old), NOW)
+    assert (anchored["Flag"], anchored["Status"]) == ("🟡", "Waiting, last seen 35 h ago")
+    assert "may have berthed or left" in anchored["Why"]

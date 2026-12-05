@@ -542,9 +542,9 @@ with tab_ships:
         st.markdown("No likely container ship is running late right now, so there is no delay cost to estimate.")
     elif not costed.empty:
         total_low, total_high = total_cost(list(costed["cost"]))
-        ships_word = "ship we can size is" if len(costed) == 1 else "ships we can size are"
-        st.markdown(md(f"The {len(costed)} late container {ships_word} costing roughly "
-                       f"{money_range(total_low, total_high)} in ship time and tied-up cargo."))
+        ships_word = "ship we can size arrives" if len(costed) == 1 else "ships we can size arrive"
+        st.markdown(md(f"If the {len(costed)} late container {ships_word} as calculated, the delay would cost "
+                       f"roughly {money_range(total_low, total_high)} in ship time and tied-up cargo."))
     if unsized:
         its, their = ("its", "its") if len(unsized) == 1 else ("their", "their")
         st.markdown(md(f"No cost yet for {', '.join(unsized)}: {its} length hasn't been reported, so {their} size "
@@ -842,8 +842,12 @@ with tab_method:
 3. We measure the distance along the usual sea route (for example Gibraltar → Ushant → Dover Strait → Elbe),
    then the River Elbe at a lower speed, plus a short buffer for the pilot and berthing.
 4. Distance ÷ speed gives a **calculated ETA**. We compare it with the ETA the crew reported.
-5. A big gap, an old position, a ship waiting at anchor or a missing ETA gets a flag. A ship moored in
-   another port is shown as **In another port**, and a ship moored in Hamburg as **Arrived**.
+5. A big gap, an old position, a ship waiting at anchor or a missing ETA gets a flag. A ship is **Likely
+   late** when the calculated ETA is more than the late limit (sidebar) after the ETA the crew reports. If
+   that ETA had already passed when we last saw the ship, the same limit applies: under it, the ship is
+   shown as **Reported ETA passed, under the late limit**. A ship moored in another port is shown as
+   **In another port**, and a ship moored in Hamburg as **Arrived**; if we last saw it there longer ago than
+   the position limit, the status says how long ago, because it may have left since.
 6. **Container ship?** AIS only says "cargo ship". We guess "container ship" when the name starts or ends
    with a container line's word (for example `MSC`, `MAERSK`, `CMA CGM`, `EVER`), or when a ship is moored
    at a Hamburg container terminal (Waltershof, Altenwerder, Tollerort). The table shows which clue was used.

@@ -86,6 +86,16 @@ TYPICAL_COLLECTION_GAP_HOURS = 9
 COLLECTION_AGING_HOURS = 12
 COLLECTION_MISSED_HOURS = 24
 
+# Weekly pipeline health check (db/health.py, .github/workflows/health.yml). Limits are generous on purpose:
+# GitHub's schedule is unreliable (longest measured gap 21.1 h), and a check that cries wolf gets ignored.
+HEALTH_WINDOW_DAYS = 7                  # how far back the check looks
+HEALTH_MAX_GAP_HOURS = 36               # longest allowed gap between collection sessions, or since the last one
+HEALTH_EMPTY_SESSIONS_IN_A_ROW = 3      # this many sessions in a row with 0 messages = an AISStream outage
+HEALTH_STATE_JOB_LAG_HOURS = 24         # newest position this much newer than the newest track = state job stuck
+HEALTH_OPEN_CALL_DAYS = 10              # a Hamburg call open this long may be a missed departure (information)
+NEON_STORAGE_BYTES = 1_000_000_000      # Neon free plan storage (checked 25 Nov 2026, docs/adr/0002)
+HEALTH_DB_WARN_SHARE, HEALTH_DB_FAIL_SHARE = 0.7, 0.9
+
 # Speed used when a ship is stopped or its speed looks wrong (knots).
 TYPICAL_SPEED_KN = 14.0
 

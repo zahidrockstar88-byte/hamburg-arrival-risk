@@ -1,0 +1,35 @@
+# Weekly, read-only check that the collection pipeline still works (db/health.py): collections happening,
+# messages received, state job running, database size. The report appears on the run's summary page.
+# A FAIL or WARN fails the run; GitHub then emails whoever last edited this schedule (the owner, here), if their
+# notification settings allow it. Nothing is ever changed.
+name: Pipeline health
+
+on:
+  schedule:
+    - cron: "23 7 * * 1"     # Mondays 07:23 UTC (GitHub may start it later)
+  workflow_dispatch:          # run it by hand from the Actions tab
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pipeline-health
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Same pinned commit IDs as collect.yml.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5.6.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Check the pipeline
+        run: |
+          if [ -z "$DATABASE_URL" ]; then echo "DATABASE_URL secret is missing, so the pipeline can't be checked"; exit 1; fi
+          python -m db.health
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}

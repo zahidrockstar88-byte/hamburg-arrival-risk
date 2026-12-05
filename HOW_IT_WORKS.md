@@ -54,14 +54,14 @@ It picks only the waypoints still ahead, based on which sea area the ship is in.
 
 | Flag | Rule | Why it matters |
 |---|---|---|
-| Arrived | Within 15 nm of Hamburg and moored | This is the arrival: moored at a Hamburg berth |
-| Arriving | Within 15 nm of Hamburg, still moving | Final approach, nothing left to judge |
+| Arrived | Within 15 nm of Hamburg and moored | This is the arrival: moored at a Hamburg berth (if the position is 24+ hours old, the status says how long ago we last saw it: it may have left) |
+| Arriving | Within 15 nm of Hamburg, still moving | Final approach, nothing left to judge (old positions labelled the same way) |
 | 🟡 Data too old | No position for 24+ hours | Can't trust anything else |
 | In another port | Moored at a berth elsewhere (e.g. Rotterdam) | Working cargo before sailing to Hamburg: normal, departure time unknown |
 | 🟡 Waiting | At anchor, or under 1 kn at sea | Waiting for berth, tide or pilot: a real delay signal |
 | 🟡 No ETA sent | Crew entered no valid ETA | Nothing to compare |
-| 🔴 ETA already passed | Reported ETA is in the past, ship still 50+ nm away | Clearly out of date |
-| 🔴 Likely late | Calculated ETA is 12+ hours after reported ETA | Reported ETA looks unrealistic |
+| 🔴 Likely late | Calculated ETA is more than the late limit (12 h by default) after reported ETA | Reported ETA looks unrealistic |
+| 🟡 Reported ETA passed, under the late limit | Reported ETA had already passed at the last position, but the delay is within the late limit | Out of date, but not by much |
 | 🟢 On track | Everything else | |
 
 The 12-hour limit is a setting you can change in the sidebar.

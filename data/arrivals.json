@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-07T00:40:37+00:00",
+ "updated_utc": "2026-12-07T14:07:11+00:00",
  "arrivals": [
   {
    "mmsi": "305299000",
@@ -1566,6 +1566,69 @@
    "promised_eta": "2026-12-01T16:00:00+00:00",
    "arrived_after": "2026-11-30T00:37:16+00:00",
    "arrived_by": "2026-12-07T00:35:50+00:00"
+  },
+  {
+   "mmsi": "219836000",
+   "ship": "MADRID MAERSK",
+   "line": "Maersk",
+   "first_seen": "2026-12-04T22:50:19+00:00",
+   "promised_eta": "2026-12-06T20:00:00+00:00",
+   "arrived_after": "2026-12-07T00:36:13+00:00",
+   "arrived_by": "2026-12-07T13:52:48+00:00"
+  },
+  {
+   "mmsi": "636022113",
+   "ship": "ZIM VIETNAM",
+   "line": "ZIM",
+   "first_seen": "2026-12-05T18:21:58+00:00",
+   "promised_eta": "2026-12-06T16:00:00+00:00",
+   "arrived_after": "2026-12-06T08:01:26+00:00",
+   "arrived_by": "2026-12-07T13:53:50+00:00"
+  },
+  {
+   "mmsi": "563052100",
+   "ship": "MONTE TAMARO",
+   "line": "Line unknown",
+   "first_seen": "2026-12-05T08:05:49+00:00",
+   "promised_eta": "2026-12-07T06:00:00+00:00",
+   "arrived_after": "2026-12-07T00:28:22+00:00",
+   "arrived_by": "2026-12-07T13:58:33+00:00"
+  },
+  {
+   "mmsi": "255805680",
+   "ship": "WES ELISA",
+   "line": "Line unknown",
+   "first_seen": "2026-12-06T07:57:10+00:00",
+   "promised_eta": "2026-12-06T22:00:00+00:00",
+   "arrived_after": "2026-12-06T18:05:09+00:00",
+   "arrived_by": "2026-12-07T14:00:07+00:00"
+  },
+  {
+   "mmsi": "247342300",
+   "ship": "GRANDE LUANDA",
+   "line": "Line unknown",
+   "first_seen": "2026-12-07T00:35:56+00:00",
+   "promised_eta": "2026-12-07T06:00:00+00:00",
+   "arrived_after": "2026-12-07T00:35:56+00:00",
+   "arrived_by": "2026-12-07T14:00:23+00:00"
+  },
+  {
+   "mmsi": "270373000",
+   "ship": "MARGIT",
+   "line": "Line unknown",
+   "first_seen": "2026-12-07T00:37:23+00:00",
+   "promised_eta": "2026-12-08T16:15:00+00:00",
+   "arrived_after": "2026-12-07T00:37:23+00:00",
+   "arrived_by": "2026-12-07T14:02:30+00:00"
+  },
+  {
+   "mmsi": "215801000",
+   "ship": "ATLANTIC SUN",
+   "line": "Line unknown",
+   "first_seen": "2026-12-06T18:10:16+00:00",
+   "promised_eta": "2026-12-06T23:30:00+00:00",
+   "arrived_after": "2026-12-07T00:34:57+00:00",
+   "arrived_by": "2026-12-07T14:03:51+00:00"
   }
  ]
 }

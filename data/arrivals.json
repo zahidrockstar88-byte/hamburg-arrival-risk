@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-08T04:45:30+00:00",
+ "updated_utc": "2026-12-08T19:04:02+00:00",
  "arrivals": [
   {
    "mmsi": "305299000",
@@ -1647,6 +1647,42 @@
    "promised_eta": "2026-12-05T19:00:00+00:00",
    "arrived_after": "2026-12-06T00:27:11+00:00",
    "arrived_by": "2026-12-08T04:42:35+00:00"
+  },
+  {
+   "mmsi": "215217000",
+   "ship": "CMA CGM AQUILA",
+   "line": "CMA CGM",
+   "first_seen": "2026-12-04T15:15:17+00:00",
+   "promised_eta": "2026-12-08T14:00:00+00:00",
+   "arrived_after": "2026-12-08T04:38:09+00:00",
+   "arrived_by": "2026-12-08T18:47:35+00:00"
+  },
+  {
+   "mmsi": "440009000",
+   "ship": "HMM DRIVE",
+   "line": "HMM",
+   "first_seen": "2026-12-05T08:15:35+00:00",
+   "promised_eta": "2026-12-06T09:00:00+00:00",
+   "arrived_after": "2026-12-07T14:02:20+00:00",
+   "arrived_by": "2026-12-08T18:54:18+00:00"
+  },
+  {
+   "mmsi": "218851000",
+   "ship": "GUAYAQUIL EXPRESS",
+   "line": "Hapag-Lloyd",
+   "first_seen": "2026-12-06T07:57:41+00:00",
+   "promised_eta": "2026-12-07T01:00:00+00:00",
+   "arrived_after": "2026-12-08T04:41:50+00:00",
+   "arrived_by": "2026-12-08T19:00:22+00:00"
+  },
+  {
+   "mmsi": "210843000",
+   "ship": "AAL GENOA",
+   "line": "Line unknown",
+   "first_seen": "2026-12-05T18:28:10+00:00",
+   "promised_eta": "2026-12-05T15:00:00+00:00",
+   "arrived_after": "2026-12-07T14:03:54+00:00",
+   "arrived_by": "2026-12-08T19:00:23+00:00"
   }
  ]
 }

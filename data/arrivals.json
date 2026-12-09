@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-09T06:11:57+00:00",
+ "updated_utc": "2026-12-09T21:38:01+00:00",
  "arrivals": [
   {
    "mmsi": "305299000",
@@ -1737,6 +1737,42 @@
    "promised_eta": "2026-12-07T06:00:00+00:00",
    "arrived_after": "2026-12-07T14:02:37+00:00",
    "arrived_by": "2026-12-09T06:08:57+00:00"
+  },
+  {
+   "mmsi": "376205000",
+   "ship": "AMADEUS",
+   "line": "Line unknown",
+   "first_seen": "2026-12-04T15:11:05+00:00",
+   "promised_eta": "2026-12-06T22:00:00+00:00",
+   "arrived_after": "2026-12-08T04:36:29+00:00",
+   "arrived_by": "2026-12-09T21:24:59+00:00"
+  },
+  {
+   "mmsi": "636026604",
+   "ship": "ONE TRUTH",
+   "line": "Ocean Network Express (ONE)",
+   "first_seen": "2026-12-03T02:41:33+00:00",
+   "promised_eta": "2026-12-08T14:00:00+00:00",
+   "arrived_after": "2026-12-08T18:59:37+00:00",
+   "arrived_by": "2026-12-09T21:30:31+00:00"
+  },
+  {
+   "mmsi": "477156900",
+   "ship": "COSCOSHIPPING PANAMA",
+   "line": "Line unknown",
+   "first_seen": "2026-12-07T00:31:39+00:00",
+   "promised_eta": "2026-12-08T18:00:00+00:00",
+   "arrived_after": "2026-12-08T18:55:40+00:00",
+   "arrived_by": "2026-12-09T21:31:39+00:00"
+  },
+  {
+   "mmsi": "311001810",
+   "ship": "WILSON TEES",
+   "line": "Line unknown",
+   "first_seen": "2026-12-08T04:39:39+00:00",
+   "promised_eta": "2026-12-09T08:00:00+00:00",
+   "arrived_after": "2026-12-09T06:09:58+00:00",
+   "arrived_by": "2026-12-09T21:33:11+00:00"
   }
  ]
 }

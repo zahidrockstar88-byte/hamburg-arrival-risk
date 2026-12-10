@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-09T21:38:01+00:00",
+ "updated_utc": "2026-12-10T14:54:08+00:00",
  "arrivals": [
   {
    "mmsi": "305299000",
@@ -1773,6 +1773,51 @@
    "promised_eta": "2026-12-09T08:00:00+00:00",
    "arrived_after": "2026-12-09T06:09:58+00:00",
    "arrived_by": "2026-12-09T21:33:11+00:00"
+  },
+  {
+   "mmsi": "563233700",
+   "ship": "EVER AEON",
+   "line": "Evergreen",
+   "first_seen": "2026-12-05T08:11:35+00:00",
+   "promised_eta": "2026-12-05T05:00:00+00:00",
+   "arrived_after": "2026-12-09T21:33:35+00:00",
+   "arrived_by": "2026-12-10T14:41:14+00:00"
+  },
+  {
+   "mmsi": "372723000",
+   "ship": "CAP SAN SOUNIO",
+   "line": "Line unknown",
+   "first_seen": "2026-12-07T13:58:08+00:00",
+   "promised_eta": "2026-12-08T20:00:00+00:00",
+   "arrived_after": "2026-12-09T21:30:47+00:00",
+   "arrived_by": "2026-12-10T14:48:05+00:00"
+  },
+  {
+   "mmsi": "374356000",
+   "ship": "SANTA TERESA",
+   "line": "Line unknown",
+   "first_seen": "2026-12-06T18:10:16+00:00",
+   "promised_eta": "2026-12-07T23:30:00+00:00",
+   "arrived_after": "2026-12-09T21:28:52+00:00",
+   "arrived_by": "2026-12-10T14:48:25+00:00"
+  },
+  {
+   "mmsi": "230613000",
+   "ship": "ALPPILA",
+   "line": "Line unknown",
+   "first_seen": "2026-12-05T18:21:53+00:00",
+   "promised_eta": "2026-12-06T12:00:00+00:00",
+   "arrived_after": "2026-12-09T06:06:04+00:00",
+   "arrived_by": "2026-12-10T14:48:26+00:00"
+  },
+  {
+   "mmsi": "277573000",
+   "ship": "LYDIA",
+   "line": "Line unknown",
+   "first_seen": "2026-11-24T02:27:11+00:00",
+   "promised_eta": "2026-11-24T06:30:00+00:00",
+   "arrived_after": "2026-12-09T21:24:40+00:00",
+   "arrived_by": "2026-12-10T14:48:38+00:00"
   }
  ]
 }

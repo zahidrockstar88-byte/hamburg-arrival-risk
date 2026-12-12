@@ -1,13 +1,13 @@
 {
- "trained_utc": "2026-12-12T02:53:13+00:00",
- "snapshots": 83,
- "examples": 925,
- "ships": 281,
+ "trained_utc": "2026-12-12T18:50:09+00:00",
+ "snapshots": 84,
+ "examples": 937,
+ "ships": 284,
  "coefficients": [
-  1.409187171149558,
-  41.6335607790029,
-  20.326627296938117
+  1.4099356393096565,
+  41.37428416384748,
+  20.739176960771687
  ],
- "model_mae_h": 35.7,
- "calculated_mae_h": 42.1
+ "model_mae_h": 36.0,
+ "calculated_mae_h": 42.5
 }

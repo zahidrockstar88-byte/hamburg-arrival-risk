@@ -1,11 +1,11 @@
-# OPTIONAL: lets GitHub collect live data for you a few times a day, for free (scheduled every 3 hours,
+# OPTIONAL: lets GitHub collect data for you a few times a day, for free (scheduled every 3 hours,
 # but GitHub delays or skips scheduled runs when busy: 1 to 3 runs a day in practice),
-# so the online dashboard always shows recent ships.
+# so the online dashboard shows ships from the latest run (the page says how old the data is).
 # Setup: GitHub repo -> Settings -> Secrets and variables -> Actions ->
 #        New repository secret, name AISSTREAM_API_KEY, value = your key.
 # Optional: a second secret DATABASE_URL (your Neon connection string, Postgres 16) makes each run
 # also write to the database (docs/adr/0002). Without it the database steps are skipped.
-name: Collect live ship data
+name: Collect ship data
 
 on:
   schedule:
@@ -59,7 +59,7 @@ jobs:
           git config user.name "data-bot"
           git config user.email "data-bot@users.noreply.github.com"
           git add data/ships.json
-          git commit -m "Update live ship data" || echo "No changes"
+          git commit -m "Update ship data" || echo "No changes"
       - name: Retrain the experimental ML model on all snapshots
         continue-on-error: true     # if training fails, still upload the new ship data below
         run: |

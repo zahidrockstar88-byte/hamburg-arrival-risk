@@ -109,6 +109,9 @@ MAX_VALID_SPEED_KN = 26.0
 ROUTE_DEFAULT_TEU = 14000          # a typical Asia-Europe container ship
 ROUTE_DEFAULT_SPEED_KN = 16        # a common Asia-Europe service speed
 
+# The news headlines are downloaded at most this often (hours), not on every page view.
+NEWS_CACHE_HOURS = 3
+
 # A ship this close to Hamburg counts as arriving (nautical miles).
 ARRIVED_WITHIN_NM = 15
 

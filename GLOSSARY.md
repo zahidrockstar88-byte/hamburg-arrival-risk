@@ -32,7 +32,9 @@ A Hamburg-bound ship on its final approach: in the port area or on the river clo
 _Avoid_: Arrived (unless moored)
 
 **Arrived**:
-A Hamburg-bound ship that has made its arrival: moored at a Hamburg berth.
+A Hamburg-bound ship that has made its arrival: moored at a Hamburg berth. The dashboard can't yet check the
+berth itself, so its Arrived flag means moored, or not moving (under 0.5 kn) and not at anchor, within 15 nm of
+Hamburg.
 _Avoid_: In port (ambiguous: anchored ships are also "in port")
 
 **Reported ETA**:
@@ -61,7 +63,8 @@ a delay signal.
 _Avoid_: Stopped, waiting, delayed
 
 **Promised ETA**:
-The reported ETA a ship gave the first time we saw it under way. The shipping-line scorecard checks arrivals
+The reported ETA a ship gave the first time we saw it before it reached Hamburg (any sighting that is not yet
+Arriving or Arrived, which may be in another port or at anchor). The shipping-line scorecard checks arrivals
 against it.
 _Avoid_: Scheduled arrival (the published schedule is something else)
 
@@ -70,8 +73,8 @@ The share of judged arrivals that berthed within a day of their promised ETA, pe
 _Avoid_: On-time performance (when it means something measured differently)
 
 **Berthing window**:
-The time span in which a ship must have berthed: after we last saw it under way, and no later than the first
-time we saw it moored.
+The time span in which a ship must have berthed: after the last time we saw it not yet Arrived (it may
+already have been Arriving), and no later than the first time we saw it Arrived.
 _Avoid_: Arrival time (when only the window is known)
 
 ## After the berth

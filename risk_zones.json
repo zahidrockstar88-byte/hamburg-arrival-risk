@@ -1,40 +1,40 @@
 {
-  "_how_to_use": "Update this file by hand once a week. Change 'status', 'level' and 'last_reviewed'. The dashboard shows these notes next to the ships. level must be high, medium or low.",
-  "last_reviewed": "2026-10-25",
+  "_how_to_use": "Update this file by hand at least every 14 days (the weekly pipeline health check warns after that). Change 'status', 'effect', 'level', 'source' and 'last_reviewed'. Every high or medium note needs its own source. level must be high, medium or low. {cape_extra_days} is filled in by the dashboard.",
+  "last_reviewed": "2026-12-15",
   "zones": [
     {
       "name": "Red Sea / Bab el-Mandeb / Suez Canal",
-      "level": "high",
-      "status": "Partly reopening. Some carriers are returning to the Suez routing, but attacks on shipping were still reported in 2026.",
-      "effect": "Ships sent around the Cape of Good Hope instead of through Suez need roughly 10 to 14 extra days from Asia to North Europe. Mixed routings make reported ETAs less reliable.",
-      "source": "https://maritime-executive.com/article/overcapacity-looms-over-container-shipping-as-supply-pressure-mounts"
+      "level": "medium",
+      "status": "Most big container lines are returning to the Suez route; Maersk and Hapag-Lloyd move more services back from December, depending on security in the Red Sea.",
+      "effect": "Ships still sent around the Cape of Good Hope need {cape_extra_days} from Asia to North Europe (see Routes from Asia). The mix of Suez and Cape routings makes reported ETAs less reliable.",
+      "source": "https://gcaptain.com/maersk-hapag-lloyd-expand-suez-canal-return-with-three-more-gemini-services/"
     },
     {
       "name": "Strait of Hormuz",
       "level": "high",
-      "status": "Reported closed (BIMCO, September 2026).",
-      "effect": "Cargo to and from the Persian Gulf is cancelled or rerouted. Knock-on effects on vessel schedules and equipment.",
-      "source": "https://maritime-executive.com/article/overcapacity-looms-over-container-shipping-as-supply-pressure-mounts"
+      "status": "Open but heavily restricted: in late November the JMIC rated the threat severe, tankers were attacked and traffic was far below 2025 levels.",
+      "effect": "Cargo to and from the Persian Gulf is delayed, cancelled or rerouted, and many ships wait at anchorages.",
+      "source": "https://www.khaleejtimes.com/mena/is-strait-of-hormuz-open-today-ships-still-crossing-as-tanker-attacks-disrupt-traffic"
     },
     {
       "name": "North European ports (congestion)",
       "level": "medium",
-      "status": "Carrier schedule reliability fell to 29% in August 2026 (Xeneta).",
-      "effect": "Ships often wait at anchor in the German Bight or off Rotterdam before getting a berth. Expect delays even when the ship sails at normal speed.",
-      "source": "https://maritime-executive.com/article/overcapacity-looms-over-container-shipping-as-supply-pressure-mounts"
+      "status": "In mid-December terminal yards at Hamburg, Bremerhaven and Antwerp were reported full, and ships are arriving in bunches.",
+      "effect": "Berthing can be delayed even when a ship sails at normal speed, so reported ETAs may slip.",
+      "source": "https://www.flexport.com/blog/north-europe-uk-port-congestion-dec-2026/"
     },
     {
       "name": "Strait of Gibraltar",
       "level": "low",
-      "status": "Normal operations.",
-      "effect": "No extra delay expected.",
+      "status": "No disruption reported.",
+      "effect": "No extra delay expected from the strait itself.",
       "source": ""
     },
     {
       "name": "English Channel / Dover Strait",
       "level": "low",
-      "status": "Normal operations, very heavy traffic.",
-      "effect": "Weather can cause short delays in winter storms.",
+      "status": "No disruption reported; a very busy traffic separation scheme.",
+      "effect": "Winter storms can cause short delays.",
       "source": ""
     }
   ]

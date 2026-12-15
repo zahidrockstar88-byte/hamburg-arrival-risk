@@ -22,12 +22,13 @@ It writes data/arrivals.json, which app.py reads.
 from __future__ import annotations
 
 import json
+import statistics
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
 import config
-from risk import ARRIVAL_FLAGS, ARRIVED, assess_ship, is_cargo_type, parse_ais_eta, parse_time, shipping_line
+from risk import ARRIVAL_FLAGS, ARRIVED, age_text, assess_ship, is_cargo_type, parse_ais_eta, parse_time, shipping_line
 from safety import clean_ais_text, clean_saved_ship, to_float
 
 ARRIVALS_FILE = config.DATA_DIR / "arrivals.json"
@@ -153,6 +154,51 @@ def delay_hours(arrival: dict) -> float | None:
 # ---------------------------------------------------------------------------
 # 3. Shipping-line scorecard
 # ---------------------------------------------------------------------------
+MIN_ARRIVALS_FOR_LEAD_RANGE = 10    # below this, the spread says little: show only the median
+
+
+def _lead_hours(arrivals: list[dict]) -> list[float]:
+    """Hours from first_seen to the middle of each berthing window. Missing times and impossible
+    (zero or negative) lead times are left out."""
+    hours = []
+    for a in arrivals:
+        first, after, by = (parse_time(a.get(k)) for k in ("first_seen", "arrived_after", "arrived_by"))
+        if first and after and by:
+            lead = ((after + (by - after) / 2) - first).total_seconds() / 3600
+            if lead > 0:
+                hours.append(lead)
+    return hours
+
+
+def lead_time_hours(arrivals: list[dict]) -> tuple[float, float, float] | None:
+    """
+    How far ahead we first saw a ship: hours from first_seen to the middle of its berthing window, as
+    (lower quartile, median, upper quartile). Half of the ships fall between the lower and upper quartile.
+    None when no arrival has usable times.
+    """
+    hours = _lead_hours(arrivals)
+    if not hours:
+        return None
+    if len(hours) == 1:
+        return hours[0], hours[0], hours[0]
+    low, median, high = statistics.quantiles(hours, n=4, method="inclusive")
+    return low, median, high
+
+
+def lead_time_text(arrivals: list[dict]) -> str:
+    """The sentence the Shipping lines tab shows about the lead time, with how many arrivals it rests on."""
+    lead, count = lead_time_hours(arrivals), len(_lead_hours(arrivals))
+    if not lead:
+        return ("how long before berthing we first saw a ship depends on where and how often we listen, "
+                "not on the shipping line.")
+    low, median, high = lead
+    ships = "this arrival" if count == 1 else f"these {count} arrivals"
+    spread = (f" (half of them between {age_text(low)} and {age_text(high)})"
+              if count >= MIN_ARRIVALS_FOR_LEAD_RANGE else "")
+    return (f"on {ships}, we first saw a ship a median of {age_text(median)} before the middle of "
+            f"its berthing window{spread}. That reflects where and how often we listen, not the shipping line.")
+
+
 def scorecard(arrivals: list[dict]) -> list[dict]:
     """
     One row per shipping line, plus "All ships" first. Schedule reliability = on time / judged arrivals,

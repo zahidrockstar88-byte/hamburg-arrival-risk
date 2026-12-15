@@ -69,8 +69,8 @@ The 12-hour limit is a setting you can change in the sidebar.
 
 **5. Add route context.**
 If the ship was seen off West Africa, it probably came around the Cape of Good Hope instead of through Suez
-(roughly 10–14 extra days from Asia). If it was seen in the Mediterranean, it came via Suez or a Med port.
-Chokepoint notes (Red Sea, Hormuz, port congestion) come from a file updated by hand each week.
+(the Routes from Asia view gives the extra days from Asia; the Red Sea note quotes the same range). If it was seen in the Mediterranean, it came via Suez or a Med port.
+Chokepoint notes (Red Sea, Hormuz, port congestion) come from a file updated by hand at least every 14 days; the weekly health check warns when it has not been reviewed.
 
 **6. Guess which ships are container ships, and which shipping line runs them.**
 AIS only says "cargo ship" (types 70–79). It never says what is on board. So the code makes an educated guess:

@@ -92,6 +92,7 @@ HEALTH_WINDOW_DAYS = 7                  # how far back the check looks
 HEALTH_MAX_GAP_HOURS = 36               # longest allowed gap between collection sessions, or since the last one
 HEALTH_EMPTY_SESSIONS_IN_A_ROW = 3      # this many sessions in a row with 0 messages = an AISStream outage
 HEALTH_STATE_JOB_LAG_HOURS = 24         # newest position this much newer than the newest track = state job stuck
+HEALTH_NOTES_MAX_AGE_DAYS = 14          # chokepoint notes (risk_zones.json) not reviewed for longer than this = WARN
 HEALTH_OPEN_CALL_DAYS = 10              # a Hamburg call open this long may be a missed departure (information)
 NEON_STORAGE_BYTES = 1_000_000_000      # Neon free plan storage (checked 25 Nov 2026, docs/adr/0002)
 HEALTH_DB_WARN_SHARE, HEALTH_DB_FAIL_SHARE = 0.7, 0.9

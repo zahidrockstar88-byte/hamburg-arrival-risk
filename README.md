@@ -94,7 +94,7 @@ Python · Streamlit · pydeck · NumPy · AISStream.io websocket API · RSS (def
   gap between snapshots. Snapshots are scheduled every 3 hours, but GitHub runs them only 1 to 3 times a day
   (typical gap about 9 hours, measured 18 Nov to 2 Dec 2026; docs/adr/0002). The dashboard shows its measured error and keeps the calculated ETA as the main number.
 - News is matched by keyword, so it can miss stories or include loosely related ones.
-- Shipping-line scores are measured against the ETA a ship reported when we first saw it (usually a day or two out),
+- Shipping-line scores are measured against the ETA a ship reported when we first saw it (the dashboard shows the measured lead time),
   not the published schedule, so they are higher than industry reliability reports. Few arrivals per line so far.
 - Route distances come from a shipping-lane network, not real tracks; fuel and CO₂ use published averages and
   the cube-of-speed rule; the Suez toll is a rough estimate (no official per-size table could be verified).

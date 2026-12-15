@@ -1,5 +1,6 @@
 # Weekly, read-only check that the collection pipeline still works (db/health.py): collections happening,
-# messages received, state job running, database size. The report appears on the run's summary page.
+# messages received, state job running, database size, and whether the hand-written chokepoint notes
+# (risk_zones.json) were reviewed recently. The report appears on the run's summary page.
 # A FAIL or WARN fails the run; GitHub then emails whoever last edited this schedule (the owner, here), if their
 # notification settings allow it. Nothing is ever changed.
 name: Pipeline health

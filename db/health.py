@@ -8,6 +8,9 @@ config.py (HEALTH_*) and prints a short Markdown report. On GitHub Actions the r
 summary page, which keeps an audit trail. It exits with 1 on FAIL (broken now) or WARN (act soon), so GitHub
 sends its failed-run email; INFO never fails the run. It changes nothing.
 
+It also reads risk_zones.json (a file, not the database) and warns when the hand-written chokepoint notes were
+last reviewed more than HEALTH_NOTES_MAX_AGE_DAYS ago, so the weekly review does not get forgotten.
+
 An AISStream outage where the websocket never opens leaves no session row at all (collector.py starts a session
 only once connected), so it shows up as a long gap; "Messages received" catches connections that stay silent.
 """
@@ -17,7 +20,8 @@ from __future__ import annotations
 import os
 import sys
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+import json
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import NamedTuple
 
@@ -157,6 +161,30 @@ def judge(facts: Facts, now: datetime) -> list[Check]:
     return checks
 
 
+def notes_check(last_reviewed: date | None, now: datetime) -> Check:
+    """Are the hand-written chokepoint notes still fresh? None means the file could not be read."""
+    name = "Chokepoint notes reviewed"
+    if last_reviewed is None:
+        return Check(name, WARN, "Could not read last_reviewed from risk_zones.json.")
+    age = (now.date() - last_reviewed).days
+    limit = config.HEALTH_NOTES_MAX_AGE_DAYS
+    if age < 0:      # most likely a typo (e.g. 2027), which would otherwise silence this reminder
+        return Check(name, WARN, f"last_reviewed {last_reviewed:%d %b %Y} is in the future; check risk_zones.json.")
+    days = "day" if age == 1 else "days"
+    detail = f"Last reviewed {last_reviewed:%d %b %Y}, {age} {days} ago (limit {limit} days)"
+    if age > limit:
+        return Check(name, WARN, detail + "; update risk_zones.json.")
+    return Check(name, OK, detail + ".")
+
+
+def read_last_reviewed(path: Path = config.RISK_ZONES_FILE) -> date | None:
+    """The notes file's last_reviewed date, or None if the file is missing or not as expected."""
+    try:
+        return date.fromisoformat(json.loads(path.read_text(encoding="utf-8"))["last_reviewed"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
 def report(checks: list[Check], now: datetime) -> str:
     """A short Markdown table. Only our own words and numbers go in here."""
     rows = "\n".join(f"| {c.name} | **{c.level}** | {c.detail} |" for c in checks)
@@ -191,6 +219,7 @@ def main() -> None:
         checks = [Check("Database reachable", FAIL, f"Could not read the database ({type(error).__name__}).")]
     else:
         checks = judge(facts, now)   # outside the try: a bug here must not look like an unreachable database
+    checks.append(notes_check(read_last_reviewed(), now))      # a file check, so it runs whether or not the database does
     publish(report(checks, now))
     if any(c.level in (FAIL, WARN) for c in checks):
         sys.exit(1)

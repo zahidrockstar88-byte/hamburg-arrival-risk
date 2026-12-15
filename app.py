@@ -40,7 +40,7 @@ for _module in ("config", "safety", "risk", "news", "history", "operations", "vo
 import config  # noqa: E402
 from db.read import ships_that_left_hamburg, split_left_hamburg  # noqa: E402
 from eta_model import MAX_HOURS, load_model, ml_eta_for  # noqa: E402
-from history import UNKNOWN_LINE, judge, load_arrivals, scorecard  # noqa: E402
+from history import UNKNOWN_LINE, judge, lead_time_text, load_arrivals, scorecard  # noqa: E402
 from news import MAX_AGE_DAYS, latest_headlines  # noqa: E402
 from risk import (ARRIVAL_FLAGS, ARRIVED, ARRIVING, CHART_FLAGS, CHECK, COLLECTION_AGING,  # noqa: E402
                   COLLECTION_MISSED, COLLECTION_UNKNOWN, IN_ANOTHER_PORT, LIKELY_LATE, NO_ETA_TO_JUDGE, ON_TRACK,
@@ -50,7 +50,7 @@ from risk import (ARRIVAL_FLAGS, ARRIVED, ARRIVING, CHART_FLAGS, CHECK, COLLECTI
                   usable_speed)
 from operations import after_berth, delay_cost, estimate_teu, money_range, total_cost  # noqa: E402
 from safety import clean_saved_ship, md, safe_link  # noqa: E402
-from voyage import compare_routes, load_asia_routes, red_sea_closed_by_region, slower_by, voyage_emissions  # noqa: E402
+from voyage import cape_extra_days_range, compare_routes, fill_note_tokens, load_asia_routes, red_sea_closed_by_region, slower_by, voyage_emissions  # noqa: E402
 
 st.set_page_config(page_title="Hamburg Arrival Risk Monitor", page_icon=":material/anchor:", layout="wide")
 
@@ -675,9 +675,10 @@ with tab_lines:
                      "crosses the on-time limit, or no ETA was reported, the arrival is not judged."),
             "Judged": st.column_config.NumberColumn(help="Arrivals that are clearly on time, late or early."),
         })
+        lead_text = lead_time_text(arrivals)
         st.caption(md(
             "Why this looks better than industry reliability figures: the promise here is the ETA a ship "
-            "reported the first time we saw it, usually a day or two before arrival in European waters. Industry "
+            f"reported the first time we saw it; {lead_text} Industry "
             "figures (for example Sea-Intelligence) compare against the schedule published weeks earlier, so they "
             "are much lower. Compare shipping lines with each other here, not with those reports. "
             f"Ships whose name doesn't reveal the line are grouped as {UNKNOWN_LINE}."
@@ -805,13 +806,21 @@ with tab_news:
     st.markdown("Places on the way to Hamburg where conflict, closures or congestion change routes and "
                 "arrival times. These notes are written by hand, not live.")
     st.caption(f"Last reviewed {reviewed:%d %b %Y}.")
-    if age_days > 14:
+    if age_days > config.HEALTH_NOTES_MAX_AGE_DAYS:    # same limit as the weekly health check
         st.warning(f"Last reviewed {age_days} days ago. Check recent news before relying on these notes.",
                    icon=":material/schedule:")
+    cape_days = cape_extra_days_range(load_asia_routes(), config.ROUTE_DEFAULT_SPEED_KN)
+    if cape_days:
+        low, high = round(cape_days[0]), round(cape_days[1])
+        days = f"{low} to {high}" if low != high else f"{low}"
+        cape_text = f"about {days} extra days at {config.ROUTE_DEFAULT_SPEED_KN} knots"
+    else:
+        cape_text = "several extra days"      # no route table: say so in words, never a made-up number
+    note_values = {"cape_extra_days": cape_text}
     for zone in zones["zones"]:
-        with st.expander(f"{md(zone['name'])}: {md(zone['status'])}",
+        with st.expander(f"{md(zone['name'])}: {md(fill_note_tokens(zone['status'], note_values))}",
                          icon=LEVEL_STYLE.get(zone["level"], ":material/help:")):
-            st.markdown(md(zone["effect"]))
+            st.markdown(md(fill_note_tokens(zone["effect"], note_values)))
             link = safe_link(zone.get("source"))      # only plain https:// links are shown
             if link:
                 st.markdown(f"[Source]({link})")

@@ -94,6 +94,26 @@ def red_sea_closed_by_region(routes: dict, teu: float, speed_kn: float) -> dict:
             for region, ports in by_region.items()}
 
 
+NOTE_TOKENS = {"cape_extra_days"}      # placeholders risk_zones.json may use; app.py fills them in
+
+
+def cape_extra_days_range(routes: dict, speed_kn: float) -> tuple[float, float] | None:
+    """
+    (lowest, highest) extra days the Cape adds over Suez across all ports, at this speed. None without routes.
+    Used so the Red Sea note quotes the same numbers as the Routes from Asia view, not a typed-in figure.
+    """
+    days = [compare_routes(config.ROUTE_DEFAULT_TEU, speed_kn, row["suez_nm"], row["cape_nm"])["extra_days"]
+            for row in routes.values()]
+    return (min(days), max(days)) if days else None
+
+
+def fill_note_tokens(text: str, values: dict) -> str:
+    """Swap each {token} for its value. str.replace, not str.format: hand-edited text may hold other braces."""
+    for token, value in values.items():
+        text = text.replace("{" + token + "}", value)
+    return text
+
+
 def _what_the_cape_adds(suez: dict, cape: dict) -> dict:
     """
     Cape minus Suez, for CO2, EU ETS cost and the total cost. Both routes use the same fuel price, carbon price

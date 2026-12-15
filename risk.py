@@ -410,7 +410,9 @@ def assess_ship(ship: dict, now: datetime | None = None, settings: dict | None =
     at_anchor = ship.get("nav_status") == NAV_AT_ANCHOR
     stale = age_h > s["stale_after_h"]
     if near_hamburg and moored_here:
-        flag, label, reason = "🔵", "Arrived", "Ship is moored in the Port of Hamburg."
+        flag, label = "🔵", "Arrived"
+        reason = (f"Ship is moored, or not moving (under {STOPPED_KN} kn) and not at anchor, "
+                  f"within {config.ARRIVED_WITHIN_NM} nm of Hamburg.")
     elif near_hamburg and at_anchor:
         flag, label = "🟡", "Waiting"
         reason = ("Ship is at anchor close to Hamburg, probably waiting for a berth, the tide or a pilot. "
@@ -526,6 +528,11 @@ def headline_sentence(late: int, on_their_way: int) -> str:
         return f"None of the {on_their_way} ships still on their way look likely to berth late."
     verb = "looks" if late == 1 else "look"
     return f"{late} of the {on_their_way} ships still on their way {verb} likely to berth late."
+
+
+def late_rule_sentence(limit_h: float) -> str:
+    """The rule behind 'likely late', written under the headline."""
+    return f"Likely late = our calculated ETA is more than {limit_h:g} h after the ETA the crew reported."
 
 
 def lede_sentence(check: int, on_track: int, another_port: int, reaching: int, stale_near: int, limit_h: float,

@@ -45,7 +45,8 @@ from news import MAX_AGE_DAYS, latest_headlines  # noqa: E402
 from risk import (ARRIVAL_FLAGS, ARRIVED, ARRIVING, CHART_FLAGS, CHECK, COLLECTION_AGING,  # noqa: E402
                   COLLECTION_MISSED, COLLECTION_UNKNOWN, IN_ANOTHER_PORT, LIKELY_LATE, NO_ETA_TO_JUDGE, ON_TRACK,
                   age_text, assess_all, collection_age, eta_error_caption, headline_sentence, is_bound_for_hamburg,
-                  is_cargo_type, lede_sentence, ml_accuracy, ml_is_better, newest_position, nice_time, parse_time,
+                  is_cargo_type, late_rule_sentence, lede_sentence, ml_accuracy, ml_is_better, newest_position, nice_time,
+                  parse_time,
                   KIEL_CANAL_SPEED_KN, STOPPED_KN, pilot_station_hours, ships_on_their_way, stale_near_hamburg,
                   usable_speed)
 from operations import after_berth, delay_cost, estimate_teu, money_range, total_cost  # noqa: E402
@@ -161,9 +162,9 @@ def load_left_hamburg(collected) -> dict[str, str] | None:
         return None
 
 
-@st.cache_data(ttl=3 * 3600, show_spinner=False)
+@st.cache_data(ttl=config.NEWS_CACHE_HOURS * 3600, show_spinner=False)
 def cached_headlines() -> tuple[list[dict], list[str]]:
-    """News is downloaded at most every 3 hours, not on every page view."""
+    """News is downloaded at most every config.NEWS_CACHE_HOURS hours, not on every page view."""
     return latest_headlines()
 
 
@@ -408,6 +409,7 @@ with st.container(key="hero"):
         lede = lede_sentence(count(CHECK), count(ON_TRACK), count(IN_ANOTHER_PORT), reaching,
                              stale_near_hamburg(rows), stale_after, containers, len(df))
         st.html(f'<p class="lede">{escape(lede)}</p>')
+        st.caption(late_rule_sentence(config.LATE_THRESHOLD_HOURS))
         if left_count:
             st.caption(md(f"{left_count} more {'ship has' if left_count == 1 else 'ships have'} "
                           "already left Hamburg but still broadcast it as their destination, so they are not "
@@ -677,10 +679,10 @@ with tab_lines:
         })
         lead_text = lead_time_text(arrivals)
         st.caption(md(
-            "Why this looks better than industry reliability figures: the promise here is the ETA a ship "
+            "Not comparable with industry reliability figures: the promise here is the ETA a ship "
             f"reported the first time we saw it; {lead_text} Industry "
-            "figures (for example Sea-Intelligence) compare against the schedule published weeks earlier, so they "
-            "are much lower. Compare shipping lines with each other here, not with those reports. "
+            "figures (for example Sea-Intelligence) test against the schedule published weeks earlier, so the two "
+            "can't be compared. Compare shipping lines with each other here, not with those reports. "
             f"Ships whose name doesn't reveal the line are grouped as {UNKNOWN_LINE}."
             + (f" Updated {arrivals_updated:%d %b %Y, %H:%M} UTC." if arrivals_updated else "")))
         with st.expander("Every recorded arrival"):
@@ -786,7 +788,8 @@ with tab_news:
     st.subheader("Disruptions in the news")
     st.caption(f"Headlines from the last {MAX_AGE_DAYS} days about storms, strikes, closures, congestion, accidents "
                "and conflict on the way to Hamburg. They come from maritime news sites and Google News, matched "
-               "by keyword (no AI), and refresh every 3 hours. Select a headline to read the full article.")
+               "by keyword (no AI). They are fetched when the page is opened, at most every "
+               f"{config.NEWS_CACHE_HOURS} hours. Select a headline to read the full article.")
     groups = [("near", "Near Hamburg, can delay ships arriving in the next days"),
               ("route", "Further along the route")]
     for where, heading in groups:
@@ -842,8 +845,9 @@ with tab_method:
    late** when the calculated ETA is more than the late limit (sidebar) after the ETA the crew reports. If
    that ETA had already passed when we last saw the ship, the same limit applies: under it, the ship is
    shown as **Reported ETA passed, under the late limit**. A ship moored in another port is shown as
-   **In another port**, and a ship moored in Hamburg as **Arrived**. For ships near Hamburg (Arrived,
-   Arriving or Waiting) last seen longer ago than the position limit, the status says how long ago, because
+   **In another port**, and a ship moored, or not moving and not at anchor, close to Hamburg as
+   **Arrived**. For ships near Hamburg (Arrived, Arriving or Waiting) last seen longer ago than the position
+   limit, the status says how long ago, because
    they may have moved since.
 6. **Container ship?** AIS only says "cargo ship". We guess "container ship" when the name starts or ends
    with a container line's word (for example `MSC`, `MAERSK`, `CMA CGM`, `EVER`), or when a ship is moored

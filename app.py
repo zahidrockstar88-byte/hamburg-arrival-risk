@@ -39,13 +39,15 @@ for _module in ("config", "safety", "risk", "news", "history", "operations", "vo
 # These imports come after the reload loop on purpose, so the "imports at the top" rule (E402) is switched off here.
 import config  # noqa: E402
 from db.read import ships_that_left_hamburg, split_left_hamburg  # noqa: E402
-from eta_model import load_model, ml_eta_for  # noqa: E402
+from eta_model import MAX_HOURS, load_model, ml_eta_for  # noqa: E402
 from history import UNKNOWN_LINE, judge, load_arrivals, scorecard  # noqa: E402
 from news import MAX_AGE_DAYS, latest_headlines  # noqa: E402
 from risk import (ARRIVAL_FLAGS, ARRIVED, ARRIVING, CHART_FLAGS, CHECK, COLLECTION_AGING,  # noqa: E402
                   COLLECTION_MISSED, COLLECTION_UNKNOWN, IN_ANOTHER_PORT, LIKELY_LATE, NO_ETA_TO_JUDGE, ON_TRACK,
-                  age_text, assess_all, collection_age, is_bound_for_hamburg, is_cargo_type, newest_position,
-                  nice_time, parse_time, usable_speed)
+                  age_text, assess_all, collection_age, eta_error_caption, headline_sentence, is_bound_for_hamburg,
+                  is_cargo_type, lede_sentence, ml_accuracy, ml_is_better, newest_position, nice_time, parse_time,
+                  KIEL_CANAL_SPEED_KN, STOPPED_KN, pilot_station_hours, ships_on_their_way, stale_near_hamburg,
+                  usable_speed)
 from operations import after_berth, delay_cost, estimate_teu, money_range, total_cost  # noqa: E402
 from safety import clean_saved_ship, md, safe_link  # noqa: E402
 from voyage import compare_routes, load_asia_routes, red_sea_closed_by_region, slower_by, voyage_emissions  # noqa: E402
@@ -175,40 +177,16 @@ def news_date(published: datetime) -> str:
     return f"{published.day} {published:%b}"
 
 
-def ml_accuracy(model: dict | None) -> str:
-    """One line comparing the ML ETA's measured error with the calculated ETA's, shown wherever ML ETAs appear."""
-    if not model or model["model_mae_h"] is None or model["calculated_mae_h"] is None:
-        return "The ML ETA needs more arrivals before its accuracy can be measured."
-    verdict = "more accurate" if ml_is_better(model) else "not more accurate yet, so trust the calculated ETA"
-    return (f"The experimental ML ETA is off by {model['model_mae_h']:.1f} h on average, against "
-            f"{model['calculated_mae_h']:.1f} h for the calculated ETA ({verdict}). "
-            f"It learned from {model['ships']} ships.")
-
-
 def range_text(low: float, high: float) -> str:
     """A (low, high) range as plain text, e.g. "1,200 to 1,650". One value if both ends round the same."""
     low_text, high_text = f"{low:,.0f}", f"{high:,.0f}"
     return low_text if low_text == high_text else f"{low_text} to {high_text}"
 
 
-def ml_is_better(model: dict | None) -> bool:
-    """True when the ML ETA's measured error is smaller than the calculated ETA's."""
-    return bool(model and model["model_mae_h"] is not None and model["calculated_mae_h"] is not None
-                and model["model_mae_h"] < model["calculated_mae_h"])
-
-
 def badge(flag: str) -> str:
     """A coloured label for a risk flag, e.g. ':red-badge[Likely late]'. Only fixed words go inside."""
     style = RISK_STYLE.get(flag)
     return f":{style.badge}-badge[{style.label}]" if style else ":gray-badge[Unknown]"
-
-
-def headline_sentence(late: int, total: int) -> str:
-    """The page's headline: the answer itself, in one sentence."""
-    if late == 0:
-        return f"None of the {total} ships bound for Hamburg look likely to berth late."
-    verb = "looks" if late == 1 else "look"
-    return f"{late} of {total} ships bound for Hamburg {verb} likely to berth late."
 
 
 # Which CSS marker (assets/theme.css, .mk-*) draws each flag: the same shapes and colours as the approach chart.
@@ -423,8 +401,13 @@ with st.container(key="hero"):
         st.markdown(f":orange[:material/schedule: **Older than usual:** {usual}.]")   # a visible note, not grey
     headline_col, legend_col = st.columns([1.6, 1], gap="large")
     with headline_col:
-        st.title(md(headline_sentence(count(LIKELY_LATE), len(df))))
-        st.html(f'<p class="lede">{escape(f"{count(CHECK)} need a closer look, {count(ON_TRACK)} are on track, {count(IN_ANOTHER_PORT)} are still in another port and {reaching} have reached or are reaching Hamburg. {containers} of the {len(df)} are likely container ships.")}</p>')
+        # Only ships still on their way can be late, so only they are counted in the headline (the legend keeps
+        # the full total). Ships in another port are still on their way.
+        on_their_way = ships_on_their_way(df["Flag"].tolist())
+        st.title(md(headline_sentence(count(LIKELY_LATE), on_their_way)))
+        lede = lede_sentence(count(CHECK), count(ON_TRACK), count(IN_ANOTHER_PORT), reaching,
+                             stale_near_hamburg(rows), stale_after, containers, len(df))
+        st.html(f'<p class="lede">{escape(lede)}</p>')
         if left_count:
             st.caption(md(f"{left_count} more {'ship has' if left_count == 1 else 'ships have'} "
                           "already left Hamburg but still broadcast it as their destination, so they are not "
@@ -534,7 +517,7 @@ with tab_ships:
                      "berthed. Its accuracy is shown below the table."),
         },
     )
-    st.caption(md(ml_accuracy(model)))
+    st.caption(md(eta_error_caption(model, MAX_HOURS / 24)))
 
     st.subheader("Delay cost of the late ships")
     costed = df[df["cost"].notna()] if "cost" in df else df.iloc[0:0]
@@ -888,6 +871,7 @@ with tab_method:
         narrow, wide = config.SHIP_RATE_SPREAD_BY_TEU
         # Static wording with our own config numbers: no outside data, so no md() (it would escape the bullets).
         st.markdown(f"""
+- Calculated ETA: the ship sails the sea route at its own reported speed when that is between {config.MIN_VALID_SPEED_KN:g} and {config.MAX_VALID_SPEED_KN:g} knots, otherwise at {config.TYPICAL_SPEED_KN:g} knots (stopped ships and implausible speeds). The River Elbe is sailed at {config.ELBE_RIVER_SPEED_KN:g} knots, plus {config.PILOT_AND_BERTH_BUFFER_HOURS:g} h for the pilot and berthing; the Kiel Canal at {KIEL_CANAL_SPEED_KN:g} knots. Within {config.ARRIVED_WITHIN_NM} nm of Hamburg a ship counts as arrived or arriving, or as waiting if it is at anchor.
 - Ship size from length: a rule of thumb from typical container-ship classes, from {smallest[0]} m ≈ {smallest[1]:,} TEU to {biggest[0]} m ≈ {biggest[1]:,} TEU.
 - Unloaded in Hamburg: {share_low:.0%} to {share_high:.0%} of the ship's capacity (assumption), {config.TEU_PER_MOVE} TEU per crane move.
 - Cranes: on average {fewest_cranes[1]} for a {fewest_cranes[0]:,} TEU ship rising to {most_cranes[1]} for {most_cranes[0]:,} TEU, each moving {config.CRANE_MOVES_PER_HOUR[0]} to {config.CRANE_MOVES_PER_HOUR[1]} boxes an hour (top terminals reach about 40; no HHLA figure is published). One ship gets at most {slow_cap:,} (slow case, assumption) to {fast_cap:,} (Dynamar) moves a day.
@@ -922,10 +906,17 @@ with tab_method:
             st.markdown("Not enough ships have been seen arriving yet to train a model.")
     with limits:
         st.subheader("Limits")
-        st.markdown("""
+        ml_data = f"limited data ({model['ships']} ships)" if model else "limited data (no model yet)"
+        st.markdown(f"""
 - This is a **risk flag, not a precise ETA prediction.** Ships change speed, wait for berths and follow tides.
 - Free AIS data comes from land-based receivers. Coverage is good near Europe and weak far out at sea.
 - Crews type destination and ETA by hand. Some are wrong or out of date.
+- A crew's reported ETA may mean the pilot station at the Elbe entrance, not the berth (docs/adr/0001). The river leg
+  and the buffer add about {pilot_station_hours():.1f} h after that point, so a ship that reports its pilot-station
+  time uses about that much of the {late_threshold} h late limit even when it is punctual.
+- How often a "Likely late" flag turns out right has not been measured yet.
+- "Arrived" means the ship reports it is moored, or is not moving (under {STOPPED_KN} knots) and is not at anchor, within
+  {config.ARRIVED_WITHIN_NM} nm of Hamburg. It is not yet checked against berth outlines.
 - Routes are simplified waypoints, not exact shipping lanes.
 - Chokepoint notes are updated by hand, not live.
 - "Container ship" and "Shipping line" are **guesses**. Ships can be renamed or chartered to another line,
@@ -937,11 +928,12 @@ with tab_method:
   AIS never carries this information.
 - Ship names and destinations are typed by crews and can contain anything, so the dashboard shows them as
   plain text only.
-- The **ML ETA is experimental** and trained on very little data. It is shown for learning, not for planning.
+- The **ML ETA is experimental** and built on {ml_data}. It is shown for learning, not for planning.
 - News matching is by keyword, so it can miss stories or include loosely related ones. Headlines belong to
   the news sites; we only link to them.
-- **Shipping-line scores** need many arrivals. Most lines have only a few so far, so their percentage is hidden
-  until there are enough. The "promise" is the crew's ETA when we first saw the ship, not the published schedule.
+- **Shipping-line scores:** a percentage is shown from {config.MIN_ARRIVALS_FOR_SCORE} judged arrivals upward, so
+  check the Judged column: a score built on few ships says little. The line is guessed from the ship's name.
+  The "promise" is the crew's ETA when we first saw the ship, not the published schedule.
 - **Unloading times and costs are estimates** built from published averages and stated assumptions. Real
   unloading depends on the terminal, the stowage plan and the weather; real costs depend on contracts we
   can't see.

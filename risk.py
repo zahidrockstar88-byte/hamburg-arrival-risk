@@ -483,6 +483,7 @@ def assess_ship(ship: dict, now: datetime | None = None, settings: dict | None =
         "Route ahead": " → ".join(route["via"]),
         "Speed used": speed_note,
         "Position age (h)": round(age_h, 1),
+        "stale_position": stale,                  # older than the position-age limit (unrounded)
         "Destination typed": ship.get("destination", ""),
         "MMSI": ship.get("mmsi"),
         "IMO": ship.get("imo") or None,
@@ -498,3 +499,89 @@ def assess_all(ships: list[dict], now: datetime | None = None, settings: dict | 
     for r in rows:
         r.pop("_sort")
     return rows
+
+
+# ---------------------------------------------------------------------------
+# 8. Sentences the page writes about its own results and method
+# ---------------------------------------------------------------------------
+# Pure functions, so a test can check that every number in a sentence comes from the data or from config.py.
+def ships_on_their_way(flags: list[str]) -> int:
+    """Ships still to come: everything except Arriving and Arrived. Ships in another port are still on their way."""
+    return sum(1 for flag in flags if flag not in ARRIVAL_FLAGS)
+
+
+def stale_near_hamburg(rows: list[dict]) -> int:
+    """Arriving or Arrived ships whose last position is older than the position-age limit (they keep their flag)."""
+    return sum(1 for row in rows if row["Flag"] in ARRIVAL_FLAGS and row["stale_position"])
+
+
+def headline_sentence(late: int, on_their_way: int) -> str:
+    """The page's headline: the answer itself, in one sentence. Counts only ships still on their way."""
+    if on_their_way == 0:
+        return "No ships are still on their way to Hamburg."
+    if on_their_way == 1:
+        return ("The one ship still on its way looks likely to berth late." if late
+                else "The one ship still on its way does not look likely to berth late.")
+    if late == 0:
+        return f"None of the {on_their_way} ships still on their way look likely to berth late."
+    verb = "looks" if late == 1 else "look"
+    return f"{late} of the {on_their_way} ships still on their way {verb} likely to berth late."
+
+
+def lede_sentence(check: int, on_track: int, another_port: int, reaching: int, stale_near: int, limit_h: float,
+                  containers: int, total: int) -> str:
+    """The line under the headline. With the late ships in the headline, its numbers add up to the legend total."""
+    def counted(n: int, one: str, many: str) -> str:
+        return f"{n} {one if n == 1 else many}"
+
+    parts = [counted(check, "needs a closer look", "need a closer look"),
+             counted(on_track, "is on track", "are on track"),
+             counted(another_port, "is still in another port", "are still in another port")]
+    if reaching:     # left out when none are shown (e.g. hidden by a sidebar filter): "0 more" would read as none exist
+        old = f" ({stale_near} of them last seen over {limit_h:g} h ago)" if stale_near else ""
+        parts.append(counted(reaching, "more has reached or is reaching", "more have reached or are reaching")
+                     + f" Hamburg{old}")
+    containers_text = counted(containers, f"of the {total} is likely a container ship",
+                              f"of the {total} are likely container ships")
+    return f"{', '.join(parts[:-1])}, and {parts[-1]}. {containers_text}."
+
+
+def pilot_station_hours() -> float:
+    """
+    Hours the river leg and the pilot and berthing buffer add after the Elbe entrance. A ship that reports the
+    time it reaches the pilot station (not the berth) uses this much of the late limit even when punctual.
+    """
+    return route_to_hamburg(*config.ELBE_ENTRANCE)["slow_hours"] + config.PILOT_AND_BERTH_BUFFER_HOURS
+
+
+def ml_is_better(model: dict | None) -> bool:
+    """True when the ML ETA's measured error is smaller than the calculated ETA's."""
+    return bool(model and model["model_mae_h"] is not None and model["calculated_mae_h"] is not None
+                and model["model_mae_h"] < model["calculated_mae_h"])
+
+
+def _ml_verdict(model: dict) -> str:
+    """Says only what was measured: a lower average error on these ships, not "more accurate" in general."""
+    if ml_is_better(model):
+        return f"lower average error on these {model['ships']} ships"
+    return "not lower yet, so trust the calculated ETA"
+
+
+def ml_accuracy(model: dict | None) -> str:
+    """One line comparing the ML ETA's measured error with the calculated ETA's, shown wherever ML ETAs appear."""
+    if not model or model["model_mae_h"] is None or model["calculated_mae_h"] is None:
+        return "The ML ETA needs more arrivals before its accuracy can be measured."
+    return (f"The experimental ML ETA is off by {model['model_mae_h']:.1f} h on average, against "
+            f"{model['calculated_mae_h']:.1f} h for the calculated ETA ({_ml_verdict(model)}). "
+            f"It learned from {model['ships']} ships.")
+
+
+def eta_error_caption(model: dict | None, max_days: float) -> str:
+    """How far off the ETAs have been, for the line under the ships table. max_days: longest lead time counted."""
+    if not model or model["calculated_mae_h"] is None:
+        return "The error of the calculated ETA is not measured yet."
+    window = f"Averaged over sightings up to {max_days:g} days before arrival."
+    if model["model_mae_h"] is None:
+        return f"The calculated ETA has been off by {model['calculated_mae_h']:.1f} h on average. {window}"
+    return (f"On average the calculated ETA has been off by {model['calculated_mae_h']:.1f} h and the experimental "
+            f"ML ETA by {model['model_mae_h']:.1f} h ({_ml_verdict(model)}). {window}")

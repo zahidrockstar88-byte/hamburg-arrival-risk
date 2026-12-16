@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-16T09:00:53+00:00",
+ "updated_utc": "2026-12-16T19:48:25+00:00",
  "arrivals": [
   {
    "mmsi": "305299000",
@@ -1989,6 +1989,33 @@
    "promised_eta": "2026-12-13T13:00:00+00:00",
    "arrived_after": "2026-12-14T19:49:27+00:00",
    "arrived_by": "2026-12-16T08:57:15+00:00"
+  },
+  {
+   "mmsi": "477030700",
+   "ship": "COSCO FRANCE",
+   "line": "COSCO Shipping",
+   "first_seen": "2026-12-14T01:09:10+00:00",
+   "promised_eta": "2026-12-11T15:15:00+00:00",
+   "arrived_after": "2026-12-15T15:39:02+00:00",
+   "arrived_by": "2026-12-16T19:40:21+00:00"
+  },
+  {
+   "mmsi": "538006206",
+   "ship": "CENTURIUS",
+   "line": "Line unknown",
+   "first_seen": "2026-12-11T07:43:48+00:00",
+   "promised_eta": "2026-12-12T17:00:00+00:00",
+   "arrived_after": "2026-12-15T15:41:40+00:00",
+   "arrived_by": "2026-12-16T19:40:39+00:00"
+  },
+  {
+   "mmsi": "244140578",
+   "ship": "ARKLOW VENUS",
+   "line": "Line unknown",
+   "first_seen": "2026-12-15T15:43:11+00:00",
+   "promised_eta": "2026-12-16T07:00:00+00:00",
+   "arrived_after": "2026-12-16T08:52:48+00:00",
+   "arrived_by": "2026-12-16T19:44:37+00:00"
   }
  ]
 }

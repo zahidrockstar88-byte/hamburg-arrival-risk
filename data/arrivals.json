@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-17T10:23:12+00:00",
+ "updated_utc": "2026-12-17T18:16:01+00:00",
  "arrivals": [
   {
    "mmsi": "305299000",
@@ -2061,6 +2061,51 @@
    "promised_eta": "2026-12-16T21:00:00+00:00",
    "arrived_after": "2026-12-17T02:03:28+00:00",
    "arrived_by": "2026-12-17T10:19:18+00:00"
+  },
+  {
+   "mmsi": "247451600",
+   "ship": "GREAT LAGOS",
+   "line": "Line unknown",
+   "first_seen": "2026-12-17T10:18:20+00:00",
+   "promised_eta": "2026-12-17T06:00:00+00:00",
+   "arrived_after": "2026-12-17T10:18:20+00:00",
+   "arrived_by": "2026-12-17T18:00:44+00:00"
+  },
+  {
+   "mmsi": "667002663",
+   "ship": "BRIGITTE F",
+   "line": "Line unknown",
+   "first_seen": "2026-12-17T10:15:17+00:00",
+   "promised_eta": "2026-12-17T16:00:00+00:00",
+   "arrived_after": "2026-12-17T10:15:17+00:00",
+   "arrived_by": "2026-12-17T18:01:28+00:00"
+  },
+  {
+   "mmsi": "211573560",
+   "ship": "WELS",
+   "line": "Line unknown",
+   "first_seen": "2026-12-10T14:46:51+00:00",
+   "promised_eta": "2026-12-10T19:00:00+00:00",
+   "arrived_after": "2026-12-17T10:17:35+00:00",
+   "arrived_by": "2026-12-17T18:03:13+00:00"
+  },
+  {
+   "mmsi": "314296000",
+   "ship": "SEDNA DESGAGNES",
+   "line": "Line unknown",
+   "first_seen": "2026-12-17T10:17:39+00:00",
+   "promised_eta": "2026-12-16T12:00:00+00:00",
+   "arrived_after": "2026-12-17T10:17:39+00:00",
+   "arrived_by": "2026-12-17T18:03:54+00:00"
+  },
+  {
+   "mmsi": "219542000",
+   "ship": "MAERSK LABERINTO",
+   "line": "Maersk",
+   "first_seen": "2026-12-15T15:37:37+00:00",
+   "promised_eta": "2026-12-17T04:00:00+00:00",
+   "arrived_after": "2026-12-17T10:19:45+00:00",
+   "arrived_by": "2026-12-17T18:11:01+00:00"
   }
  ]
 }

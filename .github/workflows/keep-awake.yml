@@ -1,0 +1,39 @@
+# Keeps the online dashboard from going to sleep (tools/keep_awake.py). Streamlit Community Cloud puts an app
+# to sleep after 12 hours without visitors; this opens the page once an hour and, if the sleep page shows,
+# clicks its wake button. Scheduled hourly, but GitHub delays or skips scheduled runs when busy.
+# The log's last line says what it found: "Result: awake", "Result: woke it" or "Result: unknown", so the
+# woken runs can be counted after a week to see whether this is needed. An "unknown" fails the run, and
+# GitHub then emails whoever last edited this schedule (the owner, here), if their notification settings allow it.
+# Side effects: every visit counts as a viewer in Streamlit's analytics, and once the dashboard reads the
+# database (DATABASE_URL in the Streamlit secrets), an hourly visit can also wake the Neon database each hour,
+# because the dashboard keeps database results for an hour (app.py) and Neon starts on the next query.
+# Delete this file and the script when the dashboard moves to our own server (~Feb 2027, docs/adr/0002).
+name: Keep dashboard awake
+
+on:
+  schedule:
+    - cron: "41 * * * *"     # every hour at :41
+  workflow_dispatch:          # run it by hand from the Actions tab
+
+permissions:
+  contents: read
+
+concurrency:
+  group: keep-awake
+  cancel-in-progress: false
+
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10      # installing the browser takes 1-2 min; the script waits at most about 6 min
+    steps:
+      # Same pinned commit IDs as collect.yml.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5.6.0
+        with:
+          python-version: "3.12"
+      # Only this workflow needs a browser, so Playwright is installed here, not in requirements.txt.
+      - run: pip install playwright==1.66.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Visit the dashboard
+        run: python tools/keep_awake.py

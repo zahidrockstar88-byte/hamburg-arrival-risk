@@ -54,8 +54,8 @@ It picks only the waypoints still ahead, based on which sea area the ship is in.
 
 | Flag | Rule | Why it matters |
 |---|---|---|
-| Arrived | Within 15 nm of Hamburg and moored, or not moving (under 0.5 kn) and not at anchor | Treated as the arrival (we can't yet check it is at a berth); if the position is older than the position limit, 24 h by default, the status says how long ago we last saw it: it may have left |
-| Arriving | Within 15 nm of Hamburg, still moving | Final approach, nothing left to judge (old positions labelled the same way as for Arrived) |
+| Arrived | Inside the Port of Hamburg area and moored, or not moving (under 0.5 kn) and not at anchor | Treated as the arrival (the area is a rough, provisional box, so we can't yet check it is at a berth); if the position is older than the position limit, 24 h by default, the status says how long ago we last saw it: it may have left |
+| Arriving | Within 15 nm of Hamburg, still moving, or stopped outside the Port of Hamburg area (e.g. on the Elbe off Wedel) | Final approach, nothing left to judge (old positions labelled the same way as for Arrived) |
 | 🟡 Waiting (near Hamburg) | At anchor within 15 nm of Hamburg | Not arrived until moored: waiting for a berth, tide or pilot |
 | 🟡 Data too old | Position older than the position limit (24 h by default, a sidebar setting) | Can't trust anything else |
 | In another port | Moored at a berth elsewhere (e.g. Rotterdam) | Working cargo before sailing to Hamburg: normal, departure time unknown |

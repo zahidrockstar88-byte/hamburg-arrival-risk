@@ -23,7 +23,7 @@ from datetime import datetime, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
 from geo.geofences import Geofence, locate
-from risk import NAV_AT_ANCHOR, NAV_MOORED, STOPPED_KN, is_bound_for_hamburg, is_moored
+from risk import NAV_AT_ANCHOR, NAV_MOORED, STOPPED_KN, is_arrived, is_bound_for_hamburg
 
 # Where the ship is, from its position and AIS status. WAITING and IN_ANOTHER_PORT are GLOSSARY.md terms.
 AT_SEA = "at sea"                     # under way, outside the Elbe
@@ -99,7 +99,7 @@ def classify(s: Sighting, fences: tuple[Geofence, ...]) -> tuple[str, str | None
     """The ship's state for one sighting, and the kind of area it is in (None = outside every area)."""
     fence = locate(fences, s.lat, s.lon)
     area = fence.kind if fence else None
-    if area == "port" and is_moored({"nav_status": s.nav_status, "sog": s.sog}):
+    if is_arrived({"lat": s.lat, "lon": s.lon, "nav_status": s.nav_status, "sog": s.sog}, fences):
         return BERTHED, area
     if s.nav_status == NAV_MOORED:
         return IN_ANOTHER_PORT, area

@@ -268,8 +268,9 @@ def test_anchored_ship_near_hamburg_is_waiting_not_arrived():
     anchored = assess_ship(ship(lat=53.6, lon=9.7, sog=0.0, nav_status=1, eta=eta_in(2)), NOW)
     assert anchored["Status"] == "Waiting" and anchored["Flag"] == "🟡"
     assert not is_moored({"nav_status": 1, "sog": 0.0})              # at anchor is never "moored"
+    # Moored here is outside the Port of Hamburg area (off Wedel, west of the port box), so Arriving, not Arrived (tests/test_arrived_rule.py).
     moored = assess_ship(ship(lat=53.6, lon=9.7, sog=0.0, nav_status=5, eta=eta_in(2)), NOW)
-    assert moored["Status"] == "Arrived"
+    assert moored["Status"] == "Arriving"
 
 
 

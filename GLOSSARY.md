@@ -28,13 +28,14 @@ every "late" judgement refers to this moment.
 _Avoid_: Arrival at the pilot station, entering the port area, reaching the Elbe
 
 **Arriving**:
-A Hamburg-bound ship on its final approach: in the port area or on the river close to Hamburg, but not yet moored.
-_Avoid_: Arrived (unless moored)
+A Hamburg-bound ship on its final approach, close to Hamburg, that is not yet moored inside the Port of Hamburg area:
+still moving, or stopped just outside that area (e.g. on the Elbe off Wedel).
+_Avoid_: Arrived (unless moored inside the Port of Hamburg area)
 
 **Arrived**:
 A Hamburg-bound ship that has made its arrival: moored at a Hamburg berth. The dashboard can't yet check the
-berth itself, so its Arrived flag means moored, or not moving (under 0.5 kn) and not at anchor, within 15 nm of
-Hamburg.
+berth itself, so its Arrived flag means moored, or not moving (under 0.5 kn) and not at anchor, inside the Port
+of Hamburg area (a rough, provisional box in geo/geofences.geojson). The dashboard and the port-call records use this same rule.
 _Avoid_: In port (ambiguous: anchored ships are also "in port")
 
 **Reported ETA**:

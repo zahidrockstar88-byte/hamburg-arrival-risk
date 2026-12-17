@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-17T18:16:01+00:00",
+ "updated_utc": "2026-12-17T22:33:18+00:00",
  "arrivals": [
   {
    "mmsi": "305299000",
@@ -2106,6 +2106,42 @@
    "promised_eta": "2026-12-17T04:00:00+00:00",
    "arrived_after": "2026-12-17T10:19:45+00:00",
    "arrived_by": "2026-12-17T18:11:01+00:00"
+  },
+  {
+   "mmsi": "563318300",
+   "ship": "CMA CGM GRAND PALAIS",
+   "line": "CMA CGM",
+   "first_seen": "2026-12-14T01:16:28+00:00",
+   "promised_eta": "2026-12-15T15:00:00+00:00",
+   "arrived_after": "2026-12-17T18:09:20+00:00",
+   "arrived_by": "2026-12-17T22:17:30+00:00"
+  },
+  {
+   "mmsi": "371586000",
+   "ship": "SIBONEY M",
+   "line": "Line unknown",
+   "first_seen": "2026-12-17T02:02:19+00:00",
+   "promised_eta": "2026-12-14T12:00:00+00:00",
+   "arrived_after": "2026-12-17T18:11:55+00:00",
+   "arrived_by": "2026-12-17T22:24:24+00:00"
+  },
+  {
+   "mmsi": "636093100",
+   "ship": "SUAPE EXPRESS",
+   "line": "Hapag-Lloyd",
+   "first_seen": "2026-12-17T01:58:33+00:00",
+   "promised_eta": "2026-12-17T12:00:00+00:00",
+   "arrived_after": "2026-12-17T18:12:39+00:00",
+   "arrived_by": "2026-12-17T22:25:58+00:00"
+  },
+  {
+   "mmsi": "431787000",
+   "ship": "ONE TRIBUTE",
+   "line": "Ocean Network Express (ONE)",
+   "first_seen": "2026-12-17T18:09:43+00:00",
+   "promised_eta": "2026-12-17T14:00:00+00:00",
+   "arrived_after": "2026-12-17T18:09:43+00:00",
+   "arrived_by": "2026-12-17T22:29:17+00:00"
   }
  ]
 }

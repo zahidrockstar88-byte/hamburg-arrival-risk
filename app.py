@@ -845,8 +845,8 @@ with tab_method:
    late** when the calculated ETA is more than the late limit (sidebar) after the ETA the crew reports. If
    that ETA had already passed when we last saw the ship, the same limit applies: under it, the ship is
    shown as **Reported ETA passed, under the late limit**. A ship moored in another port is shown as
-   **In another port**, and a ship moored, or not moving and not at anchor, close to Hamburg as
-   **Arrived**. For ships near Hamburg (Arrived, Arriving or Waiting) last seen longer ago than the position
+   **In another port**, and a ship moored, or not moving and not at anchor, inside the Port of Hamburg area as
+   **Arrived** (stopped close to Hamburg but outside that area, it stays **Arriving**). For ships near Hamburg (Arrived, Arriving or Waiting) last seen longer ago than the position
    limit, the status says how long ago, because
    they may have moved since.
 6. **Container ship?** AIS only says "cargo ship". We guess "container ship" when the name starts or ends
@@ -884,7 +884,7 @@ with tab_method:
         narrow, wide = config.SHIP_RATE_SPREAD_BY_TEU
         # Static wording with our own config numbers: no outside data, so no md() (it would escape the bullets).
         st.markdown(f"""
-- Calculated ETA: the ship sails the sea route at its own reported speed when that is between {config.MIN_VALID_SPEED_KN:g} and {config.MAX_VALID_SPEED_KN:g} knots, otherwise at {config.TYPICAL_SPEED_KN:g} knots (stopped ships and implausible speeds). The River Elbe is sailed at {config.ELBE_RIVER_SPEED_KN:g} knots, plus {config.PILOT_AND_BERTH_BUFFER_HOURS:g} h for the pilot and berthing; the Kiel Canal at {KIEL_CANAL_SPEED_KN:g} knots. Within {config.ARRIVED_WITHIN_NM} nm of Hamburg a ship counts as arrived or arriving, or as waiting if it is at anchor.
+- Calculated ETA: the ship sails the sea route at its own reported speed when that is between {config.MIN_VALID_SPEED_KN:g} and {config.MAX_VALID_SPEED_KN:g} knots, otherwise at {config.TYPICAL_SPEED_KN:g} knots (stopped ships and implausible speeds). The River Elbe is sailed at {config.ELBE_RIVER_SPEED_KN:g} knots, plus {config.PILOT_AND_BERTH_BUFFER_HOURS:g} h for the pilot and berthing; the Kiel Canal at {KIEL_CANAL_SPEED_KN:g} knots. Within {config.ARRIVED_WITHIN_NM} nm of Hamburg a ship counts as arriving, as arrived once it is moored inside the Port of Hamburg area, or as waiting if it is at anchor.
 - Ship size from length: a rule of thumb from typical container-ship classes, from {smallest[0]} m ≈ {smallest[1]:,} TEU to {biggest[0]} m ≈ {biggest[1]:,} TEU.
 - Unloaded in Hamburg: {share_low:.0%} to {share_high:.0%} of the ship's capacity (assumption), {config.TEU_PER_MOVE} TEU per crane move.
 - Cranes: on average {fewest_cranes[1]} for a {fewest_cranes[0]:,} TEU ship rising to {most_cranes[1]} for {most_cranes[0]:,} TEU, each moving {config.CRANE_MOVES_PER_HOUR[0]} to {config.CRANE_MOVES_PER_HOUR[1]} boxes an hour (top terminals reach about 40; no HHLA figure is published). One ship gets at most {slow_cap:,} (slow case, assumption) to {fast_cap:,} (Dynamar) moves a day.
@@ -928,8 +928,8 @@ with tab_method:
   and the buffer add about {pilot_station_hours():.1f} h after that point, so a ship that reports its pilot-station
   time uses about that much of the {late_threshold} h late limit even when it is punctual.
 - How often a "Likely late" flag turns out right has not been measured yet.
-- "Arrived" means the ship reports it is moored, or is not moving (under {STOPPED_KN} knots) and is not at anchor, within
-  {config.ARRIVED_WITHIN_NM} nm of Hamburg. It is not yet checked against berth outlines.
+- "Arrived" means the ship reports it is moored, or is not moving (under {STOPPED_KN} knots) and is not at anchor, inside
+  the Port of Hamburg area. That area is a rough, provisional box drawn around past moored positions, not yet checked on a map and not the berths themselves.
 - Routes are simplified waypoints, not exact shipping lanes.
 - Chokepoint notes are updated by hand, not live.
 - "Container ship" and "Shipping line" are **guesses**. Ships can be renamed or chartered to another line,

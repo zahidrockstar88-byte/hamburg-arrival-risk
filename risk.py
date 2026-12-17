@@ -13,10 +13,12 @@ app.py shows the results.
 from __future__ import annotations
 
 import math
+from functools import cache
 import re
 from datetime import datetime, timedelta, timezone
 
 import config
+from geo.geofences import Geofence, load_geofences, locate
 
 # ---------------------------------------------------------------------------
 # 1. Is the ship going to Hamburg?
@@ -321,6 +323,27 @@ def is_moored(ship: dict) -> bool:
     return ship.get("nav_status") == NAV_MOORED or (sog is not None and sog < STOPPED_KN)
 
 
+@cache
+def hamburg_geofences() -> tuple[Geofence, ...]:
+    """The named areas (geo/geofences.geojson), read on first use. The "port" area is the Port of Hamburg:
+    a provisional box drawn around past moored positions, not yet checked on a map (CLAUDE.md)."""
+    return load_geofences()
+
+
+def in_port_of_hamburg(lat: float, lon: float, fences: tuple[Geofence, ...] | None = None) -> bool:
+    """True if the point is inside the Port of Hamburg area."""
+    fence = locate(fences or hamburg_geofences(), lat, lon)
+    return fence is not None and fence.kind == "port"
+
+
+def is_arrived(ship: dict, fences: tuple[Geofence, ...] | None = None) -> bool:
+    """
+    The one Arrived rule (GLOSSARY.md: Arrived), used by the dashboard and by state/port_calls.py:
+    moored, or not moving and not at anchor (is_moored), inside the Port of Hamburg area.
+    """
+    return is_moored(ship) and in_port_of_hamburg(ship["lat"], ship["lon"], fences)
+
+
 def container_guess(ship: dict) -> dict:
     """
     Decide 'Container ship?' for one ship, with the reason, in plain words.
@@ -409,16 +432,19 @@ def assess_ship(ship: dict, now: datetime | None = None, settings: dict | None =
     near_hamburg = total_nm <= config.ARRIVED_WITHIN_NM
     at_anchor = ship.get("nav_status") == NAV_AT_ANCHOR
     stale = age_h > s["stale_after_h"]
-    if near_hamburg and moored_here:
+    if near_hamburg and is_arrived(ship):
         flag, label = "🔵", "Arrived"
-        reason = (f"Ship is moored, or not moving (under {STOPPED_KN} kn) and not at anchor, "
-                  f"within {config.ARRIVED_WITHIN_NM} nm of Hamburg.")
+        reason = (f"Ship is moored, or not moving (under {STOPPED_KN} kn) and not at anchor, inside the Port of "
+                  f"Hamburg area (a rough outline, not the berths), within {config.ARRIVED_WITHIN_NM} nm of Hamburg.")
     elif near_hamburg and at_anchor:
         flag, label = "🟡", "Waiting"
         reason = ("Ship is at anchor close to Hamburg, probably waiting for a berth, the tide or a pilot. "
                   "It has not arrived until it is moored.")
     elif near_hamburg:
-        flag, label, reason = "⚪", "Arriving", "Ship is on its final approach, close to the Port of Hamburg."
+        flag, label = "⚪", "Arriving"
+        reason = ("Ship is not moving close to Hamburg, but outside the Port of Hamburg area (for example on the "
+                  "Elbe off Wedel), so we don't count it as arrived." if moored_here
+                  else "Ship is on its final approach, close to the Port of Hamburg.")
     elif stale:
         flag, label = "🟡", "Data too old"
         reason = f"Last position is {age_h:.0f} h old. The ship may have left our receiver range."

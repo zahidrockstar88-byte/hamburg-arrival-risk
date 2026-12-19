@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated_utc": "2026-12-19T09:40:38+00:00",
+  "updated_utc": "2026-12-19T17:26:22+00:00",
   "source": "AISStream.io (live AIS)"
  },
  "ships": {
@@ -3956,32 +3956,6 @@
    "length_m": 79,
    "last_static_utc": "2026-12-19T00:45:24+00:00"
   },
-  "245230000": {
-   "mmsi": "245230000",
-   "name": "AMALIA",
-   "destination": "DE HAM",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 0,
-    "Minute": 0
-   },
-   "ship_type": 70,
-   "imo": 9973327,
-   "callsign": "PGRJ",
-   "draught_m": 5.0,
-   "length_m": 150,
-   "last_static_utc": "2026-12-08T18:57:23+00:00",
-   "lat": 59.12658,
-   "lon": 9.61789,
-   "sog": 0.0,
-   "cog": 76.3,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-18T05:49:28+00:00",
-   "first_seen_utc": "2026-12-05T18:21:14+00:00",
-   "first_seen_lat": 51.89510666666667,
-   "first_seen_lon": 4.4401166666666665
-  },
   "211263850": {
    "mmsi": "211263850",
    "name": "ALTENWERDER",
@@ -7075,6 +7049,58 @@
    "draught_m": 0.0,
    "length_m": 67,
    "last_static_utc": "2026-12-19T00:49:17+00:00"
+  },
+  "259468000": {
+   "mmsi": "259468000",
+   "name": "LYSVIK SEAWAYS",
+   "destination": "HAMBURG",
+   "eta": {
+    "Month": 12,
+    "Day": 22,
+    "Hour": 1,
+    "Minute": 0
+   },
+   "ship_type": 70,
+   "imo": 9144251,
+   "callsign": "LAYV5",
+   "draught_m": 5.7,
+   "length_m": 129,
+   "last_static_utc": "2026-12-19T17:23:54+00:00",
+   "lat": 61.90328,
+   "lon": 4.04717,
+   "sog": 9.0,
+   "cog": 179.3,
+   "nav_status": 0,
+   "last_position_utc": "2026-12-19T17:25:22+00:00",
+   "first_seen_utc": "2026-12-19T17:12:30+00:00",
+   "first_seen_lat": 61.93338333333334,
+   "first_seen_lon": 4.0462
+  },
+  "636020533": {
+   "mmsi": "636020533",
+   "name": "TUNADAL",
+   "lat": 58.82341,
+   "lon": 9.8132,
+   "sog": 11.7,
+   "cog": 172.0,
+   "nav_status": 0,
+   "last_position_utc": "2026-12-19T17:26:06+00:00",
+   "first_seen_utc": "2026-12-19T17:12:06+00:00",
+   "first_seen_lat": 58.86471166666667,
+   "first_seen_lon": 9.803986666666667,
+   "destination": "DEHAM (ELBE PS)",
+   "eta": {
+    "Month": 12,
+    "Day": 20,
+    "Hour": 23,
+    "Minute": 0
+   },
+   "ship_type": 70,
+   "imo": 9429235,
+   "callsign": "D5ZQ3",
+   "draught_m": 8.6,
+   "length_m": 158,
+   "last_static_utc": "2026-12-19T17:22:14+00:00"
   }
  }
 }

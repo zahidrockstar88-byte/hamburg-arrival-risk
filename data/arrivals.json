@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-18T13:17:16+00:00",
+ "updated_utc": "2026-12-19T00:58:30+00:00",
  "arrivals": [
   {
    "mmsi": "305299000",
@@ -2169,6 +2169,51 @@
    "promised_eta": "2026-12-16T15:00:00+00:00",
    "arrived_after": "2026-12-18T05:52:10+00:00",
    "arrived_by": "2026-12-18T13:05:54+00:00"
+  },
+  {
+   "mmsi": "314654000",
+   "ship": "FLUVIUS AXE",
+   "line": "Line unknown",
+   "first_seen": "2026-12-17T22:18:22+00:00",
+   "promised_eta": "2026-12-18T19:00:00+00:00",
+   "arrived_after": "2026-12-18T05:47:41+00:00",
+   "arrived_by": "2026-12-19T00:52:08+00:00"
+  },
+  {
+   "mmsi": "304081024",
+   "ship": "ANNEGRET",
+   "line": "Line unknown",
+   "first_seen": "2026-12-17T18:08:09+00:00",
+   "promised_eta": "2026-12-18T09:00:00+00:00",
+   "arrived_after": "2026-12-18T05:48:23+00:00",
+   "arrived_by": "2026-12-19T00:52:47+00:00"
+  },
+  {
+   "mmsi": "352986146",
+   "ship": "EVER ACE",
+   "line": "Evergreen",
+   "first_seen": "2026-12-17T10:19:37+00:00",
+   "promised_eta": "2026-12-18T14:00:00+00:00",
+   "arrived_after": "2026-12-18T13:12:17+00:00",
+   "arrived_by": "2026-12-19T00:52:57+00:00"
+  },
+  {
+   "mmsi": "636022566",
+   "ship": "PAROSHIP",
+   "line": "Line unknown",
+   "first_seen": "2026-12-14T19:52:24+00:00",
+   "promised_eta": "2026-12-15T18:00:00+00:00",
+   "arrived_after": "2026-12-18T05:40:24+00:00",
+   "arrived_by": "2026-12-19T00:55:25+00:00"
+  },
+  {
+   "mmsi": "563377000",
+   "ship": "NORFOLK EXPRESS",
+   "line": "Hapag-Lloyd",
+   "first_seen": "2026-12-16T19:45:32+00:00",
+   "promised_eta": "2026-12-17T06:00:00+00:00",
+   "arrived_after": "2026-12-18T13:05:14+00:00",
+   "arrived_by": "2026-12-19T00:55:29+00:00"
   }
  ]
 }

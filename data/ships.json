@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated_utc": "2026-12-19T17:26:22+00:00",
+  "updated_utc": "2026-12-19T21:43:50+00:00",
   "source": "AISStream.io (live AIS)"
  },
  "ships": {
@@ -4060,32 +4060,6 @@
    "length_m": 35,
    "last_static_utc": "2026-12-18T13:14:40+00:00"
   },
-  "211191530": {
-   "mmsi": "211191530",
-   "name": "ALTAIR",
-   "lat": 53.35661,
-   "lon": 10.50251,
-   "sog": 5.8,
-   "cog": 184.0,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-16T19:42:18+00:00",
-   "first_seen_utc": "2026-12-10T14:37:00+00:00",
-   "first_seen_lat": 53.47586,
-   "first_seen_lon": 9.970075000000001,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 6,
-    "Day": 9,
-    "Hour": 10,
-    "Minute": 11
-   },
-   "ship_type": 99,
-   "imo": null,
-   "callsign": "DC2456",
-   "draught_m": 2.2,
-   "length_m": 85,
-   "last_static_utc": "2026-12-17T01:59:15+00:00"
-  },
   "211177620": {
    "mmsi": "211177620",
    "name": "DETTMER TANK 136",
@@ -4267,32 +4241,6 @@
    "draught_m": 0.2,
    "length_m": null,
    "last_static_utc": "2026-12-19T00:50:52+00:00"
-  },
-  "255916486": {
-   "mmsi": "255916486",
-   "name": "ELBSPRING",
-   "lat": 55.64492,
-   "lon": 15.4594,
-   "sog": 14.8,
-   "cog": 60.6,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-16T19:43:08+00:00",
-   "first_seen_utc": "2026-12-12T18:39:39+00:00",
-   "first_seen_lat": 53.889145,
-   "first_seen_lon": 7.8971,
-   "destination": "DEHAM",
-   "eta": {
-    "Month": 12,
-    "Day": 13,
-    "Hour": 5,
-    "Minute": 0
-   },
-   "ship_type": 71,
-   "imo": 9462794,
-   "callsign": "CQ2755",
-   "draught_m": 8.3,
-   "length_m": 169,
-   "last_static_utc": "2026-12-14T01:18:40+00:00"
   },
   "211888200": {
    "mmsi": "211888200",
@@ -7065,13 +7013,13 @@
    "callsign": "LAYV5",
    "draught_m": 5.7,
    "length_m": 129,
-   "last_static_utc": "2026-12-19T17:23:54+00:00",
-   "lat": 61.90328,
-   "lon": 4.04717,
-   "sog": 9.0,
-   "cog": 179.3,
+   "last_static_utc": "2026-12-19T21:42:16+00:00",
+   "lat": 61.28522,
+   "lon": 4.06005,
+   "sog": 9.4,
+   "cog": 182.3,
    "nav_status": 0,
-   "last_position_utc": "2026-12-19T17:25:22+00:00",
+   "last_position_utc": "2026-12-19T21:43:21+00:00",
    "first_seen_utc": "2026-12-19T17:12:30+00:00",
    "first_seen_lat": 61.93338333333334,
    "first_seen_lon": 4.0462
@@ -7079,12 +7027,12 @@
   "636020533": {
    "mmsi": "636020533",
    "name": "TUNADAL",
-   "lat": 58.82341,
-   "lon": 9.8132,
-   "sog": 11.7,
-   "cog": 172.0,
+   "lat": 58.07432,
+   "lon": 9.42009,
+   "sog": 11.5,
+   "cog": 210.9,
    "nav_status": 0,
-   "last_position_utc": "2026-12-19T17:26:06+00:00",
+   "last_position_utc": "2026-12-19T21:43:16+00:00",
    "first_seen_utc": "2026-12-19T17:12:06+00:00",
    "first_seen_lat": 58.86471166666667,
    "first_seen_lon": 9.803986666666667,
@@ -7100,7 +7048,7 @@
    "callsign": "D5ZQ3",
    "draught_m": 8.6,
    "length_m": 158,
-   "last_static_utc": "2026-12-19T17:22:14+00:00"
+   "last_static_utc": "2026-12-19T21:40:46+00:00"
   }
  }
 }

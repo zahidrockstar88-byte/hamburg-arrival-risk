@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated_utc": "2026-12-19T00:55:49+00:00",
+  "updated_utc": "2026-12-19T09:40:38+00:00",
   "source": "AISStream.io (live AIS)"
  },
  "ships": {
@@ -4268,32 +4268,6 @@
    "first_seen_lat": 53.43105666666667,
    "first_seen_lon": 10.347671666666667
   },
-  "211420640": {
-   "mmsi": "211420640",
-   "name": "TK 5",
-   "lat": 53.52148,
-   "lon": 9.95453,
-   "sog": 0.0,
-   "cog": null,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-16T08:50:44+00:00",
-   "first_seen_utc": "2026-12-12T18:32:55+00:00",
-   "first_seen_lat": 53.521481666666666,
-   "first_seen_lon": 9.95453,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 0,
-    "Minute": 0
-   },
-   "ship_type": 34,
-   "imo": null,
-   "callsign": "DC6435",
-   "draught_m": 1.0,
-   "length_m": null,
-   "last_static_utc": "2026-12-16T08:54:42+00:00"
-  },
   "211512380": {
    "mmsi": "211512380",
    "name": "KURT ABICHT",
@@ -4528,32 +4502,6 @@
    "length_m": 144,
    "last_static_utc": "2026-12-18T13:09:09+00:00"
   },
-  "211468870": {
-   "mmsi": "211468870",
-   "name": "ARCTURUS",
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 11,
-    "Day": 28,
-    "Hour": 7,
-    "Minute": 0
-   },
-   "ship_type": 79,
-   "imo": null,
-   "callsign": "DC8250",
-   "draught_m": 0.2,
-   "length_m": 80,
-   "last_static_utc": "2026-12-16T08:48:13+00:00",
-   "lat": 52.53212,
-   "lon": 13.24059,
-   "sog": 0.0,
-   "cog": 84.4,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-16T08:55:09+00:00",
-   "first_seen_utc": "2026-12-14T01:17:59+00:00",
-   "first_seen_lat": 52.536568333333335,
-   "first_seen_lon": 13.216376666666667
-  },
   "563318300": {
    "mmsi": "563318300",
    "name": "CMA CGM GRAND PALAIS",
@@ -4709,32 +4657,6 @@
    "first_seen_utc": "2026-12-14T19:39:44+00:00",
    "first_seen_lat": 53.522165,
    "first_seen_lon": 9.937858333333333
-  },
-  "538007827": {
-   "mmsi": "538007827",
-   "name": "FEDERAL DART",
-   "lat": 50.30965,
-   "lon": -0.01183,
-   "sog": 10.4,
-   "cog": 74.1,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-16T08:51:34+00:00",
-   "first_seen_utc": "2026-12-14T19:40:14+00:00",
-   "first_seen_lat": 51.35521833333333,
-   "first_seen_lon": -7.605731666666667,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 12,
-    "Day": 18,
-    "Hour": 7,
-    "Minute": 0
-   },
-   "ship_type": 70,
-   "imo": 9805245,
-   "callsign": "V7GG7",
-   "draught_m": 6.4,
-   "length_m": 200,
-   "last_static_utc": "2026-12-14T19:44:08+00:00"
   },
   "244770362": {
    "mmsi": "244770362",
@@ -4996,32 +4918,6 @@
    "length_m": 400,
    "last_static_utc": "2026-12-18T13:09:20+00:00"
   },
-  "211149400": {
-   "mmsi": "211149400",
-   "name": "NEW YORK",
-   "lat": 53.54527,
-   "lon": 9.96873,
-   "sog": 0.0,
-   "cog": 0.0,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-16T08:53:09+00:00",
-   "first_seen_utc": "2026-12-16T08:44:57+00:00",
-   "first_seen_lat": 53.545503333333336,
-   "first_seen_lon": 9.968531666666667,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 5,
-    "Day": 16,
-    "Hour": 10,
-    "Minute": 0
-   },
-   "ship_type": 60,
-   "imo": null,
-   "callsign": "DH5926",
-   "draught_m": 0.0,
-   "length_m": null,
-   "last_static_utc": "2026-12-16T08:48:22+00:00"
-  },
   "211331550": {
    "mmsi": "211331550",
    "name": "HT10 FALKE",
@@ -5073,32 +4969,6 @@
    "first_seen_utc": "2026-12-16T08:48:45+00:00",
    "first_seen_lat": 53.54533333333333,
    "first_seen_lon": 9.966666666666667
-  },
-  "211349010": {
-   "mmsi": "211349010",
-   "name": "GUENTER EHLERS",
-   "lat": 53.54368,
-   "lon": 9.97954,
-   "sog": 0.0,
-   "cog": 228.4,
-   "nav_status": 15,
-   "last_position_utc": "2026-12-16T08:49:42+00:00",
-   "first_seen_utc": "2026-12-16T08:49:42+00:00",
-   "first_seen_lat": 53.54368,
-   "first_seen_lon": 9.979539999999998,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 24,
-    "Minute": 60
-   },
-   "ship_type": 60,
-   "imo": null,
-   "callsign": "DD3326",
-   "draught_m": 1.1,
-   "length_m": null,
-   "last_static_utc": "2026-12-16T08:57:10+00:00"
   },
   "211203630": {
    "mmsi": "211203630",

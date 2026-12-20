@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated_utc": "2026-12-19T21:43:50+00:00",
+  "updated_utc": "2026-12-20T05:32:11+00:00",
   "source": "AISStream.io (live AIS)"
  },
  "ships": {
@@ -4190,32 +4190,6 @@
    "length_m": 50,
    "last_static_utc": "2026-12-19T00:53:04+00:00"
   },
-  "211470690": {
-   "mmsi": "211470690",
-   "name": "SCORPIO",
-   "destination": "HAMBURG-SALZGITTER",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 0,
-    "Minute": 0
-   },
-   "ship_type": 79,
-   "imo": null,
-   "callsign": "DC6858",
-   "draught_m": 1.0,
-   "length_m": 85,
-   "last_static_utc": "2026-12-16T19:35:03+00:00",
-   "lat": 53.43165,
-   "lon": 10.34379,
-   "sog": 0.0,
-   "cog": 15.0,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-17T02:02:14+00:00",
-   "first_seen_utc": "2026-12-12T02:40:47+00:00",
-   "first_seen_lat": 53.43105666666667,
-   "first_seen_lon": 10.347671666666667
-  },
   "211512380": {
    "mmsi": "211512380",
    "name": "KURT ABICHT",
@@ -4293,32 +4267,6 @@
    "draught_m": 7.5,
    "length_m": 145,
    "last_static_utc": "2026-12-13T09:22:35+00:00"
-  },
-  "235089046": {
-   "mmsi": "235089046",
-   "name": "STOLT REDSHANK",
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 12,
-    "Day": 13,
-    "Hour": 23,
-    "Minute": 1
-   },
-   "ship_type": 80,
-   "imo": 9566746,
-   "callsign": "2EXV5",
-   "draught_m": 6.5,
-   "length_m": 91,
-   "last_static_utc": "2026-12-15T15:39:37+00:00",
-   "lat": 54.20156,
-   "lon": 6.7659,
-   "sog": 10.1,
-   "cog": 268.8,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-17T01:51:13+00:00",
-   "first_seen_utc": "2026-12-13T09:16:13+00:00",
-   "first_seen_lat": 53.190355,
-   "first_seen_lon": 4.5823133333333335
   },
   "211203490": {
    "mmsi": "211203490",
@@ -7013,13 +6961,13 @@
    "callsign": "LAYV5",
    "draught_m": 5.7,
    "length_m": 129,
-   "last_static_utc": "2026-12-19T21:42:16+00:00",
-   "lat": 61.28522,
-   "lon": 4.06005,
-   "sog": 9.4,
-   "cog": 182.3,
+   "last_static_utc": "2026-12-20T05:30:54+00:00",
+   "lat": 60.03688,
+   "lon": 4.03877,
+   "sog": 9.9,
+   "cog": 179.4,
    "nav_status": 0,
-   "last_position_utc": "2026-12-19T21:43:21+00:00",
+   "last_position_utc": "2026-12-20T05:31:21+00:00",
    "first_seen_utc": "2026-12-19T17:12:30+00:00",
    "first_seen_lat": 61.93338333333334,
    "first_seen_lon": 4.0462
@@ -7049,6 +6997,32 @@
    "draught_m": 8.6,
    "length_m": 158,
    "last_static_utc": "2026-12-19T21:40:46+00:00"
+  },
+  "314292000": {
+   "mmsi": "314292000",
+   "name": "ARCTIC COMMANDER",
+   "lat": 59.35269,
+   "lon": 4.96106,
+   "sog": 10.3,
+   "cog": 179.1,
+   "nav_status": 0,
+   "last_position_utc": "2026-12-20T05:31:37+00:00",
+   "first_seen_utc": "2026-12-20T05:17:37+00:00",
+   "first_seen_lat": 59.39384,
+   "first_seen_lon": 4.954558333333334,
+   "destination": "DEHAM",
+   "eta": {
+    "Month": 12,
+    "Day": 21,
+    "Hour": 11,
+    "Minute": 0
+   },
+   "ship_type": 79,
+   "imo": 9143829,
+   "callsign": "8PVT",
+   "draught_m": 5.7,
+   "length_m": 101,
+   "last_static_utc": "2026-12-20T05:27:58+00:00"
   }
  }
 }

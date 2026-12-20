@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated_utc": "2026-12-20T05:32:11+00:00",
+  "updated_utc": "2026-12-20T12:51:47+00:00",
   "source": "AISStream.io (live AIS)"
  },
  "ships": {
@@ -3072,32 +3072,6 @@
    "first_seen_lat": 53.54541,
    "first_seen_lon": 9.966535
   },
-  "211693600": {
-   "mmsi": "211693600",
-   "name": "REINHARD WOLTMAN",
-   "lat": 53.52571,
-   "lon": 10.00286,
-   "sog": 0.0,
-   "cog": null,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-17T10:19:44+00:00",
-   "first_seen_utc": "2026-11-20T11:59:31+00:00",
-   "first_seen_lat": 53.52570166666667,
-   "first_seen_lon": 10.002865000000002,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 10,
-    "Day": 1,
-    "Hour": 10,
-    "Minute": 0
-   },
-   "ship_type": 99,
-   "imo": null,
-   "callsign": "DB9006",
-   "draught_m": 1.8,
-   "length_m": 21,
-   "last_static_utc": "2026-12-17T10:13:24+00:00"
-  },
   "211316150": {
    "mmsi": "211316150",
    "name": "REEPERBAHN",
@@ -3332,58 +3306,6 @@
    "length_m": 36,
    "last_static_utc": "2026-12-18T05:38:09+00:00"
   },
-  "211514430": {
-   "mmsi": "211514430",
-   "name": "TANJA DEYMANN I",
-   "lat": 53.29723,
-   "lon": 10.4896,
-   "sog": 0.8,
-   "cog": 180.0,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-17T10:10:51+00:00",
-   "first_seen_utc": "2026-11-27T12:47:54+00:00",
-   "first_seen_lat": 53.38386333333334,
-   "first_seen_lon": 10.473305,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 0,
-    "Minute": 0
-   },
-   "ship_type": 20,
-   "imo": null,
-   "callsign": "DF2635",
-   "draught_m": 2.8,
-   "length_m": 85,
-   "last_static_utc": "2026-12-17T10:17:05+00:00"
-  },
-  "211435140": {
-   "mmsi": "211435140",
-   "name": "HANSEAT",
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 24,
-    "Minute": 60
-   },
-   "ship_type": 69,
-   "imo": null,
-   "callsign": "DH5658",
-   "draught_m": 0.1,
-   "length_m": null,
-   "last_static_utc": "2026-12-17T01:58:18+00:00",
-   "lat": 53.54523,
-   "lon": 9.97055,
-   "sog": 0.6,
-   "cog": 321.8,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-17T10:16:33+00:00",
-   "first_seen_utc": "2026-11-27T12:54:39+00:00",
-   "first_seen_lat": 53.542881666666666,
-   "first_seen_lon": 9.955436666666666
-  },
   "211196560": {
    "mmsi": "211196560",
    "name": "FAIRPLAY-98",
@@ -3435,32 +3357,6 @@
    "draught_m": 2.0,
    "length_m": null,
    "last_static_utc": "2026-12-19T00:53:29+00:00"
-  },
-  "211546390": {
-   "mmsi": "211546390",
-   "name": "STADT FUERTH",
-   "lat": 53.29247,
-   "lon": 10.48819,
-   "sog": 0.3,
-   "cog": 160.6,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-17T10:17:48+00:00",
-   "first_seen_utc": "2026-11-28T17:48:38+00:00",
-   "first_seen_lat": 53.370178333333335,
-   "first_seen_lon": 10.560456666666665,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 0,
-    "Minute": 0
-   },
-   "ship_type": 20,
-   "imo": null,
-   "callsign": "DH5948",
-   "draught_m": 2.1,
-   "length_m": 100,
-   "last_static_utc": "2026-12-17T02:02:16+00:00"
   },
   "211710650": {
    "mmsi": "211710650",
@@ -5126,32 +5022,6 @@
    "length_m": 228,
    "last_static_utc": "2026-12-19T00:50:32+00:00"
   },
-  "211163700": {
-   "mmsi": "211163700",
-   "name": "LENA MARIE",
-   "destination": "DEHAM03951DOCKX00001",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 0,
-    "Minute": 0
-   },
-   "ship_type": 80,
-   "imo": null,
-   "callsign": "DJ2051",
-   "draught_m": 3.4,
-   "length_m": 100,
-   "last_static_utc": "2026-12-17T10:16:36+00:00",
-   "lat": 53.53626,
-   "lon": 9.97603,
-   "sog": 0.0,
-   "cog": null,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-17T10:17:07+00:00",
-   "first_seen_utc": "2026-12-17T01:52:18+00:00",
-   "first_seen_lat": 53.536269999999995,
-   "first_seen_lon": 9.97603
-  },
   "255915790": {
    "mmsi": "255915790",
    "name": "BALTIC ANKA",
@@ -5333,32 +5203,6 @@
    "first_seen_utc": "2026-12-17T10:10:31+00:00",
    "first_seen_lat": 53.869506666666666,
    "first_seen_lon": 9.270243333333333
-  },
-  "211643260": {
-   "mmsi": "211643260",
-   "name": "SERRAHN QUEEN",
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 10,
-    "Day": 8,
-    "Hour": 14,
-    "Minute": 15
-   },
-   "ship_type": 69,
-   "imo": null,
-   "callsign": "DC9466",
-   "draught_m": 1.1,
-   "length_m": 34,
-   "last_static_utc": "2026-12-17T10:05:46+00:00",
-   "lat": 53.49796,
-   "lon": 10.08536,
-   "sog": 6.3,
-   "cog": 127.2,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-17T10:16:49+00:00",
-   "first_seen_utc": "2026-12-17T10:14:50+00:00",
-   "first_seen_lat": 53.498925,
-   "first_seen_lon": 10.082003333333335
   },
   "247451600": {
    "mmsi": "247451600",
@@ -6961,13 +6805,13 @@
    "callsign": "LAYV5",
    "draught_m": 5.7,
    "length_m": 129,
-   "last_static_utc": "2026-12-20T05:30:54+00:00",
-   "lat": 60.03688,
-   "lon": 4.03877,
-   "sog": 9.9,
-   "cog": 179.4,
+   "last_static_utc": "2026-12-20T12:43:25+00:00",
+   "lat": 58.89873,
+   "lon": 4.13263,
+   "sog": 10.9,
+   "cog": 157.3,
    "nav_status": 0,
-   "last_position_utc": "2026-12-20T05:31:21+00:00",
+   "last_position_utc": "2026-12-20T12:50:50+00:00",
    "first_seen_utc": "2026-12-19T17:12:30+00:00",
    "first_seen_lat": 61.93338333333334,
    "first_seen_lon": 4.0462
@@ -7001,12 +6845,12 @@
   "314292000": {
    "mmsi": "314292000",
    "name": "ARCTIC COMMANDER",
-   "lat": 59.35269,
-   "lon": 4.96106,
-   "sog": 10.3,
-   "cog": 179.1,
+   "lat": 58.11519,
+   "lon": 5.77235,
+   "sog": 11.5,
+   "cog": 167.4,
    "nav_status": 0,
-   "last_position_utc": "2026-12-20T05:31:37+00:00",
+   "last_position_utc": "2026-12-20T12:51:26+00:00",
    "first_seen_utc": "2026-12-20T05:17:37+00:00",
    "first_seen_lat": 59.39384,
    "first_seen_lon": 4.954558333333334,
@@ -7014,7 +6858,7 @@
    "eta": {
     "Month": 12,
     "Day": 21,
-    "Hour": 11,
+    "Hour": 13,
     "Minute": 0
    },
    "ship_type": 79,
@@ -7022,7 +6866,7 @@
    "callsign": "8PVT",
    "draught_m": 5.7,
    "length_m": 101,
-   "last_static_utc": "2026-12-20T05:27:58+00:00"
+   "last_static_utc": "2026-12-20T12:51:01+00:00"
   }
  }
 }

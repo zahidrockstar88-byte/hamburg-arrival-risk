@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated_utc": "2026-12-23T01:43:39+00:00",
+  "updated_utc": "2026-12-23T10:40:04+00:00",
   "source": "AISStream.io (live AIS)"
  },
  "ships": {
@@ -6790,6 +6790,110 @@
    "draught_m": 1.0,
    "length_m": 85,
    "last_static_utc": "2026-12-23T01:42:50+00:00"
+  },
+  "255915932": {
+   "mmsi": "255915932",
+   "name": "VERTOM EVA",
+   "lat": 58.19192,
+   "lon": 5.18242,
+   "sog": 8.2,
+   "cog": 158.5,
+   "nav_status": 0,
+   "last_position_utc": "2026-12-23T10:39:48+00:00",
+   "first_seen_utc": "2026-12-23T10:25:09+00:00",
+   "first_seen_lat": 58.22434,
+   "first_seen_lon": 5.164535,
+   "destination": "DEHAM",
+   "eta": {
+    "Month": 12,
+    "Day": 24,
+    "Hour": 19,
+    "Minute": 0
+   },
+   "ship_type": 70,
+   "imo": 9507374,
+   "callsign": "CQ2390",
+   "draught_m": 5.1,
+   "length_m": 88,
+   "last_static_utc": "2026-12-23T10:32:17+00:00"
+  },
+  "304688000": {
+   "mmsi": "304688000",
+   "name": "ARCTIC TRADER",
+   "lat": 61.54695,
+   "lon": 5.00286,
+   "sog": 11.0,
+   "cog": 171.6,
+   "nav_status": 0,
+   "last_position_utc": "2026-12-23T10:38:54+00:00",
+   "first_seen_utc": "2026-12-23T10:25:15+00:00",
+   "first_seen_lat": 61.57927666666667,
+   "first_seen_lon": 4.950788333333334,
+   "destination": "DEHAM",
+   "eta": {
+    "Month": 12,
+    "Day": 25,
+    "Hour": 23,
+    "Minute": 0
+   },
+   "ship_type": 70,
+   "imo": 9123324,
+   "callsign": "V2HF2",
+   "draught_m": 6.8,
+   "length_m": 117,
+   "last_static_utc": "2026-12-23T10:37:49+00:00"
+  },
+  "255802570": {
+   "mmsi": "255802570",
+   "name": "BREB TRADER",
+   "lat": 59.46762,
+   "lon": 6.2159,
+   "sog": 10.1,
+   "cog": 212.1,
+   "nav_status": 0,
+   "last_position_utc": "2026-12-23T10:39:10+00:00",
+   "first_seen_utc": "2026-12-23T10:25:40+00:00",
+   "first_seen_lat": 59.502116666666666,
+   "first_seen_lon": 6.245493333333333,
+   "destination": "DE HAM",
+   "eta": {
+    "Month": 12,
+    "Day": 25,
+    "Hour": 12,
+    "Minute": 0
+   },
+   "ship_type": 70,
+   "imo": 9369526,
+   "callsign": "CQPE",
+   "draught_m": 5.0,
+   "length_m": 89,
+   "last_static_utc": "2026-12-23T10:34:30+00:00"
+  },
+  "259210000": {
+   "mmsi": "259210000",
+   "name": "FINNMARKEN",
+   "lat": 60.40022,
+   "lon": 5.31069,
+   "sog": 0.0,
+   "cog": 81.9,
+   "nav_status": 5,
+   "last_position_utc": "2026-12-23T10:38:27+00:00",
+   "first_seen_utc": "2026-12-23T10:26:26+00:00",
+   "first_seen_lat": 60.400218333333335,
+   "first_seen_lon": 5.310689999999999,
+   "destination": "DEHAM",
+   "eta": {
+    "Month": 12,
+    "Day": 25,
+    "Hour": 6,
+    "Minute": 0
+   },
+   "ship_type": 60,
+   "imo": 9231951,
+   "callsign": "LDBE3",
+   "draught_m": 5.3,
+   "length_m": 139,
+   "last_static_utc": "2026-12-23T10:36:56+00:00"
   }
  }
 }

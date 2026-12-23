@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated_utc": "2026-12-23T10:40:04+00:00",
+  "updated_utc": "2026-12-23T19:23:10+00:00",
   "source": "AISStream.io (live AIS)"
  },
  "ships": {
@@ -4736,32 +4736,6 @@
    "length_m": 67,
    "last_static_utc": "2026-12-22T10:38:19+00:00"
   },
-  "259468000": {
-   "mmsi": "259468000",
-   "name": "LYSVIK SEAWAYS",
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 12,
-    "Day": 22,
-    "Hour": 1,
-    "Minute": 0
-   },
-   "ship_type": 70,
-   "imo": 9144251,
-   "callsign": "LAYV5",
-   "draught_m": 5.7,
-   "length_m": 129,
-   "last_static_utc": "2026-12-22T10:29:22+00:00",
-   "lat": 53.52302,
-   "lon": 9.95452,
-   "sog": 0.0,
-   "cog": 179.2,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-22T10:43:28+00:00",
-   "first_seen_utc": "2026-12-19T17:12:30+00:00",
-   "first_seen_lat": 61.93338333333334,
-   "first_seen_lon": 4.0462
-  },
   "636024777": {
    "mmsi": "636024777",
    "name": "CZECH",
@@ -6820,12 +6794,12 @@
   "304688000": {
    "mmsi": "304688000",
    "name": "ARCTIC TRADER",
-   "lat": 61.54695,
-   "lon": 5.00286,
-   "sog": 11.0,
-   "cog": 171.6,
+   "lat": 60.4098,
+   "lon": 4.4153,
+   "sog": 8.7,
+   "cog": 175.9,
    "nav_status": 0,
-   "last_position_utc": "2026-12-23T10:38:54+00:00",
+   "last_position_utc": "2026-12-23T19:22:52+00:00",
    "first_seen_utc": "2026-12-23T10:25:15+00:00",
    "first_seen_lat": 61.57927666666667,
    "first_seen_lon": 4.950788333333334,
@@ -6841,17 +6815,17 @@
    "callsign": "V2HF2",
    "draught_m": 6.8,
    "length_m": 117,
-   "last_static_utc": "2026-12-23T10:37:49+00:00"
+   "last_static_utc": "2026-12-23T19:20:32+00:00"
   },
   "255802570": {
    "mmsi": "255802570",
    "name": "BREB TRADER",
-   "lat": 59.46762,
-   "lon": 6.2159,
-   "sog": 10.1,
-   "cog": 212.1,
+   "lat": 58.51224,
+   "lon": 5.15747,
+   "sog": 7.8,
+   "cog": 156.5,
    "nav_status": 0,
-   "last_position_utc": "2026-12-23T10:39:10+00:00",
+   "last_position_utc": "2026-12-23T19:22:44+00:00",
    "first_seen_utc": "2026-12-23T10:25:40+00:00",
    "first_seen_lat": 59.502116666666666,
    "first_seen_lon": 6.245493333333333,
@@ -6867,17 +6841,17 @@
    "callsign": "CQPE",
    "draught_m": 5.0,
    "length_m": 89,
-   "last_static_utc": "2026-12-23T10:34:30+00:00"
+   "last_static_utc": "2026-12-23T19:22:31+00:00"
   },
   "259210000": {
    "mmsi": "259210000",
    "name": "FINNMARKEN",
-   "lat": 60.40022,
-   "lon": 5.31069,
-   "sog": 0.0,
-   "cog": 81.9,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-23T10:38:27+00:00",
+   "lat": 59.58989,
+   "lon": 5.25476,
+   "sog": 14.6,
+   "cog": 210.9,
+   "nav_status": 0,
+   "last_position_utc": "2026-12-23T19:23:04+00:00",
    "first_seen_utc": "2026-12-23T10:26:26+00:00",
    "first_seen_lat": 60.400218333333335,
    "first_seen_lon": 5.310689999999999,
@@ -6893,7 +6867,33 @@
    "callsign": "LDBE3",
    "draught_m": 5.3,
    "length_m": 139,
-   "last_static_utc": "2026-12-23T10:36:56+00:00"
+   "last_static_utc": "2026-12-23T19:19:34+00:00"
+  },
+  "304783000": {
+   "mmsi": "304783000",
+   "name": "SANDNES",
+   "lat": 58.98583,
+   "lon": 5.30233,
+   "sog": 10.0,
+   "cog": 190.0,
+   "nav_status": 0,
+   "last_position_utc": "2026-12-23T19:22:04+00:00",
+   "first_seen_utc": "2026-12-23T19:08:14+00:00",
+   "first_seen_lat": 59.02228,
+   "first_seen_lon": 5.313055,
+   "destination": "DEHAM",
+   "eta": {
+    "Month": 12,
+    "Day": 25,
+    "Hour": 4,
+    "Minute": 0
+   },
+   "ship_type": 70,
+   "imo": 9306029,
+   "callsign": "V2CJ4",
+   "draught_m": 10.5,
+   "length_m": 166,
+   "last_static_utc": "2026-12-23T19:19:37+00:00"
   }
  }
 }

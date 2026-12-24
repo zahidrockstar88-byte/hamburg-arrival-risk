@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated_utc": "2026-12-24T10:55:01+00:00",
+  "updated_utc": "2026-12-24T19:11:02+00:00",
   "source": "AISStream.io (live AIS)"
  },
  "ships": {
@@ -3878,32 +3878,6 @@
    "first_seen_lat": 53.429725,
    "first_seen_lon": 10.350508333333332
   },
-  "636027166": {
-   "mmsi": "636027166",
-   "name": "X-PRESS ELBE",
-   "destination": "DEHAM",
-   "eta": {
-    "Month": 12,
-    "Day": 12,
-    "Hour": 23,
-    "Minute": 1
-   },
-   "ship_type": 70,
-   "imo": 9483669,
-   "callsign": "D5IF3",
-   "draught_m": 6.5,
-   "length_m": 151,
-   "last_static_utc": "2026-12-14T01:19:46+00:00",
-   "lat": 49.48363,
-   "lon": -0.82842,
-   "sog": 0.1,
-   "cog": 29.9,
-   "nav_status": 1,
-   "last_position_utc": "2026-12-21T11:04:09+00:00",
-   "first_seen_utc": "2026-12-14T01:17:14+00:00",
-   "first_seen_lat": 53.539735,
-   "first_seen_lon": 9.907831666666668
-  },
   "211197670": {
    "mmsi": "211197670",
    "name": "BRGM NEVERMANN",
@@ -4762,32 +4736,6 @@
    "first_seen_lat": 53.56391,
    "first_seen_lon": 5.519783333333334
   },
-  "211523910": {
-   "mmsi": "211523910",
-   "name": "EBBA2",
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 12,
-    "Day": 20,
-    "Hour": 20,
-    "Minute": 0
-   },
-   "ship_type": 80,
-   "imo": 9588914,
-   "callsign": "DFII",
-   "draught_m": 3.0,
-   "length_m": 50,
-   "last_static_utc": "2026-12-21T10:58:06+00:00",
-   "lat": 53.5046,
-   "lon": 9.94933,
-   "sog": 0.0,
-   "cog": 3.0,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-21T11:05:06+00:00",
-   "first_seen_utc": "2026-12-20T19:28:53+00:00",
-   "first_seen_lat": 53.531621666666666,
-   "first_seen_lon": 9.938223333333333
-  },
   "636023265": {
    "mmsi": "636023265",
    "name": "MSC ANITA",
@@ -4865,32 +4813,6 @@
    "draught_m": 14.1,
    "length_m": 400,
    "last_static_utc": "2026-12-23T01:41:53+00:00"
-  },
-  "211514430": {
-   "mmsi": "211514430",
-   "name": "TANJA DEYMANN I",
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 0,
-    "Minute": 0
-   },
-   "ship_type": 20,
-   "imo": null,
-   "callsign": "DF2635",
-   "draught_m": 2.8,
-   "length_m": 85,
-   "last_static_utc": "2026-12-21T11:06:05+00:00",
-   "lat": 53.43369,
-   "lon": 10.32722,
-   "sog": 4.8,
-   "cog": 105.1,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-21T10:55:06+00:00",
-   "first_seen_utc": "2026-12-20T19:36:17+00:00",
-   "first_seen_lat": 53.47470166666667,
-   "first_seen_lon": 9.982586666666666
   },
   "255805555": {
    "mmsi": "255805555",
@@ -5281,58 +5203,6 @@
    "first_seen_utc": "2026-12-21T10:54:55+00:00",
    "first_seen_lat": 53.49388666666667,
    "first_seen_lon": 9.979659999999999
-  },
-  "250006306": {
-   "mmsi": "250006306",
-   "name": "ARKLOW ARTIST",
-   "lat": 53.61378,
-   "lon": 5.7179,
-   "sog": 9.4,
-   "cog": 69.3,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-21T11:05:23+00:00",
-   "first_seen_utc": "2026-12-21T10:55:13+00:00",
-   "first_seen_lat": 53.605090000000004,
-   "first_seen_lon": 5.676114999999999,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 12,
-    "Day": 21,
-    "Hour": 20,
-    "Minute": 0
-   },
-   "ship_type": 79,
-   "imo": 9851983,
-   "callsign": "EIYI6",
-   "draught_m": 7.2,
-   "length_m": 120,
-   "last_static_utc": "2026-12-21T10:57:29+00:00"
-  },
-  "211542050": {
-   "mmsi": "211542050",
-   "name": "ANITA EHLERS",
-   "lat": 53.54367,
-   "lon": 9.97856,
-   "sog": 0.0,
-   "cog": 303.7,
-   "nav_status": 15,
-   "last_position_utc": "2026-12-21T10:55:13+00:00",
-   "first_seen_utc": "2026-12-21T10:55:13+00:00",
-   "first_seen_lat": 53.543668333333336,
-   "first_seen_lon": 9.978565,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 24,
-    "Minute": 60
-   },
-   "ship_type": 60,
-   "imo": null,
-   "callsign": "DC6019",
-   "draught_m": 0.0,
-   "length_m": 20,
-   "last_static_utc": "2026-12-21T11:01:43+00:00"
   },
   "477345900": {
    "mmsi": "477345900",
@@ -6690,12 +6560,12 @@
   "304688000": {
    "mmsi": "304688000",
    "name": "ARCTIC TRADER",
-   "lat": 58.22957,
-   "lon": 5.08051,
-   "sog": 8.4,
-   "cog": 205.3,
+   "lat": 57.25202,
+   "lon": 5.53788,
+   "sog": 8.6,
+   "cog": 150.9,
    "nav_status": 0,
-   "last_position_utc": "2026-12-24T10:54:54+00:00",
+   "last_position_utc": "2026-12-24T19:10:05+00:00",
    "first_seen_utc": "2026-12-23T10:25:15+00:00",
    "first_seen_lat": 61.57927666666667,
    "first_seen_lon": 4.950788333333334,
@@ -6711,7 +6581,7 @@
    "callsign": "V2HF2",
    "draught_m": 6.8,
    "length_m": 117,
-   "last_static_utc": "2026-12-24T10:51:50+00:00"
+   "last_static_utc": "2026-12-24T19:04:29+00:00"
   },
   "255802570": {
    "mmsi": "255802570",
@@ -6790,6 +6660,58 @@
    "draught_m": 10.5,
    "length_m": 166,
    "last_static_utc": "2026-12-24T01:44:10+00:00"
+  },
+  "247389200": {
+   "mmsi": "247389200",
+   "name": "AIDANOVA",
+   "lat": 57.76142,
+   "lon": 7.76197,
+   "sog": 9.8,
+   "cog": 262.0,
+   "nav_status": 0,
+   "last_position_utc": "2026-12-24T19:10:40+00:00",
+   "first_seen_utc": "2026-12-24T18:56:49+00:00",
+   "first_seen_lat": 57.76715333333333,
+   "first_seen_lon": 7.831545,
+   "destination": "DEHAM (ELBE 1)",
+   "eta": {
+    "Month": 12,
+    "Day": 25,
+    "Hour": 21,
+    "Minute": 30
+   },
+   "ship_type": 60,
+   "imo": 9781865,
+   "callsign": "IBUK",
+   "draught_m": 8.6,
+   "length_m": 337,
+   "last_static_utc": "2026-12-24T19:05:46+00:00"
+  },
+  "310556000": {
+   "mmsi": "310556000",
+   "name": "AURORA",
+   "lat": 59.31488,
+   "lon": 10.5885,
+   "sog": 14.1,
+   "cog": 170.3,
+   "nav_status": 0,
+   "last_position_utc": "2026-12-24T19:09:59+00:00",
+   "first_seen_utc": "2026-12-24T18:56:56+00:00",
+   "first_seen_lat": 59.36494166666667,
+   "first_seen_lon": 10.570386666666668,
+   "destination": "DEHAM",
+   "eta": {
+    "Month": 12,
+    "Day": 25,
+    "Hour": 22,
+    "Minute": 30
+   },
+   "ship_type": 69,
+   "imo": 9169524,
+   "callsign": "ZCDW9",
+   "draught_m": 8.4,
+   "length_m": 272,
+   "last_static_utc": "2026-12-24T19:05:42+00:00"
   }
  }
 }

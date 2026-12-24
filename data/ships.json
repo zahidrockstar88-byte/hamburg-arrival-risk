@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated_utc": "2026-12-23T19:23:10+00:00",
+  "updated_utc": "2026-12-24T01:48:46+00:00",
   "source": "AISStream.io (live AIS)"
  },
  "ships": {
@@ -3800,32 +3800,6 @@
    "first_seen_lat": 53.504995,
    "first_seen_lon": 9.964371666666667
   },
-  "304070000": {
-   "mmsi": "304070000",
-   "name": "SLOMAN HESTIA",
-   "lat": 51.39626,
-   "lon": 3.00851,
-   "sog": 10.4,
-   "cog": 248.8,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-20T19:38:28+00:00",
-   "first_seen_utc": "2026-12-13T09:12:55+00:00",
-   "first_seen_lat": 53.50254833333334,
-   "first_seen_lon": 9.955486666666667,
-   "destination": "SEBRO > DEHAM",
-   "eta": {
-    "Month": 12,
-    "Day": 12,
-    "Hour": 3,
-    "Minute": 0
-   },
-   "ship_type": 80,
-   "imo": 9776133,
-   "callsign": "V2GS4",
-   "draught_m": 7.5,
-   "length_m": 145,
-   "last_static_utc": "2026-12-13T09:22:35+00:00"
-  },
   "211196500": {
    "mmsi": "211196500",
    "name": "FAIRPLAY-87",
@@ -4138,32 +4112,6 @@
    "length_m": 160,
    "last_static_utc": "2026-12-23T01:42:56+00:00"
   },
-  "636093100": {
-   "mmsi": "636093100",
-   "name": "SUAPE EXPRESS",
-   "lat": 51.05386,
-   "lon": 1.41164,
-   "sog": 14.2,
-   "cog": 226.0,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-21T00:44:13+00:00",
-   "first_seen_utc": "2026-12-17T01:49:34+00:00",
-   "first_seen_lat": 53.21700166666667,
-   "first_seen_lon": 4.572313333333333,
-   "destination": "NLRTM>DEHAM",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 0,
-    "Minute": 0
-   },
-   "ship_type": 71,
-   "imo": 9332858,
-   "callsign": "5LFL8",
-   "draught_m": 12.0,
-   "length_m": 293,
-   "last_static_utc": "2026-12-19T00:51:56+00:00"
-  },
   "211506980": {
    "mmsi": "211506980",
    "name": "ORCA",
@@ -4242,32 +4190,6 @@
    "length_m": 80,
    "last_static_utc": "2026-12-22T19:34:41+00:00"
   },
-  "314296000": {
-   "mmsi": "314296000",
-   "name": "SEDNA DESGAGNES",
-   "lat": 50.75151,
-   "lon": 0.90903,
-   "sog": 10.4,
-   "cog": 231.5,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-21T00:43:47+00:00",
-   "first_seen_utc": "2026-12-17T10:08:38+00:00",
-   "first_seen_lat": 53.857978333333335,
-   "first_seen_lon": 9.02866,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 12,
-    "Day": 16,
-    "Hour": 12,
-    "Minute": 0
-   },
-   "ship_type": 70,
-   "imo": 9402093,
-   "callsign": "8PVW",
-   "draught_m": 6.0,
-   "length_m": 139,
-   "last_static_utc": "2026-12-19T00:52:50+00:00"
-  },
   "352986146": {
    "mmsi": "352986146",
    "name": "EVER ACE",
@@ -4345,32 +4267,6 @@
    "draught_m": 4.7,
    "length_m": 89,
    "last_static_utc": "2026-12-22T10:40:23+00:00"
-  },
-  "211389570": {
-   "mmsi": "211389570",
-   "name": "GERD HEINRICH",
-   "lat": 53.48609,
-   "lon": 9.95805,
-   "sog": 5.6,
-   "cog": 147.0,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-21T00:44:20+00:00",
-   "first_seen_utc": "2026-12-17T22:16:19+00:00",
-   "first_seen_lat": 53.52406833333334,
-   "first_seen_lon": 9.940863333333334,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 24,
-    "Minute": 60
-   },
-   "ship_type": 53,
-   "imo": null,
-   "callsign": "DB5094",
-   "draught_m": 1.5,
-   "length_m": null,
-   "last_static_utc": "2026-12-21T00:43:00+00:00"
   },
   "211670290": {
    "mmsi": "211670290",
@@ -6794,12 +6690,12 @@
   "304688000": {
    "mmsi": "304688000",
    "name": "ARCTIC TRADER",
-   "lat": 60.4098,
-   "lon": 4.4153,
-   "sog": 8.7,
-   "cog": 175.9,
+   "lat": 59.45901,
+   "lon": 4.43109,
+   "sog": 9.4,
+   "cog": 181.9,
    "nav_status": 0,
-   "last_position_utc": "2026-12-23T19:22:52+00:00",
+   "last_position_utc": "2026-12-24T01:48:22+00:00",
    "first_seen_utc": "2026-12-23T10:25:15+00:00",
    "first_seen_lat": 61.57927666666667,
    "first_seen_lon": 4.950788333333334,
@@ -6815,17 +6711,17 @@
    "callsign": "V2HF2",
    "draught_m": 6.8,
    "length_m": 117,
-   "last_static_utc": "2026-12-23T19:20:32+00:00"
+   "last_static_utc": "2026-12-24T01:45:03+00:00"
   },
   "255802570": {
    "mmsi": "255802570",
    "name": "BREB TRADER",
-   "lat": 58.51224,
-   "lon": 5.15747,
-   "sog": 7.8,
-   "cog": 156.5,
+   "lat": 57.81714,
+   "lon": 4.74836,
+   "sog": 9.6,
+   "cog": 122.8,
    "nav_status": 0,
-   "last_position_utc": "2026-12-23T19:22:44+00:00",
+   "last_position_utc": "2026-12-24T01:47:50+00:00",
    "first_seen_utc": "2026-12-23T10:25:40+00:00",
    "first_seen_lat": 59.502116666666666,
    "first_seen_lon": 6.245493333333333,
@@ -6841,17 +6737,17 @@
    "callsign": "CQPE",
    "draught_m": 5.0,
    "length_m": 89,
-   "last_static_utc": "2026-12-23T19:22:31+00:00"
+   "last_static_utc": "2026-12-24T01:46:32+00:00"
   },
   "259210000": {
    "mmsi": "259210000",
    "name": "FINNMARKEN",
-   "lat": 59.58989,
-   "lon": 5.25476,
-   "sog": 14.6,
-   "cog": 210.9,
+   "lat": 58.20539,
+   "lon": 5.23309,
+   "sog": 13.4,
+   "cog": 166.0,
    "nav_status": 0,
-   "last_position_utc": "2026-12-23T19:23:04+00:00",
+   "last_position_utc": "2026-12-24T01:48:19+00:00",
    "first_seen_utc": "2026-12-23T10:26:26+00:00",
    "first_seen_lat": 60.400218333333335,
    "first_seen_lon": 5.310689999999999,
@@ -6867,17 +6763,17 @@
    "callsign": "LDBE3",
    "draught_m": 5.3,
    "length_m": 139,
-   "last_static_utc": "2026-12-23T19:19:34+00:00"
+   "last_static_utc": "2026-12-24T01:44:06+00:00"
   },
   "304783000": {
    "mmsi": "304783000",
    "name": "SANDNES",
-   "lat": 58.98583,
-   "lon": 5.30233,
-   "sog": 10.0,
-   "cog": 190.0,
+   "lat": 57.84917,
+   "lon": 5.38217,
+   "sog": 10.2,
+   "cog": 168.0,
    "nav_status": 0,
-   "last_position_utc": "2026-12-23T19:22:04+00:00",
+   "last_position_utc": "2026-12-24T01:48:14+00:00",
    "first_seen_utc": "2026-12-23T19:08:14+00:00",
    "first_seen_lat": 59.02228,
    "first_seen_lon": 5.313055,
@@ -6893,7 +6789,7 @@
    "callsign": "V2CJ4",
    "draught_m": 10.5,
    "length_m": 166,
-   "last_static_utc": "2026-12-23T19:19:37+00:00"
+   "last_static_utc": "2026-12-24T01:44:10+00:00"
   }
  }
 }

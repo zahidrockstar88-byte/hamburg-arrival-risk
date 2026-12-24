@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated_utc": "2026-12-24T01:48:46+00:00",
+  "updated_utc": "2026-12-24T10:55:01+00:00",
   "source": "AISStream.io (live AIS)"
  },
  "ships": {
@@ -6690,12 +6690,12 @@
   "304688000": {
    "mmsi": "304688000",
    "name": "ARCTIC TRADER",
-   "lat": 59.45901,
-   "lon": 4.43109,
-   "sog": 9.4,
-   "cog": 181.9,
+   "lat": 58.22957,
+   "lon": 5.08051,
+   "sog": 8.4,
+   "cog": 205.3,
    "nav_status": 0,
-   "last_position_utc": "2026-12-24T01:48:22+00:00",
+   "last_position_utc": "2026-12-24T10:54:54+00:00",
    "first_seen_utc": "2026-12-23T10:25:15+00:00",
    "first_seen_lat": 61.57927666666667,
    "first_seen_lon": 4.950788333333334,
@@ -6711,17 +6711,17 @@
    "callsign": "V2HF2",
    "draught_m": 6.8,
    "length_m": 117,
-   "last_static_utc": "2026-12-24T01:45:03+00:00"
+   "last_static_utc": "2026-12-24T10:51:50+00:00"
   },
   "255802570": {
    "mmsi": "255802570",
    "name": "BREB TRADER",
-   "lat": 57.81714,
-   "lon": 4.74836,
-   "sog": 9.6,
-   "cog": 122.8,
+   "lat": 57.17754,
+   "lon": 5.59462,
+   "sog": 6.0,
+   "cog": 248.3,
    "nav_status": 0,
-   "last_position_utc": "2026-12-24T01:47:50+00:00",
+   "last_position_utc": "2026-12-24T10:54:46+00:00",
    "first_seen_utc": "2026-12-23T10:25:40+00:00",
    "first_seen_lat": 59.502116666666666,
    "first_seen_lon": 6.245493333333333,

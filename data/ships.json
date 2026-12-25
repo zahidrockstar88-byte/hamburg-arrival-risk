@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated_utc": "2026-12-25T01:41:35+00:00",
+  "updated_utc": "2026-12-25T11:02:49+00:00",
   "source": "AISStream.io (live AIS)"
  },
  "ships": {
@@ -341,32 +341,6 @@
    "draught_m": 1.8,
    "last_static_utc": "2026-12-23T01:36:31+00:00",
    "length_m": 56
-  },
-  "211589990": {
-   "mmsi": "211589990",
-   "name": "CRUSHER",
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 24,
-    "Minute": 60
-   },
-   "ship_type": 52,
-   "imo": null,
-   "callsign": "DIPV2",
-   "draught_m": 2.2,
-   "last_static_utc": "2026-12-23T01:32:05+00:00",
-   "lat": 53.52862,
-   "lon": 10.05128,
-   "sog": 0.0,
-   "cog": 11.0,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-22T10:43:04+00:00",
-   "first_seen_utc": "2026-11-08T23:28:41+00:00",
-   "first_seen_lat": 53.52860333333333,
-   "first_seen_lon": 10.051285,
-   "length_m": 30
   },
   "211437320": {
    "mmsi": "211437320",
@@ -1096,32 +1070,6 @@
    "first_seen_lon": 9.931215,
    "length_m": null
   },
-  "211511950": {
-   "mmsi": "211511950",
-   "name": "ANGELIKA",
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 12,
-    "Day": 31,
-    "Hour": 23,
-    "Minute": 0
-   },
-   "ship_type": 69,
-   "imo": null,
-   "callsign": "DF3140",
-   "draught_m": 1.6,
-   "last_static_utc": "2026-12-23T01:35:38+00:00",
-   "lat": 53.54559,
-   "lon": 9.96393,
-   "sog": 0.1,
-   "cog": null,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-22T10:37:43+00:00",
-   "first_seen_utc": "2026-11-08T23:18:01+00:00",
-   "first_seen_lat": 53.54559833333334,
-   "first_seen_lon": 9.963916666666668,
-   "length_m": null
-  },
   "211471070": {
    "mmsi": "211471070",
    "name": "RONJA",
@@ -1304,32 +1252,6 @@
    "first_seen_lon": 9.966753333333333,
    "length_m": null
   },
-  "211180810": {
-   "mmsi": "211180810",
-   "name": "ATTILA",
-   "lat": 53.46957,
-   "lon": 9.98866,
-   "sog": 0.0,
-   "cog": 131.5,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-22T10:40:22+00:00",
-   "first_seen_utc": "2026-11-08T23:17:45+00:00",
-   "first_seen_lat": 53.4696,
-   "first_seen_lon": 9.988633333333333,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 8,
-    "Day": 13,
-    "Hour": 13,
-    "Minute": 0
-   },
-   "ship_type": 90,
-   "imo": null,
-   "callsign": "DJRS2",
-   "draught_m": 0.0,
-   "last_static_utc": "2026-12-23T01:43:06+00:00",
-   "length_m": 38
-  },
   "261182659": {
    "mmsi": "261182659",
    "name": "JANTJE",
@@ -1511,32 +1433,6 @@
    "draught_m": 1.0,
    "last_static_utc": "2026-12-23T01:38:59+00:00",
    "length_m": 41
-  },
-  "211215180": {
-   "mmsi": "211215180",
-   "name": "NOBILE",
-   "destination": "HAMBURG-FINKENWERDER",
-   "eta": {
-    "Month": 9,
-    "Day": 6,
-    "Hour": 14,
-    "Minute": 0
-   },
-   "ship_type": 36,
-   "imo": null,
-   "callsign": "DIAN",
-   "draught_m": 2.9,
-   "last_static_utc": "2026-12-23T01:39:44+00:00",
-   "lat": 53.53307,
-   "lon": 9.88337,
-   "sog": 0.0,
-   "cog": 0.0,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-22T10:38:26+00:00",
-   "first_seen_utc": "2026-11-08T23:27:16+00:00",
-   "first_seen_lat": 53.533105,
-   "first_seen_lon": 9.883308333333334,
-   "length_m": 38
   },
   "211257820": {
    "mmsi": "211257820",
@@ -2188,32 +2084,6 @@
    "first_seen_lon": 9.91951,
    "length_m": 45
   },
-  "211512400": {
-   "mmsi": "211512400",
-   "name": "JESSICA ABICHT",
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 0,
-    "Minute": 0
-   },
-   "ship_type": 69,
-   "imo": null,
-   "callsign": "DC5311",
-   "draught_m": 1.6,
-   "last_static_utc": "2026-12-22T10:41:59+00:00",
-   "lat": 53.54503,
-   "lon": 9.97125,
-   "sog": 0.0,
-   "cog": null,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-22T02:54:33+00:00",
-   "first_seen_utc": "2026-11-08T23:47:53+00:00",
-   "first_seen_lat": 53.545085,
-   "first_seen_lon": 9.971295,
-   "length_m": 20
-  },
   "211295740": {
    "mmsi": "211295740",
    "name": "SABINE",
@@ -2343,32 +2213,6 @@
    "first_seen_lat": 53.54361333333333,
    "first_seen_lon": 9.91277,
    "length_m": 41
-  },
-  "211149890": {
-   "mmsi": "211149890",
-   "name": "BORKUM",
-   "lat": 53.54193,
-   "lon": 9.98375,
-   "sog": 0.1,
-   "cog": 340.9,
-   "nav_status": 15,
-   "last_position_utc": "2026-12-22T02:56:18+00:00",
-   "first_seen_utc": "2026-11-09T00:30:28+00:00",
-   "first_seen_lat": 53.54228333333333,
-   "first_seen_lon": 9.983611666666667,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 24,
-    "Minute": 60
-   },
-   "ship_type": 80,
-   "imo": null,
-   "callsign": "DA7240",
-   "draught_m": 3.1,
-   "last_static_utc": "2026-12-21T00:39:36+00:00",
-   "length_m": 40
   },
   "211437690": {
    "mmsi": "211437690",
@@ -2500,32 +2344,6 @@
    "last_static_utc": "2026-12-23T01:41:35+00:00",
    "length_m": 21
   },
-  "244710062": {
-   "mmsi": "244710062",
-   "name": "IBIS 4",
-   "lat": 53.52425,
-   "lon": 9.96663,
-   "sog": 0.0,
-   "cog": 316.7,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-22T10:41:45+00:00",
-   "first_seen_utc": "2026-11-10T07:29:53+00:00",
-   "first_seen_lat": 53.524575,
-   "first_seen_lon": 9.963321666666667,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 1,
-    "Day": 13,
-    "Hour": 17,
-    "Minute": 0
-   },
-   "ship_type": 33,
-   "imo": null,
-   "callsign": "PF9944",
-   "draught_m": 1.9,
-   "last_static_utc": "2026-12-23T01:38:26+00:00",
-   "length_m": 50
-  },
   "211436640": {
    "mmsi": "211436640",
    "name": "CONCORDIA",
@@ -2603,32 +2421,6 @@
    "draught_m": 0.1,
    "last_static_utc": "2026-12-22T19:41:24+00:00",
    "length_m": 21
-  },
-  "209144000": {
-   "mmsi": "209144000",
-   "name": "HALUNDER JET",
-   "destination": "DEHAM",
-   "eta": {
-    "Month": 11,
-    "Day": 11,
-    "Hour": 19,
-    "Minute": 0
-   },
-   "ship_type": 40,
-   "imo": 9825295,
-   "callsign": "5BVY4",
-   "draught_m": 2.0,
-   "length_m": 56,
-   "last_static_utc": "2026-12-23T01:39:02+00:00",
-   "lat": 53.54427,
-   "lon": 9.97453,
-   "sog": 0.0,
-   "cog": null,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-22T02:53:06+00:00",
-   "first_seen_utc": "2026-11-12T11:35:05+00:00",
-   "first_seen_lat": 53.544266666666665,
-   "first_seen_lon": 9.974508333333334
   },
   "211437770": {
    "mmsi": "211437770",
@@ -2916,32 +2708,6 @@
    "first_seen_lat": 53.52496333333333,
    "first_seen_lon": 9.969076666666666
   },
-  "269055879": {
-   "mmsi": "269055879",
-   "name": "SANS SOUCI",
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 12,
-    "Day": 19,
-    "Hour": 20,
-    "Minute": 0
-   },
-   "ship_type": 69,
-   "imo": null,
-   "callsign": "HE5879",
-   "draught_m": 1.3,
-   "length_m": 82,
-   "last_static_utc": "2026-12-22T02:45:30+00:00",
-   "lat": 53.28612,
-   "lon": 10.48688,
-   "sog": 0.0,
-   "cog": null,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-22T02:51:58+00:00",
-   "first_seen_utc": "2026-11-24T14:06:04+00:00",
-   "first_seen_lat": 53.427875,
-   "first_seen_lon": 10.367483333333332
-  },
   "211366340": {
    "mmsi": "211366340",
    "name": "LEVENSAU",
@@ -2968,32 +2734,6 @@
    "length_m": 30,
    "last_static_utc": "2026-12-23T01:38:44+00:00"
   },
-  "211816550": {
-   "mmsi": "211816550",
-   "name": "ENNSTAL",
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 3,
-    "Day": 1,
-    "Hour": 22,
-    "Minute": 10
-   },
-   "ship_type": 69,
-   "imo": null,
-   "callsign": "DC4627",
-   "draught_m": 1.1,
-   "length_m": 25,
-   "last_static_utc": "2026-12-23T01:39:15+00:00",
-   "lat": 53.53004,
-   "lon": 10.03492,
-   "sog": 0.0,
-   "cog": null,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-22T02:56:09+00:00",
-   "first_seen_utc": "2026-11-26T17:09:51+00:00",
-   "first_seen_lat": 53.53005333333333,
-   "first_seen_lon": 10.0349
-  },
   "211839710": {
    "mmsi": "211839710",
    "name": "JULIAN",
@@ -3019,32 +2759,6 @@
    "draught_m": 0.0,
    "length_m": 36,
    "last_static_utc": "2026-12-22T19:32:24+00:00"
-  },
-  "211196560": {
-   "mmsi": "211196560",
-   "name": "FAIRPLAY-98",
-   "destination": "DEHAM",
-   "eta": {
-    "Month": 12,
-    "Day": 2,
-    "Hour": 7,
-    "Minute": 0
-   },
-   "ship_type": 52,
-   "imo": 1082366,
-   "callsign": "DIPS",
-   "draught_m": 6.3,
-   "length_m": 25,
-   "last_static_utc": "2026-12-23T01:40:07+00:00",
-   "lat": 53.54304,
-   "lon": 9.92358,
-   "sog": 0.0,
-   "cog": 271.2,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-22T10:41:49+00:00",
-   "first_seen_utc": "2026-11-28T08:13:04+00:00",
-   "first_seen_lat": 53.54305166666666,
-   "first_seen_lon": 9.92353
   },
   "211540760": {
    "mmsi": "211540760",
@@ -3149,32 +2863,6 @@
    "first_seen_utc": "2026-12-02T03:07:29+00:00",
    "first_seen_lat": 53.54510333333334,
    "first_seen_lon": 9.971076666666667
-  },
-  "244670102": {
-   "mmsi": "244670102",
-   "name": "ISABELL",
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 12,
-    "Day": 3,
-    "Hour": 6,
-    "Minute": 0
-   },
-   "ship_type": 80,
-   "imo": null,
-   "callsign": "PD5117",
-   "draught_m": 2.9,
-   "length_m": 86,
-   "last_static_utc": "2026-12-23T01:34:59+00:00",
-   "lat": 53.53754,
-   "lon": 9.95339,
-   "sog": 9.6,
-   "cog": 306.1,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-22T10:43:16+00:00",
-   "first_seen_utc": "2026-12-02T15:08:58+00:00",
-   "first_seen_lat": 53.514631666666666,
-   "first_seen_lon": 9.932253333333334
   },
   "538012010": {
    "mmsi": "538012010",
@@ -3384,32 +3072,6 @@
    "first_seen_lat": 53.54350833333333,
    "first_seen_lon": 9.960471666666667
   },
-  "211363720": {
-   "mmsi": "211363720",
-   "name": "KARSTEN",
-   "lat": 53.51733,
-   "lon": 9.96639,
-   "sog": 0.0,
-   "cog": 0.0,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-22T10:43:30+00:00",
-   "first_seen_utc": "2026-12-04T15:09:59+00:00",
-   "first_seen_lat": 53.51764166666667,
-   "first_seen_lon": 9.966446666666666,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 11,
-    "Day": 24,
-    "Hour": 7,
-    "Minute": 0
-   },
-   "ship_type": 52,
-   "imo": null,
-   "callsign": "DG6014",
-   "draught_m": 0.2,
-   "length_m": null,
-   "last_static_utc": "2026-12-22T10:37:28+00:00"
-  },
   "211184520": {
    "mmsi": "211184520",
    "name": "STOER",
@@ -3435,32 +3097,6 @@
    "draught_m": 0.1,
    "length_m": 98,
    "last_static_utc": "2026-12-23T01:32:40+00:00"
-  },
-  "211514890": {
-   "mmsi": "211514890",
-   "name": "HEINRICH",
-   "lat": 53.47109,
-   "lon": 9.98891,
-   "sog": 0.0,
-   "cog": 1.2,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-22T10:33:58+00:00",
-   "first_seen_utc": "2026-12-04T22:39:59+00:00",
-   "first_seen_lat": 53.471075000000006,
-   "first_seen_lon": 9.988913333333333,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 0,
-    "Minute": 0
-   },
-   "ship_type": 80,
-   "imo": null,
-   "callsign": "DB9029",
-   "draught_m": 1.8,
-   "length_m": 20,
-   "last_static_utc": "2026-12-23T01:35:09+00:00"
   },
   "211499480": {
    "mmsi": "211499480",
@@ -3617,32 +3253,6 @@
    "draught_m": 1.8,
    "length_m": null,
    "last_static_utc": "2026-12-23T01:41:04+00:00"
-  },
-  "211669950": {
-   "mmsi": "211669950",
-   "name": "MODI",
-   "lat": 53.52034,
-   "lon": 9.88959,
-   "sog": 0.0,
-   "cog": null,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-22T10:42:09+00:00",
-   "first_seen_utc": "2026-12-10T14:36:00+00:00",
-   "first_seen_lat": 53.52605166666667,
-   "first_seen_lon": 9.975576666666665,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 1,
-    "Day": 15,
-    "Hour": 10,
-    "Minute": 0
-   },
-   "ship_type": 33,
-   "imo": null,
-   "callsign": "DC3983",
-   "draught_m": 1.6,
-   "length_m": 35,
-   "last_static_utc": "2026-12-22T10:43:50+00:00"
   },
   "218028060": {
    "mmsi": "218028060",
@@ -3877,32 +3487,6 @@
    "first_seen_utc": "2026-12-14T19:39:44+00:00",
    "first_seen_lat": 53.522165,
    "first_seen_lon": 9.937858333333333
-  },
-  "244770362": {
-   "mmsi": "244770362",
-   "name": "BON VOYAGE",
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 8,
-    "Day": 31,
-    "Hour": 15,
-    "Minute": 48
-   },
-   "ship_type": 20,
-   "imo": null,
-   "callsign": "PG5043",
-   "draught_m": 1.4,
-   "length_m": 85,
-   "last_static_utc": "2026-12-21T10:52:43+00:00",
-   "lat": 49.88756,
-   "lon": 9.83241,
-   "sog": 4.9,
-   "cog": 163.4,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-22T10:29:02+00:00",
-   "first_seen_utc": "2026-12-14T19:47:24+00:00",
-   "first_seen_lat": 51.87598,
-   "first_seen_lon": 5.4327716666666666
   },
   "211500300": {
    "mmsi": "211500300",
@@ -4190,32 +3774,6 @@
    "first_seen_lat": 53.52453666666667,
    "first_seen_lon": 9.940906666666667
   },
-  "314654000": {
-   "mmsi": "314654000",
-   "name": "FLUVIUS AXE",
-   "lat": 53.49376,
-   "lon": 9.97951,
-   "sog": 0.0,
-   "cog": 164.0,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-22T10:34:09+00:00",
-   "first_seen_utc": "2026-12-17T22:15:21+00:00",
-   "first_seen_lat": 53.417026666666665,
-   "first_seen_lon": 4.797101666666666,
-   "destination": "DEHAM",
-   "eta": {
-    "Month": 12,
-    "Day": 18,
-    "Hour": 19,
-    "Minute": 0
-   },
-   "ship_type": 70,
-   "imo": 9163623,
-   "callsign": "8PBN5",
-   "draught_m": 4.7,
-   "length_m": 89,
-   "last_static_utc": "2026-12-22T10:40:23+00:00"
-  },
   "211670290": {
    "mmsi": "211670290",
    "name": "ATLANTIS",
@@ -4294,32 +3852,6 @@
    "length_m": 24,
    "last_static_utc": "2026-12-23T01:38:56+00:00"
   },
-  "228402900": {
-   "mmsi": "228402900",
-   "name": "CMA CGM TROCADERO",
-   "destination": "NLRTM > DEHAM",
-   "eta": {
-    "Month": 12,
-    "Day": 22,
-    "Hour": 4,
-    "Minute": 0
-   },
-   "ship_type": 71,
-   "imo": 9839167,
-   "callsign": "FMOL",
-   "draught_m": 11.9,
-   "length_m": 400,
-   "last_static_utc": "2026-12-23T01:43:32+00:00",
-   "lat": 53.83014,
-   "lon": 9.35356,
-   "sog": 16.8,
-   "cog": 142.7,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-22T10:42:16+00:00",
-   "first_seen_utc": "2026-12-18T05:40:40+00:00",
-   "first_seen_lat": 51.95502,
-   "first_seen_lon": 3.9948783333333333
-  },
   "218172000": {
    "mmsi": "218172000",
    "name": "KUGELBAKE",
@@ -4345,32 +3877,6 @@
    "draught_m": 2.8,
    "length_m": 80,
    "last_static_utc": "2026-12-21T21:12:55+00:00"
-  },
-  "211590310": {
-   "mmsi": "211590310",
-   "name": "LOEWE",
-   "lat": 53.52158,
-   "lon": 9.96849,
-   "sog": 0.0,
-   "cog": 318.9,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-22T02:59:06+00:00",
-   "first_seen_utc": "2026-12-18T13:00:01+00:00",
-   "first_seen_lat": 53.541934999999995,
-   "first_seen_lon": 9.932193333333334,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 6,
-    "Day": 4,
-    "Hour": 18,
-    "Minute": 0
-   },
-   "ship_type": 79,
-   "imo": null,
-   "callsign": "DD3047",
-   "draught_m": 0.1,
-   "length_m": 23,
-   "last_static_utc": "2026-12-23T01:33:07+00:00"
   },
   "211539790": {
    "mmsi": "211539790",
@@ -4449,32 +3955,6 @@
    "first_seen_utc": "2026-12-18T13:09:52+00:00",
    "first_seen_lat": 53.52494333333333,
    "first_seen_lon": 9.889528333333335
-  },
-  "211383970": {
-   "mmsi": "211383970",
-   "name": "HEIDI REICH",
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 12,
-    "Day": 19,
-    "Hour": 6,
-    "Minute": 0
-   },
-   "ship_type": 80,
-   "imo": null,
-   "callsign": "DH2883",
-   "draught_m": 1.3,
-   "length_m": 85,
-   "last_static_utc": "2026-12-19T00:53:01+00:00",
-   "lat": 52.40274,
-   "lon": 9.53149,
-   "sog": 0.0,
-   "cog": 293.5,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-22T02:59:01+00:00",
-   "first_seen_utc": "2026-12-19T00:47:00+00:00",
-   "first_seen_lat": 53.43121,
-   "first_seen_lon": 10.346236666666666
   },
   "538005879": {
    "mmsi": "538005879",
@@ -4580,32 +4060,6 @@
    "length_m": 298,
    "last_static_utc": "2026-12-23T01:35:13+00:00"
   },
-  "209275000": {
-   "mmsi": "209275000",
-   "name": "KAIROS",
-   "lat": 53.80502,
-   "lon": 9.37248,
-   "sog": 11.3,
-   "cog": 159.3,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-23T01:42:59+00:00",
-   "first_seen_utc": "2026-12-20T19:25:06+00:00",
-   "first_seen_lat": 58.85141333333333,
-   "first_seen_lon": 10.483751666666667,
-   "destination": "DE HAM",
-   "eta": {
-    "Month": 12,
-    "Day": 22,
-    "Hour": 11,
-    "Minute": 0
-   },
-   "ship_type": 80,
-   "imo": 9819882,
-   "callsign": "5BZQ4",
-   "draught_m": 4.7,
-   "length_m": 117,
-   "last_static_utc": "2026-12-23T01:38:10+00:00"
-  },
   "563346900": {
    "mmsi": "563346900",
    "name": "GINGA LION",
@@ -4631,32 +4085,6 @@
    "first_seen_utc": "2026-12-20T19:28:53+00:00",
    "first_seen_lat": 53.520005,
    "first_seen_lon": 9.940956666666667
-  },
-  "211682430": {
-   "mmsi": "211682430",
-   "name": "BILLWERDER",
-   "lat": 53.52199,
-   "lon": 9.93202,
-   "sog": 0.0,
-   "cog": null,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-22T02:58:38+00:00",
-   "first_seen_utc": "2026-12-20T19:27:21+00:00",
-   "first_seen_lat": 53.522016666666666,
-   "first_seen_lon": 9.93201,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 6,
-    "Day": 1,
-    "Hour": 20,
-    "Minute": 15
-   },
-   "ship_type": 99,
-   "imo": null,
-   "callsign": "DA9064",
-   "draught_m": 0.2,
-   "length_m": null,
-   "last_static_utc": "2026-12-22T10:32:27+00:00"
   },
   "255915799": {
    "mmsi": "255915799",
@@ -4709,32 +4137,6 @@
    "draught_m": 12.0,
    "length_m": 366,
    "last_static_utc": "2026-12-22T10:41:31+00:00"
-  },
-  "211169810": {
-   "mmsi": "211169810",
-   "name": "NINA",
-   "lat": 53.43225,
-   "lon": 10.10129,
-   "sog": 9.0,
-   "cog": 157.3,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-22T10:36:31+00:00",
-   "first_seen_utc": "2026-12-20T19:28:59+00:00",
-   "first_seen_lat": 53.48459833333333,
-   "first_seen_lon": 9.983445,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 12,
-    "Day": 19,
-    "Hour": 17,
-    "Minute": 0
-   },
-   "ship_type": 70,
-   "imo": null,
-   "callsign": "DC2172",
-   "draught_m": 1.9,
-   "length_m": 100,
-   "last_static_utc": "2026-12-22T10:33:44+00:00"
   },
   "477100400": {
    "mmsi": "477100400",
@@ -5074,32 +4476,6 @@
    "length_m": 229,
    "last_static_utc": "2026-12-21T10:58:21+00:00"
   },
-  "211286190": {
-   "mmsi": "211286190",
-   "name": "KEHRWIEDER",
-   "lat": 53.52813,
-   "lon": 10.00007,
-   "sog": 0.0,
-   "cog": null,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-22T10:41:05+00:00",
-   "first_seen_utc": "2026-12-21T10:53:44+00:00",
-   "first_seen_lat": 53.54414333333333,
-   "first_seen_lon": 9.97018,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 24,
-    "Minute": 60
-   },
-   "ship_type": 99,
-   "imo": null,
-   "callsign": "DF4501",
-   "draught_m": 1.5,
-   "length_m": 20,
-   "last_static_utc": "2026-12-22T10:39:24+00:00"
-  },
   "636025672": {
    "mmsi": "636025672",
    "name": "NETA A.",
@@ -5178,32 +4554,6 @@
    "first_seen_lat": 53.53118333333334,
    "first_seen_lon": 9.952760000000001
   },
-  "255915000": {
-   "mmsi": "255915000",
-   "name": "WILSON FLEX I",
-   "destination": "DEHAM",
-   "eta": {
-    "Month": 12,
-    "Day": 19,
-    "Hour": 22,
-    "Minute": 0
-   },
-   "ship_type": 79,
-   "imo": 9911434,
-   "callsign": "CQEZ6",
-   "draught_m": 5.8,
-   "length_m": 88,
-   "last_static_utc": "2026-12-22T10:41:33+00:00",
-   "lat": 53.51919,
-   "lon": 9.89041,
-   "sog": 0.0,
-   "cog": 190.8,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-22T10:37:41+00:00",
-   "first_seen_utc": "2026-12-21T11:04:33+00:00",
-   "first_seen_lat": 53.51920666666667,
-   "first_seen_lon": 9.890361666666667
-  },
   "211515990": {
    "mmsi": "211515990",
    "name": "MARLIES",
@@ -5281,32 +4631,6 @@
    "draught_m": 8.6,
    "length_m": 333,
    "last_static_utc": "2026-12-23T01:35:33+00:00"
-  },
-  "538005608": {
-   "mmsi": "538005608",
-   "name": "STI PONTIAC",
-   "lat": 57.78085,
-   "lon": 10.9788,
-   "sog": 14.0,
-   "cog": 318.9,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-22T10:42:58+00:00",
-   "first_seen_utc": "2026-12-21T21:10:08+00:00",
-   "first_seen_lat": 55.294160000000005,
-   "first_seen_lon": 12.731795,
-   "destination": "HAMBURG FOR ORDERS",
-   "eta": {
-    "Month": 12,
-    "Day": 23,
-    "Hour": 18,
-    "Minute": 0
-   },
-   "ship_type": 80,
-   "imo": 9704465,
-   "callsign": "V7FK4",
-   "draught_m": 7.1,
-   "length_m": 182,
-   "last_static_utc": "2026-12-21T21:13:09+00:00"
   },
   "211489990": {
    "mmsi": "211489990",
@@ -5490,32 +4814,6 @@
    "first_seen_lat": 53.53352333333333,
    "first_seen_lon": 9.910973333333335
   },
-  "211546390": {
-   "mmsi": "211546390",
-   "name": "STADT FUERTH",
-   "lat": 53.42975,
-   "lon": 10.35083,
-   "sog": 0.0,
-   "cog": 181.1,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-22T10:40:38+00:00",
-   "first_seen_utc": "2026-12-22T02:44:36+00:00",
-   "first_seen_lat": 53.29708666666667,
-   "first_seen_lon": 10.489785000000001,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 0,
-    "Minute": 0
-   },
-   "ship_type": 20,
-   "imo": null,
-   "callsign": "DH5948",
-   "draught_m": 2.1,
-   "length_m": 100,
-   "last_static_utc": "2026-12-22T10:34:37+00:00"
-  },
   "219200000": {
    "mmsi": "219200000",
    "name": "ORALORA",
@@ -5541,58 +4839,6 @@
    "draught_m": 6.2,
    "length_m": 90,
    "last_static_utc": "2026-12-23T01:42:13+00:00"
-  },
-  "563052500": {
-   "mmsi": "563052500",
-   "name": "MAERSK MONTE OLIVIA",
-   "lat": 50.46622,
-   "lon": -0.50548,
-   "sog": 15.9,
-   "cog": 124.3,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-22T02:58:48+00:00",
-   "first_seen_utc": "2026-12-22T02:46:46+00:00",
-   "first_seen_lat": 50.49733333333334,
-   "first_seen_lon": -0.5728283333333334,
-   "destination": "GBSOU>>DEHAM",
-   "eta": {
-    "Month": 12,
-    "Day": 23,
-    "Hour": 14,
-    "Minute": 30
-   },
-   "ship_type": 70,
-   "imo": 9283198,
-   "callsign": "9V6839",
-   "draught_m": 9.6,
-   "length_m": 272,
-   "last_static_utc": "2026-12-22T02:50:15+00:00"
-  },
-  "566950000": {
-   "mmsi": "566950000",
-   "name": "APL BOSTON",
-   "lat": 51.50356,
-   "lon": 0.49743,
-   "sog": 0.0,
-   "cog": 28.9,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-22T10:33:22+00:00",
-   "first_seen_utc": "2026-12-22T02:48:22+00:00",
-   "first_seen_lat": 51.50354,
-   "first_seen_lon": 0.49745666666666666,
-   "destination": "DEHAM",
-   "eta": {
-    "Month": 12,
-    "Day": 23,
-    "Hour": 22,
-    "Minute": 0
-   },
-   "ship_type": 71,
-   "imo": 9597496,
-   "callsign": "9V9917",
-   "draught_m": 13.2,
-   "length_m": 328,
-   "last_static_utc": "2026-12-22T10:43:45+00:00"
   },
   "211881800": {
    "mmsi": "211881800",
@@ -5672,32 +4918,6 @@
    "length_m": 399,
    "last_static_utc": "2026-12-23T01:37:44+00:00"
   },
-  "305287000": {
-   "mmsi": "305287000",
-   "name": "NEUENFELDE",
-   "destination": "DEHAM",
-   "eta": {
-    "Month": 12,
-    "Day": 23,
-    "Hour": 0,
-    "Minute": 1
-   },
-   "ship_type": 79,
-   "imo": 9231846,
-   "callsign": "V2DO9",
-   "draught_m": 8.3,
-   "length_m": 133,
-   "last_static_utc": "2026-12-23T01:41:43+00:00",
-   "lat": 53.53726,
-   "lon": 9.94893,
-   "sog": 0.0,
-   "cog": 273.0,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-23T01:37:34+00:00",
-   "first_seen_utc": "2026-12-22T10:30:38+00:00",
-   "first_seen_lat": 53.59216333333333,
-   "first_seen_lon": 8.522166666666667
-  },
   "248167000": {
    "mmsi": "248167000",
    "name": "ATLANTIS AUGUSTA",
@@ -5776,32 +4996,6 @@
    "length_m": 134,
    "last_static_utc": "2026-12-23T01:41:29+00:00"
   },
-  "253678000": {
-   "mmsi": "253678000",
-   "name": "TROY",
-   "lat": 53.50974,
-   "lon": 9.95608,
-   "sog": 0.0,
-   "cog": 72.8,
-   "nav_status": 5,
-   "last_position_utc": "2026-12-22T10:43:49+00:00",
-   "first_seen_utc": "2026-12-22T10:31:02+00:00",
-   "first_seen_lat": 53.50978166666666,
-   "first_seen_lon": 9.956041666666666,
-   "destination": "NLRTM>DEHAM",
-   "eta": {
-    "Month": 12,
-    "Day": 19,
-    "Hour": 20,
-    "Minute": 0
-   },
-   "ship_type": 80,
-   "imo": 9327205,
-   "callsign": "LXTY",
-   "draught_m": 6.0,
-   "length_m": 93,
-   "last_static_utc": "2026-12-22T10:38:52+00:00"
-  },
   "211468870": {
    "mmsi": "211468870",
    "name": "ARCTURUS",
@@ -5854,32 +5048,6 @@
    "length_m": 114,
    "last_static_utc": "2026-12-23T01:40:14+00:00"
   },
-  "211871870": {
-   "mmsi": "211871870",
-   "name": "GEBR. WRIEDE I",
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 0,
-    "Minute": 0
-   },
-   "ship_type": 69,
-   "imo": null,
-   "callsign": "DJ2391",
-   "draught_m": 1.5,
-   "length_m": null,
-   "last_static_utc": "2026-12-23T01:38:34+00:00",
-   "lat": 53.54534,
-   "lon": 9.96979,
-   "sog": 0.3,
-   "cog": 160.9,
-   "nav_status": 1,
-   "last_position_utc": "2026-12-22T10:33:36+00:00",
-   "first_seen_utc": "2026-12-22T10:32:36+00:00",
-   "first_seen_lat": 53.545361666666665,
-   "first_seen_lon": 9.970043333333333
-  },
   "211513140": {
    "mmsi": "211513140",
    "name": "NIEDERSACHSEN 1",
@@ -5905,32 +5073,6 @@
    "draught_m": 0.1,
    "length_m": 162,
    "last_static_utc": "2026-12-23T01:43:01+00:00"
-  },
-  "211546160": {
-   "mmsi": "211546160",
-   "name": "OTTO",
-   "destination": "HAMBURGER HAFEN",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 24,
-    "Minute": 60
-   },
-   "ship_type": 90,
-   "imo": null,
-   "callsign": "DB6940",
-   "draught_m": 1.7,
-   "length_m": null,
-   "last_static_utc": "2026-12-22T10:33:44+00:00",
-   "lat": 53.52488,
-   "lon": 10.04741,
-   "sog": 2.8,
-   "cog": 305.1,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-22T10:42:29+00:00",
-   "first_seen_utc": "2026-12-22T10:35:18+00:00",
-   "first_seen_lat": 53.521145000000004,
-   "first_seen_lon": 10.054203333333334
   },
   "211510990": {
    "mmsi": "211510990",
@@ -5983,32 +5125,6 @@
    "draught_m": 0.3,
    "length_m": 80,
    "last_static_utc": "2026-12-22T19:39:41+00:00"
-  },
-  "211203630": {
-   "mmsi": "211203630",
-   "name": "HILTRUD EHLERS",
-   "lat": 53.5436,
-   "lon": 9.97829,
-   "sog": 0.2,
-   "cog": 105.1,
-   "nav_status": 15,
-   "last_position_utc": "2026-12-22T10:38:54+00:00",
-   "first_seen_utc": "2026-12-22T10:37:54+00:00",
-   "first_seen_lat": 53.543636666666664,
-   "first_seen_lon": 9.978256666666665,
-   "destination": "HAMBURG",
-   "eta": {
-    "Month": 0,
-    "Day": 0,
-    "Hour": 24,
-    "Minute": 60
-   },
-   "ship_type": 60,
-   "imo": null,
-   "callsign": "DA7654",
-   "draught_m": 1.1,
-   "length_m": null,
-   "last_static_utc": "2026-12-22T10:43:09+00:00"
   },
   "538011432": {
    "mmsi": "538011432",

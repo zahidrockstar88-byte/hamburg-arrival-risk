@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated_utc": "2026-12-26T18:00:08+00:00",
+  "updated_utc": "2026-12-26T22:17:02+00:00",
   "source": "AISStream.io (live AIS)"
  },
  "ships": {
@@ -55,32 +55,6 @@
    "draught_m": 5.0,
    "length_m": 89,
    "last_static_utc": "2026-12-24T01:46:32+00:00"
-  },
-  "259210000": {
-   "mmsi": "259210000",
-   "name": "FINNMARKEN",
-   "lat": 58.20539,
-   "lon": 5.23309,
-   "sog": 13.4,
-   "cog": 166.0,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-24T01:48:19+00:00",
-   "first_seen_utc": "2026-12-23T10:26:26+00:00",
-   "first_seen_lat": 60.400218333333335,
-   "first_seen_lon": 5.310689999999999,
-   "destination": "DEHAM",
-   "eta": {
-    "Month": 12,
-    "Day": 25,
-    "Hour": 6,
-    "Minute": 0
-   },
-   "ship_type": 60,
-   "imo": 9231951,
-   "callsign": "LDBE3",
-   "draught_m": 5.3,
-   "length_m": 139,
-   "last_static_utc": "2026-12-24T01:44:06+00:00"
   },
   "304783000": {
    "mmsi": "304783000",
@@ -163,12 +137,12 @@
   "352001434": {
    "mmsi": "352001434",
    "name": "SAKIZAYA ZEST",
-   "lat": 58.45465,
-   "lon": 4.40601,
-   "sog": 9.6,
-   "cog": 161.6,
+   "lat": 57.80652,
+   "lon": 4.90087,
+   "sog": 10.0,
+   "cog": 159.8,
    "nav_status": 0,
-   "last_position_utc": "2026-12-26T17:59:41+00:00",
+   "last_position_utc": "2026-12-26T22:15:53+00:00",
    "first_seen_utc": "2026-12-26T01:19:51+00:00",
    "first_seen_lat": 61.21619333333333,
    "first_seen_lon": 4.012058333333333,
@@ -182,9 +156,9 @@
    "ship_type": 70,
    "imo": 9913030,
    "callsign": "3E2667",
-   "draught_m": 12.7,
+   "draught_m": 13.2,
    "length_m": 229,
-   "last_static_utc": "2026-12-26T17:56:33+00:00"
+   "last_static_utc": "2026-12-26T22:14:34+00:00"
   }
  }
 }

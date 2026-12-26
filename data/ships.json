@@ -1,35 +1,9 @@
 {
  "meta": {
-  "updated_utc": "2026-12-26T10:32:48+00:00",
+  "updated_utc": "2026-12-26T18:00:08+00:00",
   "source": "AISStream.io (live AIS)"
  },
  "ships": {
-  "255915932": {
-   "mmsi": "255915932",
-   "name": "VERTOM EVA",
-   "lat": 58.19192,
-   "lon": 5.18242,
-   "sog": 8.2,
-   "cog": 158.5,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-23T10:39:48+00:00",
-   "first_seen_utc": "2026-12-23T10:25:09+00:00",
-   "first_seen_lat": 58.22434,
-   "first_seen_lon": 5.164535,
-   "destination": "DEHAM",
-   "eta": {
-    "Month": 12,
-    "Day": 24,
-    "Hour": 19,
-    "Minute": 0
-   },
-   "ship_type": 70,
-   "imo": 9507374,
-   "callsign": "CQ2390",
-   "draught_m": 5.1,
-   "length_m": 88,
-   "last_static_utc": "2026-12-23T10:32:17+00:00"
-  },
   "304688000": {
    "mmsi": "304688000",
    "name": "ARCTIC TRADER",
@@ -189,12 +163,12 @@
   "352001434": {
    "mmsi": "352001434",
    "name": "SAKIZAYA ZEST",
-   "lat": 59.65015,
-   "lon": 4.02529,
-   "sog": 10.1,
-   "cog": 179.3,
+   "lat": 58.45465,
+   "lon": 4.40601,
+   "sog": 9.6,
+   "cog": 161.6,
    "nav_status": 0,
-   "last_position_utc": "2026-12-26T10:32:32+00:00",
+   "last_position_utc": "2026-12-26T17:59:41+00:00",
    "first_seen_utc": "2026-12-26T01:19:51+00:00",
    "first_seen_lat": 61.21619333333333,
    "first_seen_lon": 4.012058333333333,
@@ -210,7 +184,7 @@
    "callsign": "3E2667",
    "draught_m": 12.7,
    "length_m": 229,
-   "last_static_utc": "2026-12-26T10:26:33+00:00"
+   "last_static_utc": "2026-12-26T17:56:33+00:00"
   }
  }
 }

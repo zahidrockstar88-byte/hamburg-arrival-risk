@@ -1,87 +1,9 @@
 {
  "meta": {
-  "updated_utc": "2026-12-27T13:52:04+00:00",
+  "updated_utc": "2026-12-27T20:07:17+00:00",
   "source": "AISStream.io (live AIS)"
  },
  "ships": {
-  "304688000": {
-   "mmsi": "304688000",
-   "name": "ARCTIC TRADER",
-   "lat": 57.25202,
-   "lon": 5.53788,
-   "sog": 8.6,
-   "cog": 150.9,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-24T19:10:05+00:00",
-   "first_seen_utc": "2026-12-23T10:25:15+00:00",
-   "first_seen_lat": 61.57927666666667,
-   "first_seen_lon": 4.950788333333334,
-   "destination": "DEHAM",
-   "eta": {
-    "Month": 12,
-    "Day": 25,
-    "Hour": 23,
-    "Minute": 0
-   },
-   "ship_type": 70,
-   "imo": 9123324,
-   "callsign": "V2HF2",
-   "draught_m": 6.8,
-   "length_m": 117,
-   "last_static_utc": "2026-12-24T19:04:29+00:00"
-  },
-  "247389200": {
-   "mmsi": "247389200",
-   "name": "AIDANOVA",
-   "lat": 57.76142,
-   "lon": 7.76197,
-   "sog": 9.8,
-   "cog": 262.0,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-24T19:10:40+00:00",
-   "first_seen_utc": "2026-12-24T18:56:49+00:00",
-   "first_seen_lat": 57.76715333333333,
-   "first_seen_lon": 7.831545,
-   "destination": "DEHAM (ELBE 1)",
-   "eta": {
-    "Month": 12,
-    "Day": 25,
-    "Hour": 21,
-    "Minute": 30
-   },
-   "ship_type": 60,
-   "imo": 9781865,
-   "callsign": "IBUK",
-   "draught_m": 8.6,
-   "length_m": 337,
-   "last_static_utc": "2026-12-24T19:05:46+00:00"
-  },
-  "310556000": {
-   "mmsi": "310556000",
-   "name": "AURORA",
-   "lat": 59.31488,
-   "lon": 10.5885,
-   "sog": 14.1,
-   "cog": 170.3,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-24T19:09:59+00:00",
-   "first_seen_utc": "2026-12-24T18:56:56+00:00",
-   "first_seen_lat": 59.36494166666667,
-   "first_seen_lon": 10.570386666666668,
-   "destination": "DEHAM",
-   "eta": {
-    "Month": 12,
-    "Day": 25,
-    "Hour": 22,
-    "Minute": 30
-   },
-   "ship_type": 69,
-   "imo": 9169524,
-   "callsign": "ZCDW9",
-   "draught_m": 8.4,
-   "length_m": 272,
-   "last_static_utc": "2026-12-25T01:36:11+00:00"
-  },
   "352001434": {
    "mmsi": "352001434",
    "name": "SAKIZAYA ZEST",
@@ -111,12 +33,12 @@
   "246188000": {
    "mmsi": "246188000",
    "name": "FENSFJORD",
-   "lat": 60.53897,
-   "lon": 4.93773,
-   "sog": 10.2,
-   "cog": 157.9,
+   "lat": 59.65261,
+   "lon": 5.33108,
+   "sog": 10.0,
+   "cog": 225.2,
    "nav_status": 0,
-   "last_position_utc": "2026-12-27T13:48:48+00:00",
+   "last_position_utc": "2026-12-27T20:06:07+00:00",
    "first_seen_utc": "2026-12-27T13:37:06+00:00",
    "first_seen_lat": 60.57047333333333,
    "first_seen_lon": 4.914593333333333,
@@ -132,7 +54,7 @@
    "callsign": "PHFD",
    "draught_m": 6.0,
    "length_m": 112,
-   "last_static_utc": "2026-12-27T13:48:48+00:00"
+   "last_static_utc": "2026-12-27T20:06:58+00:00"
   }
  }
 }

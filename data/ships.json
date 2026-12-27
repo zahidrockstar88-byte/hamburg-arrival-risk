@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated_utc": "2026-12-26T22:17:02+00:00",
+  "updated_utc": "2026-12-27T06:13:57+00:00",
   "source": "AISStream.io (live AIS)"
  },
  "ships": {
@@ -55,32 +55,6 @@
    "draught_m": 5.0,
    "length_m": 89,
    "last_static_utc": "2026-12-24T01:46:32+00:00"
-  },
-  "304783000": {
-   "mmsi": "304783000",
-   "name": "SANDNES",
-   "lat": 57.84917,
-   "lon": 5.38217,
-   "sog": 10.2,
-   "cog": 168.0,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-24T01:48:14+00:00",
-   "first_seen_utc": "2026-12-23T19:08:14+00:00",
-   "first_seen_lat": 59.02228,
-   "first_seen_lon": 5.313055,
-   "destination": "DEHAM",
-   "eta": {
-    "Month": 12,
-    "Day": 25,
-    "Hour": 4,
-    "Minute": 0
-   },
-   "ship_type": 70,
-   "imo": 9306029,
-   "callsign": "V2CJ4",
-   "draught_m": 10.5,
-   "length_m": 166,
-   "last_static_utc": "2026-12-24T01:44:10+00:00"
   },
   "247389200": {
    "mmsi": "247389200",

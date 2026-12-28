@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated_utc": "2026-12-27T20:07:17+00:00",
+  "updated_utc": "2026-12-28T01:36:14+00:00",
   "source": "AISStream.io (live AIS)"
  },
  "ships": {
@@ -33,12 +33,12 @@
   "246188000": {
    "mmsi": "246188000",
    "name": "FENSFJORD",
-   "lat": 59.65261,
-   "lon": 5.33108,
-   "sog": 10.0,
-   "cog": 225.2,
+   "lat": 58.86784,
+   "lon": 5.27478,
+   "sog": 7.7,
+   "cog": 189.6,
    "nav_status": 0,
-   "last_position_utc": "2026-12-27T20:06:07+00:00",
+   "last_position_utc": "2026-12-28T01:35:57+00:00",
    "first_seen_utc": "2026-12-27T13:37:06+00:00",
    "first_seen_lat": 60.57047333333333,
    "first_seen_lon": 4.914593333333333,
@@ -54,7 +54,7 @@
    "callsign": "PHFD",
    "draught_m": 6.0,
    "length_m": 112,
-   "last_static_utc": "2026-12-27T20:06:58+00:00"
+   "last_static_utc": "2026-12-28T01:30:59+00:00"
   }
  }
 }

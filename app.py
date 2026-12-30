@@ -313,7 +313,8 @@ with st.sidebar:
                                        "container terminal. AIS does not say what a ship carries.")
     st.subheader("Scenario")
     red_sea_closed = st.toggle("Red Sea closed", help="What if no ship can use the Suez Canal and every voyage from "
-                               "Asia must go around Africa? See the Ships and Routes from Asia tabs.")
+                               "Asia must go around Africa? See the Routes from Asia tab, "
+                               "and the Ships tab when ships are shown.")
     st.subheader("After the berth")
     warehouse_km = st.slider("Distance from the terminal to your warehouse (km)", 5, 150,
                              config.DEFAULT_WAREHOUSE_KM, step=5,
@@ -367,11 +368,12 @@ for row in rows:
                                 config.ETS_SHARE_FROM_OUTSIDE_EU)   # the share changes the ETS cost, not the CO2
         row["CO2 to go (t, est.)"] = range_text(*trip["co2_t"])
 df = pd.DataFrame(rows)
+has_ships = not df.empty      # without ships, only the parts of the page that need none are shown
 
 PAUSED_TITLE = "New ship data is paused"
 
 
-def paused_notice(has_ships: bool) -> None:
+def paused_notice() -> None:
     text = md(data_paused_sentence(config.DATA_PAUSED_REASON, newest, has_ships))
     st.warning(f"{text} [AISStream's announcement]({config.DATA_PAUSED_SOURCE})", icon=":material/pause_circle:")
 
@@ -379,21 +381,9 @@ def paused_notice(has_ships: bool) -> None:
 # ---------------------------------------------------------------------------
 # Headline: the answer, then the approach to Hamburg
 # ---------------------------------------------------------------------------
-if df.empty and config.DATA_PAUSED:
-    st.title(PAUSED_TITLE)
-    paused_notice(has_ships=False)
-    st.stop()
-if df.empty:
-    st.title("No ships bound for Hamburg in this data")
-    st.warning("Collect for longer (15 minutes or more) so ships have time to send their destination.",
-               icon=":material/sailing:")
-    st.stop()
-
 def count(flag: str) -> int:
     return int((df["Flag"] == flag).sum())
 
-reaching = count(ARRIVING) + count(ARRIVED)
-containers = int(df["container_likely"].sum())
 age_level, age_h = collection_age(newest, now)
 collected = (f"Newest ship position {newest:%d %b %Y at %H:%M} UTC ({age_text(age_h)} ago)"
              if newest else "Ship positions from AIS")
@@ -401,15 +391,23 @@ usual = f"positions normally arrive about every {config.TYPICAL_COLLECTION_GAP_H
 
 # Never present old data as current: the collector runs only a few times a day (docs/adr/0002).
 if config.DATA_PAUSED:
-    paused_notice(has_ships=True)
+    if not has_ships:
+        st.title(PAUSED_TITLE)      # with ships, the title is in the hero below
+    paused_notice()
+elif not has_ships:
+    st.title("No ships bound for Hamburg in this data")
+    st.warning("Collect for longer (15 minutes or more) so ships have time to send their destination.",
+               icon=":material/sailing:")
 elif age_level == COLLECTION_MISSED:
     st.warning(md(old_positions_sentence(age_h, newest)), icon=":material/schedule:")
 elif age_level == COLLECTION_UNKNOWN:
     st.warning("The time of the newest ship position is unknown, so the flags and ETAs below may be out of date.",
                icon=":material/schedule:")
 
-# The first screen, framed like a chart: the answer, its legend, and the approach to Hamburg.
-with st.container(key="hero"):
+def show_hero() -> None:
+    """The first screen, framed like a chart: the answer, its legend, and the approach to Hamburg."""
+    reaching = count(ARRIVING) + count(ARRIVED)
+    containers = int(df["container_likely"].sum())
     st.html(f'<p class="eyebrow">Port of Hamburg <span class="quiet">Arrival risk &middot; {escape(collected)}</span></p>')
     if age_level == COLLECTION_AGING and not config.DATA_PAUSED:
         st.markdown(f":orange[:material/schedule: **Older than usual:** {usual}.]")   # a visible note, not grey
@@ -441,6 +439,11 @@ with st.container(key="hero"):
         st.caption("Distance to the berth along the sea route, on a log scale so the river and the open sea both "
                    "fit. Hover over a ship for its name and ETAs.")
 
+
+if has_ships:
+    with st.container(key="hero"):
+        show_hero()
+
 # What could hold ships up: the newest disruptions, near Hamburg first (full list in the tab).
 headlines, failed_feeds = cached_headlines()
 top_news = sorted(headlines, key=lambda item: item["where"] != "near")[:3]   # near Hamburg first, then newest
@@ -452,13 +455,13 @@ else:
     st.html(notices_html(top_news))     # every headline escaped, every link checked (see notices_html)
 st.html(CHART_RULE)
 
-tab_ships, tab_lines, tab_routes, tab_news, tab_method = st.tabs(
-    ["Ships", "Shipping lines", "Routes from Asia", "News and disruptions", "How it works"])
+*ships_tab, tab_lines, tab_routes, tab_news, tab_method = st.tabs(     # ships_tab: a list, empty without ships
+    (["Ships"] if has_ships else []) + ["Shipping lines", "Routes from Asia", "News and disruptions", "How it works"])
 
 # ---------------------------------------------------------------------------
 # Ships: map, table, one-ship detail
 # ---------------------------------------------------------------------------
-with tab_ships:
+def show_ships() -> None:
     if red_sea_closed:
         regions = red_sea_closed_by_region(load_asia_routes(), config.ROUTE_DEFAULT_TEU, config.ROUTE_DEFAULT_SPEED_KN)
 
@@ -654,6 +657,11 @@ with tab_ships:
         st.caption(f"The crew typed the destination as {md(detail['Destination typed'])}. "
                    f"Speed used: {md(detail['Speed used'])}. Last position {md(detail['Position age (h)'])} h ago. "
                    f"MMSI {md(detail['MMSI'])}.")
+
+
+if has_ships:
+    with ships_tab[0]:
+        show_ships()
 
 # ---------------------------------------------------------------------------
 # Shipping lines: which ones keep their promises (a procurement view)
@@ -864,7 +872,8 @@ with tab_method:
    they may have moved since.
 6. **Container ship?** AIS only says "cargo ship". We guess "container ship" when the name starts or ends
    with a container line's word (for example `MSC`, `MAERSK`, `CMA CGM`, `EVER`), or when a ship is moored
-   at a Hamburg container terminal (Waltershof, Altenwerder, Tollerort). The table shows which clue was used.
+   at a Hamburg container terminal (Waltershof, Altenwerder, Tollerort). The table in the Ships tab shows
+   which clue was used.
    The **shipping line comes only from the name**; a berth tells us it is a container ship, not whose.
 7. **News**, shown under "What could hold ships up" and in full in the News and disruptions tab: headlines
    from maritime news sites and Google News (English and German).

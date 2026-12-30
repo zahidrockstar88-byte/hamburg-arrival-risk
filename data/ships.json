@@ -1,35 +1,9 @@
 {
  "meta": {
-  "updated_utc": "2026-12-29T17:38:50+00:00",
+  "updated_utc": "2026-12-30T00:01:36+00:00",
   "source": "AISStream.io (live AIS)"
  },
  "ships": {
-  "352001434": {
-   "mmsi": "352001434",
-   "name": "SAKIZAYA ZEST",
-   "lat": 57.80652,
-   "lon": 4.90087,
-   "sog": 10.0,
-   "cog": 159.8,
-   "nav_status": 0,
-   "last_position_utc": "2026-12-26T22:15:53+00:00",
-   "first_seen_utc": "2026-12-26T01:19:51+00:00",
-   "first_seen_lat": 61.21619333333333,
-   "first_seen_lon": 4.012058333333333,
-   "destination": "DEHAM",
-   "eta": {
-    "Month": 12,
-    "Day": 28,
-    "Hour": 1,
-    "Minute": 0
-   },
-   "ship_type": 70,
-   "imo": 9913030,
-   "callsign": "3E2667",
-   "draught_m": 13.2,
-   "length_m": 229,
-   "last_static_utc": "2026-12-26T22:14:34+00:00"
-  },
   "246188000": {
    "mmsi": "246188000",
    "name": "FENSFJORD",

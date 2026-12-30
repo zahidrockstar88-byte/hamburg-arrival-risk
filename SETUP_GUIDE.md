@@ -65,6 +65,9 @@ To stop the dashboard: click in the terminal and press **Control + C**.
 
 ## Step 7: Get your free live-data key
 
+> **Not possible at the moment:** AISStream announced the end of its service for 31 December 2026, so this step and
+> collecting new data will not work until the project has a new data source. Everything else works without a key.
+
 1. Go to https://aisstream.io and sign up (you can use your GitHub or Google account).
 2. Find **API Keys** and create a key. Copy it.
 3. In VS Code, find the file `.env.example` in the left panel. Right-click → **Copy**, then right-click the

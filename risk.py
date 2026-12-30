@@ -201,6 +201,27 @@ def age_text(hours: float) -> str:
     return f"{int(hours / 24 + 0.5)} days"
 
 
+def _received(newest: datetime) -> str:
+    return f"{newest:%d %b %Y at %H:%M} UTC"
+
+
+def old_positions_sentence(age_h: float, newest: datetime) -> str:
+    """The warning when the newest position is older than COLLECTION_MISSED_HOURS. The cause is not known here."""
+    return (f"The newest ship position is {age_text(age_h)} old (received {_received(newest)}). That is older than "
+            f"usual: positions normally arrive about every {config.TYPICAL_COLLECTION_GAP_HOURS} hours. Either a "
+            "collection did not run, or it ran but received no ships bound for Hamburg. The positions, flags and "
+            "ETAs below may be out of date.")
+
+
+def data_paused_sentence(reason: str, newest: datetime | None, has_ships: bool) -> str:
+    """The notice while config.DATA_PAUSED is on. Ships shown with it are dated, so they never look current."""
+    if not has_ships:
+        return reason
+    age = f"newest: {_received(newest)}" if newest else "the time of the newest is unknown"
+    return (f"{reason} The ships below come from the last positions we received ({age}). "
+            "They are not the current situation.")
+
+
 def parse_ais_eta(eta: dict | None, now: datetime) -> datetime | None:
     """
     Ships send their ETA as month/day/hour/minute in UTC, with NO year.

@@ -44,9 +44,10 @@ from history import UNKNOWN_LINE, judge, lead_time_text, load_arrivals, scorecar
 from news import MAX_AGE_DAYS, latest_headlines  # noqa: E402
 from risk import (ARRIVAL_FLAGS, ARRIVED, ARRIVING, CHART_FLAGS, CHECK, COLLECTION_AGING,  # noqa: E402
                   COLLECTION_MISSED, COLLECTION_UNKNOWN, IN_ANOTHER_PORT, LIKELY_LATE, NO_ETA_TO_JUDGE, ON_TRACK,
-                  age_text, assess_all, collection_age, eta_error_caption, headline_sentence, is_bound_for_hamburg,
+                  age_text, assess_all, collection_age, data_paused_sentence, eta_error_caption, headline_sentence,
+                  is_bound_for_hamburg,
                   is_cargo_type, late_rule_sentence, lede_sentence, ml_accuracy, ml_is_better, newest_position, nice_time,
-                  parse_time,
+                  old_positions_sentence, parse_time,
                   KIEL_CANAL_SPEED_KN, STOPPED_KN, pilot_station_hours, ships_on_their_way, stale_near_hamburg,
                   usable_speed)
 from operations import after_berth, delay_cost, estimate_teu, money_range, total_cost  # noqa: E402
@@ -367,9 +368,21 @@ for row in rows:
         row["CO2 to go (t, est.)"] = range_text(*trip["co2_t"])
 df = pd.DataFrame(rows)
 
+PAUSED_TITLE = "New ship data is paused"
+
+
+def paused_notice(has_ships: bool) -> None:
+    text = md(data_paused_sentence(config.DATA_PAUSED_REASON, newest, has_ships))
+    st.warning(f"{text} [AISStream's announcement]({config.DATA_PAUSED_SOURCE})", icon=":material/pause_circle:")
+
+
 # ---------------------------------------------------------------------------
 # Headline: the answer, then the approach to Hamburg
 # ---------------------------------------------------------------------------
+if df.empty and config.DATA_PAUSED:
+    st.title(PAUSED_TITLE)
+    paused_notice(has_ships=False)
+    st.stop()
 if df.empty:
     st.title("No ships bound for Hamburg in this data")
     st.warning("Collect for longer (15 minutes or more) so ships have time to send their destination.",
@@ -387,10 +400,10 @@ collected = (f"Newest ship position {newest:%d %b %Y at %H:%M} UTC ({age_text(ag
 usual = f"positions normally arrive about every {config.TYPICAL_COLLECTION_GAP_HOURS} hours"
 
 # Never present old data as current: the collector runs only a few times a day (docs/adr/0002).
-if age_level == COLLECTION_MISSED:
-    st.warning(md(f"The newest ship position is {age_text(age_h)} old (received {newest:%d %b %Y at %H:%M} UTC). "
-                  f"As {usual}, at least one expected collection did not happen: the positions, flags and ETAs "
-                  f"below may be out of date."), icon=":material/schedule:")
+if config.DATA_PAUSED:
+    paused_notice(has_ships=True)
+elif age_level == COLLECTION_MISSED:
+    st.warning(md(old_positions_sentence(age_h, newest)), icon=":material/schedule:")
 elif age_level == COLLECTION_UNKNOWN:
     st.warning("The time of the newest ship position is unknown, so the flags and ETAs below may be out of date.",
                icon=":material/schedule:")
@@ -398,14 +411,14 @@ elif age_level == COLLECTION_UNKNOWN:
 # The first screen, framed like a chart: the answer, its legend, and the approach to Hamburg.
 with st.container(key="hero"):
     st.html(f'<p class="eyebrow">Port of Hamburg <span class="quiet">Arrival risk &middot; {escape(collected)}</span></p>')
-    if age_level == COLLECTION_AGING:
+    if age_level == COLLECTION_AGING and not config.DATA_PAUSED:
         st.markdown(f":orange[:material/schedule: **Older than usual:** {usual}.]")   # a visible note, not grey
     headline_col, legend_col = st.columns([1.6, 1], gap="large")
     with headline_col:
         # Only ships still on their way can be late, so only they are counted in the headline (the legend keeps
         # the full total). Ships in another port are still on their way.
         on_their_way = ships_on_their_way(df["Flag"].tolist())
-        st.title(md(headline_sentence(count(LIKELY_LATE), on_their_way)))
+        st.title(PAUSED_TITLE if config.DATA_PAUSED else md(headline_sentence(count(LIKELY_LATE), on_their_way)))
         lede = lede_sentence(count(CHECK), count(ON_TRACK), count(IN_ANOTHER_PORT), reaching,
                              stale_near_hamburg(rows), stale_after, containers, len(df))
         st.html(f'<p class="lede">{escape(lede)}</p>')

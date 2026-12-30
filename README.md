@@ -6,6 +6,10 @@ checks whether each ship's reported ETA is realistic, and flags ships at risk of
 > This is a **risk flag, not an ETA prediction.** It compares the ETA a crew reports with what distance and
 > speed say is possible, and highlights the ones that don't fit.
 
+> **New ship data is paused.** We have received almost no ships near Hamburg since 23 December 2026, and our data
+> provider AISStream [announced the end of its service](https://github.com/aisstream/issues/issues/387) for
+> 31 December 2026. We are looking for a new data source.
+
 ## Why
 
 Carrier schedule reliability fell to 29% in August 2026 (Xeneta). Importers, forwarders and terminals plan

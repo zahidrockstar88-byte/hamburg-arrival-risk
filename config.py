@@ -80,11 +80,19 @@ STALE_AFTER_HOURS = 24
 
 # Collection age (GLOSSARY.md): how long ago the newest ship position arrived. GitHub runs the collector only
 # 1 to 3 times a day (measured 18 Nov to 2 Dec 2026: typical gap 8.9 h, longest 21.1 h; then 25.9 h on
-# 3-4 Dec; docs/adr/0002), so the page never calls itself live. Older than AGING: a visible note. Older than MISSED: at least one expected
-# collection did not happen, so a clear warning.
+# 3-4 Dec; docs/adr/0002), so the page never calls itself live. Older than AGING: a visible note. Older than MISSED:
+# a collection did not run, or it ran but received no ships bound for Hamburg, so a clear warning.
 TYPICAL_COLLECTION_GAP_HOURS = 9
 COLLECTION_AGING_HOURS = 12
 COLLECTION_MISSED_HOURS = 24
+
+# Set DATA_PAUSED to False when a new data source works. While True, the page shows a notice with this reason instead
+# of the age warnings above, and no verdict in the headline. A later pause needs its own reason and source.
+DATA_PAUSED = True
+DATA_PAUSED_REASON = ("We have received almost no ships near Hamburg since 23 Dec 2026. AISStream, the provider of our "
+                      "ship positions, announced the end of its service for 31 Dec 2026. We are looking for a new "
+                      "data source.")
+DATA_PAUSED_SOURCE = "https://github.com/aisstream/issues/issues/387"      # AISStream's announcement
 
 # Weekly pipeline health check (db/health.py, .github/workflows/health.yml). Limits are generous on purpose:
 # GitHub's schedule is unreliable (longest measured gap 25.9 h), and a check that cries wolf gets ignored.

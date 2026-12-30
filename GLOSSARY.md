@@ -122,9 +122,15 @@ we last saw them.
 _Avoid_: Old data, lost ship
 
 **Collection age**:
-How long ago the newest ship position arrived, across all ships. It shows whether collections are happening;
+How long ago the newest ship position arrived, across all ships. A high age means that
+collections did not run, or that they ran but received no ships bound for Hamburg;
 a single ship can still have a stale position when the collection age is small.
 _Avoid_: Live data, real-time
+
+**Paused data**:
+A period in which the data source delivers (almost) no ships near Hamburg. The page then says so and gives no
+verdict in its headline. It is switched on and off by hand (`DATA_PAUSED` in `config.py`).
+_Avoid_: Offline, outage
 
 **Stale destination**:
 A destination that still means Hamburg after the ship has already left Hamburg on this voyage. The ship no

@@ -111,7 +111,8 @@ Container News) and Google News searches in English and German for the Port of H
 waters. A headline is kept only if it names a place on the way to Hamburg, a disruption (storm, strike,
 closure, congestion, accident, attack) and is clearly about ships, from the last 7 days. The exception is the
 Red Sea and Hormuz: news about ships there is kept even without a disruption word, labelled 'Route
-update', because conflict there changes routes. Disruptions near Hamburg are shown first, because they can delay ships arriving in the next days. I chose no AI on purpose:
+update', because conflict there changes routes. Social-media posts (titles with a hashtag, and the site NewsBreak) are
+left out. Disruptions near Hamburg are shown first, because they can delay ships arriving in the next days. I chose no AI on purpose:
 keyword matching can't invent facts, and the reader clicks through to the original article."
 
 **"Why only Hamburg?"**

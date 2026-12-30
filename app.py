@@ -858,6 +858,7 @@ with tab_method:
    A headline is kept only if it names a place on the way to Hamburg **and** a disruption (storm, strike,
    closure, congestion, accident, attack), from the last 7 days. Red Sea and Strait of Hormuz headlines about
    ships are kept even without such a word, labelled **Route update**, because conflict there changes routes.
+   Social-media posts (titles with a hashtag, and the site NewsBreak) are left out.
    Plain keyword matching, no AI, so nothing is invented.
 8. **Shipping lines** (procurement view): from the saved history we rebuild every cargo ship we saw on its way
    to Hamburg (before the final approach) and later saw moored in Hamburg, and check it against the reported ETA

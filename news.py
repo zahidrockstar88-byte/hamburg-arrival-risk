@@ -11,6 +11,7 @@ How it works:
      Attacks in conflict zones like the Red Sea or Hormuz, and storms at sea (North Sea,
      Channel), count without a shipping word. Red Sea and Hormuz headlines about ships are also kept
      without a disruption word, labelled "Route update".
+     Titles with a hashtag and publishers in BLOCKED_PUBLISHERS are dropped: social-media posts, not news.
   3. Keep only the last few days, newest first, grouped into "near Hamburg"
      (can delay ships arriving in the next days) and "further along the route".
 
@@ -126,18 +127,26 @@ BACKGROUND_STORY = ["modeling", "modelling", "model", "models", "study", "studie
                     "scientists", "studie", "forscher",
                     "beach", "beaches", "tourists", "holiday", "strand", "urlaub", "touristen", "badegäste"]
 
+# Sites that republish social-media posts as news. On 21 Dec 2026 two NewsBreak clickbait videos were shown as
+# North Sea weather warnings. Lower case; matched against the start of the publisher's name.
+BLOCKED_PUBLISHERS = ("newsbreak", "news break")
+
+# A hashtag (#TooFunnyToScroll) marks a social-media post. "#1" is a number, not a hashtag.
+HASHTAG = re.compile(r"(?<!\w)#\w*[^\W\d]")
+
 USER_AGENT = "HamburgArrivalRiskMonitor/1.0 (+https://github.com/zahidrockstar88-byte/hamburg-arrival-risk)"
 TIMEOUT_SECONDS = 10
 MAX_FEED_BYTES = 2_000_000          # 2 MB is far more than any real news feed
 MAX_TITLE_LENGTH = 200
+MAX_RAW_TITLE_LENGTH = 1_000        # read this much, so the publisher and hashtags at the end are still seen
 MAX_AGE_DAYS = 7                    # older news is not about ships arriving now
 
 
-def clean_title(raw) -> str:
+def clean_title(raw, max_length: int = MAX_TITLE_LENGTH) -> str:
     """Plain text only: remove HTML tags, decode '&amp;' etc., then the shared clean-up in safety.py."""
     if not isinstance(raw, str):
         return ""
-    return clean_plain_text(html.unescape(re.sub(r"<[^>]*>", " ", raw)), MAX_TITLE_LENGTH)
+    return clean_plain_text(html.unescape(re.sub(r"<[^>]*>", " ", raw)), max_length)
 
 
 def _mentions(text: str, words: list[str]) -> bool:
@@ -172,6 +181,11 @@ def classify(title: str) -> dict | None:
     return {"place": place, "where": PLACES[place][0], "kind": kind or "Route update"}
 
 
+def is_social_post(title: str, publisher: str) -> bool:
+    """True for a social-media post passed on as news: a hashtag in the title, or a blocked publisher."""
+    return bool(HASHTAG.search(title)) or publisher.lower().startswith(BLOCKED_PUBLISHERS)
+
+
 def parse_feed(xml_bytes: bytes, source: str, now: datetime | None = None) -> list[dict]:
     """Read one RSS feed and return recent headlines about disruptions."""
     now = now or datetime.now(timezone.utc)
@@ -181,12 +195,15 @@ def parse_feed(xml_bytes: bytes, source: str, now: datetime | None = None) -> li
         return []
     items = []
     for item in root.iter("item"):
-        title = clean_title(item.findtext("title"))
+        title = clean_title(item.findtext("title"), MAX_RAW_TITLE_LENGTH)
         publisher = clean_title(item.findtext("source")) or source
         # Google News adds " - Publisher" to every title; remove it so the publisher's name isn't matched.
         if publisher != source and title.endswith(f" - {publisher}"):
             title = title[: -len(publisher) - 3].strip()
         link = safe_link((item.findtext("link") or "").strip())
+        if is_social_post(title, publisher):           # checked on the whole title: hashtags come last
+            continue
+        title = title[:MAX_TITLE_LENGTH].strip()
         match = classify(title)
         if not title or not link or not match:
             continue

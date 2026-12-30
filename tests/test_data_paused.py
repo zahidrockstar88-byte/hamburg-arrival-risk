@@ -95,3 +95,24 @@ def test_page_that_is_not_paused_warns_about_old_positions(page):
 def test_page_that_is_not_paused_and_fresh_shows_neither(page):
     text = shown(page([ship(1)], False))
     assert PAUSED_TITLE not in text and "older than usual" not in text
+
+
+TABS_WITHOUT_SHIPS = ["Shipping lines", "Routes from Asia", "News and disruptions", "How it works"]
+
+
+@pytest.mark.parametrize("paused", [True, False])
+def test_page_without_ships_keeps_the_tabs_that_need_no_ships(page, paused):
+    app = page([], paused)
+    assert [tab.label for tab in app.tabs] == TABS_WITHOUT_SHIPS
+    for tab in app.tabs:
+        assert tab.subheader, f"{tab.label} is empty"
+    assert "What could hold ships up" in [heading.value for heading in app.subheader]
+
+
+def test_page_keeps_the_other_tabs_when_a_filter_hides_every_ship(page):
+    app = page([ship(46)], True)
+    assert [tab.label for tab in app.tabs] == ["Ships", *TABS_WITHOUT_SHIPS]
+    [only_containers] = [box for box in app.checkbox if box.label.startswith("Container ships only")]
+    only_containers.check().run()
+    assert not app.exception
+    assert [tab.label for tab in app.tabs] == TABS_WITHOUT_SHIPS
